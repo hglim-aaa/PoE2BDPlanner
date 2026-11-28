@@ -1698,7 +1698,7 @@ $('btnImport').addEventListener('click', async () => {
   const pwApi = window.pywebview && window.pywebview.api;
   if (pwApi && pwApi.read_file_b64) {
     try {
-      const b64 = await pwApi.read_file_b64('导入 .build 方案', 'build');
+      const b64 = await pwApi.read_file_b64('build');
       if (!b64) return;   // 用户取消
       const json = decodeURIComponent(escape(atob(b64)));
       doImport(JSON.parse(json));

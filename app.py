@@ -34,7 +34,7 @@ class Api:
             f.write(base64.b64decode(data_b64))
         return p
 
-    def read_file_b64(self, title, ext):
+    def read_file_b64(self, ext):
         """导入: 弹原生打开对话框, 返回 base64 内容 (WebView2 file input 兼容兜底)"""
         win = webview.windows[0] if webview.windows else None
         if not win:
@@ -43,7 +43,6 @@ class Api:
             webview.OPEN_DIALOG,
             allow_multiple=False,
             file_types=(f'{ext.upper()} (*.{ext})', '所有文件 (*.*)'),
-            title=title or '选择文件',
         )
         if not path:
             return None
