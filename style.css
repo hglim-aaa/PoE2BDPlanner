@@ -67,6 +67,8 @@ body {
 }
 .stage-item .st-del { background: none; border: none; color: #6b7488; cursor: pointer; font-size: 13px; padding: 0 2px; }
 .stage-item .st-del:hover { color: #ff6b5e; }
+.stage-item .st-cp { background: none; border: none; color: #6b7488; cursor: pointer; font-size: 12px; padding: 0 2px; opacity: .85; }
+.stage-item .st-cp:hover { color: #7fb0ff; opacity: 1; }
 .stage-item input.st-name-edit {
   flex: 1; background: #232b3d; color: #dfe4ee; border: 1px solid #3c4560;
   border-radius: 4px; padding: 2px 6px; font-size: 13px; font-family: inherit;

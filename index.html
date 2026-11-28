@@ -8,7 +8,7 @@
 </head>
 <body>
   <header id="topbar">
-    <div class="brand">⚔ PoE2 BD 规划器 <span class="ver">v0.8.4 · 升华二选一专精节点修复 (1点选1效果) / 武器组加点规则 / 编年史宝石分类</span></div>
+    <div class="brand">⚔ PoE2 BD 规划器 <span class="ver">v0.8.5 · 阶段/方案复制粘贴 / 升华二选一专精节点修复 / 编年史宝石分类</span></div>
     <div class="top-actions">
       <label>职业 <select id="classSel"></select></label>
       <label>升华 <select id="ascSel"><option value="">未选择</option></select></label>
@@ -24,6 +24,7 @@
         <h3>方案阶段</h3>
         <div id="stageList"></div>
         <button id="btnAddStage" class="btn mini wide">＋ 添加阶段</button>
+        <button id="btnPasteStage" class="btn mini wide" style="display:none">⤵ 粘贴为新阶段</button>
         <div class="panel-note">
           点击阶段切换编辑目标；在天赋树上加点会加入当前选中的阶段。
           每阶段可调整「点数预算」，阶段区间决定导出的 level_interval。
@@ -33,6 +34,7 @@
         <h3>技能方案 <span class="sub" id="skillPlanSub"></span></h3>
         <div id="skillPlanList"></div>
         <button id="btnAddSkillPlan" class="btn mini wide">＋ 添加技能方案</button>
+        <button id="btnPastePlan" class="btn mini wide" style="display:none">⤵ 粘贴为新方案</button>
         <div id="skillList"></div>
         <button id="btnAddSkill" class="btn mini wide">＋ 添加技能宝石</button>
         <div class="panel-note">技能方案独立于天赋阶段：各自设置等级区间，导出时按方案区间写入 level_interval。</div>

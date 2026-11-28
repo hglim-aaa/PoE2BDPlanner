@@ -1135,6 +1135,70 @@ function makeRangeEditable(span, item, list, onChanged) {
   });
 }
 
+/* ---------- 阶段/方案复制粘贴 (会话内剪贴板) ---------- */
+const CLIP = { stage: null, plan: null };
+const deepClone = o => JSON.parse(JSON.stringify(o));
+function stageClipSummary(st) {
+  const w = st.wset || {};
+  const w1 = Object.values(w).filter(x => x === 1).length;
+  const w2 = Object.values(w).filter(x => x === 2).length;
+  let parts = [`${st.nodes.length} 天赋`];
+  if (w1) parts.push(`武器①${w1}`);
+  if (w2) parts.push(`武器②${w2}`);
+  if ((st.asc || []).length) parts.push(`升华${st.asc.length}`);
+  return parts.join(' + ');
+}
+function stageClipFrom(st) {
+  if (!st.wset) st.wset = {};
+  if (!st.asc) st.asc = [];
+  if (!st.mc) st.mc = {};
+  return { name: st.name, nodes: deepClone(st.nodes), wset: deepClone(st.wset), asc: deepClone(st.asc), mc: deepClone(st.mc) };
+}
+function stagePasteInto(st, clip, name) {
+  st.nodes = deepClone(clip.nodes);
+  st.wset = deepClone(clip.wset);
+  st.asc = deepClone(clip.asc);
+  st.mc = deepClone(clip.mc);
+  sanitizeMc(); pruneOrphans();
+  const over = st.nodes.length > st.pts ? `，超出点数预算 (${st.nodes.length}/${st.pts})` : '';
+  toast(`已粘贴「${name}」的天赋: ${stageClipSummary(st)}${over}`, over ? 'err' : '');
+}
+function planClipSummary(pl) {
+  return `${(pl.gems || []).length} 技能`;
+}
+function planClipFrom(pl) {
+  if (!pl.gems) pl.gems = [];
+  return { name: pl.name, gems: deepClone(pl.gems) };
+}
+function planPasteInto(pl, clip, name) {
+  pl.gems = deepClone(clip.gems);
+  toast(`已粘贴「${name}」的技能: ${planClipSummary(pl)}`);
+}
+function pasteBtnsVisible() {
+  $('btnPasteStage').style.display = CLIP.stage ? '' : 'none';
+  $('btnPastePlan').style.display = CLIP.plan ? '' : 'none';
+}
+$('btnPasteStage').addEventListener('click', () => {
+  if (!CLIP.stage) return;
+  const last = S.stages[S.stages.length - 1];
+  const min = clamp(last.max + 1, 1, 100);
+  const st = { name: '新阶段', min, max: Math.min(100, min + 10), pts: 5, nodes: [], wset: {}, asc: [], mc: {} };
+  S.stages.push(st);
+  stagePasteInto(st, CLIP.stage, CLIP.stage.name);
+  S.activeStage = S.stages.length - 1;
+  refreshAll(); save();
+});
+$('btnPastePlan').addEventListener('click', () => {
+  if (!CLIP.plan) return;
+  const last = S.skillPlans[S.skillPlans.length - 1];
+  const min = clamp(last.max + 1, 1, 100);
+  const pl = { name: '新方案', min, max: Math.min(100, min + 10), gems: [] };
+  S.skillPlans.push(pl);
+  planPasteInto(pl, CLIP.plan, CLIP.plan.name);
+  S.activeSkillPlan = S.skillPlans.length - 1;
+  refreshAll(); save();
+});
+
 function renderStages() {
   const list = $('stageList');
   list.innerHTML = '';
@@ -1146,10 +1210,13 @@ function renderStages() {
       <span class="st-name" title="点击改名">${esc(st.name)}</span>
       <span class="st-range" title="点击修改等级区间 (后续阶段自动衔接)">Lv.${st.min}-${st.max}</span>
       <input class="st-pts" type="number" min="0" max="130" value="${st.pts}" title="点数预算">
+      <button class="st-cp st-copy" title="复制本阶段天赋方案">⧉</button>
+      <button class="st-cp st-paste" title="粘贴剪贴板的天赋方案到本阶段 (覆盖)">📋</button>
       <button class="st-del" title="删除阶段">✕</button>`;
     div.addEventListener('click', ev => {
       if (ev.target.classList.contains('st-pts') || ev.target.classList.contains('st-del') ||
           ev.target.classList.contains('st-range') || ev.target.closest('.st-range') ||
+          ev.target.classList.contains('st-cp') || ev.target.closest('.st-cp') ||
           ev.target.classList.contains('st-name') && ev.detail === 2) return;
       S.activeStage = i;
       refreshAll(); save();
@@ -1179,8 +1246,19 @@ function renderStages() {
       if (S.activeStage >= S.stages.length) S.activeStage = S.stages.length - 1;
       refreshAll(); save();
     });
+    div.querySelector('.st-copy').addEventListener('click', () => {
+      CLIP.stage = stageClipFrom(st);
+      pasteBtnsVisible();
+      toast(`已复制「${st.name}」的天赋: ${stageClipSummary(st)} — 可粘贴到其他阶段或"粘贴为新阶段"`);
+    });
+    div.querySelector('.st-paste').addEventListener('click', () => {
+      if (!CLIP.stage) { toast('剪贴板为空，请先点击某个阶段的 ⧉ 复制', 'err'); return; }
+      stagePasteInto(st, CLIP.stage, CLIP.stage.name);
+      refreshAll(); save();
+    });
     list.appendChild(div);
   });
+  pasteBtnsVisible();
 }
 $('btnAddStage').addEventListener('click', () => {
   const last = S.stages[S.stages.length - 1];
@@ -1211,9 +1289,12 @@ function renderSkillPlans() {
       <span class="st-name" title="点击改名">${esc(pl.name)}</span>
       <span class="st-range" title="点击修改等级区间 (后续方案自动衔接)">Lv.${pl.min}-${pl.max}</span>
       <span class="st-range">${(pl.gems || []).length} 技能</span>
+      <button class="st-cp st-copy" title="复制本方案技能">⧉</button>
+      <button class="st-cp st-paste" title="粘贴剪贴板的技能到本方案 (覆盖)">📋</button>
       <button class="st-del" title="删除方案">✕</button>`;
     div.addEventListener('click', ev => {
-      if (ev.target.classList.contains('st-del') || ev.target.closest('.st-range') ||
+      if (ev.target.classList.contains('st-del') || ev.target.classList.contains('st-cp') ||
+          ev.target.closest('.st-cp') || ev.target.closest('.st-range') ||
           ev.target.classList.contains('st-name') && ev.detail === 2) return;
       S.activeSkillPlan = i;
       refreshAll(); save();
@@ -1239,8 +1320,19 @@ function renderSkillPlans() {
       if (S.activeSkillPlan >= S.skillPlans.length) S.activeSkillPlan = S.skillPlans.length - 1;
       refreshAll(); save();
     });
+    div.querySelector('.st-copy').addEventListener('click', () => {
+      CLIP.plan = planClipFrom(pl);
+      pasteBtnsVisible();
+      toast(`已复制「${pl.name}」的技能: ${planClipSummary(pl)} — 可粘贴到其他方案或"粘贴为新方案"`);
+    });
+    div.querySelector('.st-paste').addEventListener('click', () => {
+      if (!CLIP.plan) { toast('剪贴板为空，请先点击某个方案的 ⧉ 复制', 'err'); return; }
+      planPasteInto(pl, CLIP.plan, CLIP.plan.name);
+      refreshAll(); save();
+    });
     list.appendChild(div);
   });
+  pasteBtnsVisible();
 }
 $('btnAddSkillPlan').addEventListener('click', () => {
   const last = S.skillPlans[S.skillPlans.length - 1];
