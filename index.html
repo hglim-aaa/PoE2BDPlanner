@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PoE2 BD 规划器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">⚔ PoE2 BD 规划器 <span class="ver">v0.8.4 · 升华二选一专精节点修复 (1点选1效果) / 武器组加点规则 / 编年史宝石分类</span></div>
+    <div class="top-actions">
+      <label>职业 <select id="classSel"></select></label>
+      <label>升华 <select id="ascSel"><option value="">未选择</option></select></label>
+      <button id="btnExport" class="btn">导出 .build</button>
+      <button id="btnImport" class="btn">导入 .build</button>
+      <input type="file" id="fileInput" accept=".build,.json" hidden>
+    </div>
+  </header>
+
+  <main id="layout">
+    <aside id="sidePanel">
+      <section class="panel">
+        <h3>方案阶段</h3>
+        <div id="stageList"></div>
+        <button id="btnAddStage" class="btn mini wide">＋ 添加阶段</button>
+        <div class="panel-note">
+          点击阶段切换编辑目标；在天赋树上加点会加入当前选中的阶段。
+          每阶段可调整「点数预算」，阶段区间决定导出的 level_interval。
+        </div>
+      </section>
+      <section class="panel">
+        <h3>技能方案 <span class="sub" id="skillPlanSub"></span></h3>
+        <div id="skillPlanList"></div>
+        <button id="btnAddSkillPlan" class="btn mini wide">＋ 添加技能方案</button>
+        <div id="skillList"></div>
+        <button id="btnAddSkill" class="btn mini wide">＋ 添加技能宝石</button>
+        <div class="panel-note">技能方案独立于天赋阶段：各自设置等级区间，导出时按方案区间写入 level_interval。</div>
+      </section>
+    </aside>
+
+    <section id="treeArea">
+      <div id="treeToolbar">
+        <button id="btnViewMode" class="btn mini toggle">视图: 当前阶段</button>
+        <span id="allocMode" class="alloc-mode">
+          <span class="am-label">加点:</span>
+          <button data-m="0" class="btn mini on">普通</button>
+          <button data-m="1" class="btn mini ws1">武器①</button>
+          <button data-m="2" class="btn mini ws2">武器②</button>
+        </span>
+        <button id="btnResetView" class="btn mini">主树视图</button>
+        <button id="btnFitAll" class="btn mini">整树视图</button>
+        <button id="btnToggleLabel" class="btn mini toggle">节点名: 开</button>
+        <span id="treeStats"></span>
+        <span id="warnBox"></span>
+      </div>
+      <svg id="treeSvg"></svg>
+      <div id="tooltip" hidden></div>
+    </section>
+  </main>
+
+  <div id="gemPicker" class="modal" hidden>
+    <div class="modal-box">
+      <div class="modal-head"><span id="gpTitle">选择宝石</span><button id="gpClose" class="btn mini">✕</button></div>
+      <input id="gpSearch" type="text" placeholder="搜索宝石名称…">
+      <div id="gpTabs"></div>
+      <div id="gpList"></div>
+    </div>
+  </div>
+
+  <div id="exportDlg" class="modal" hidden>
+    <div class="modal-box">
+      <div class="modal-head"><span>导出 .build</span><button id="exClose" class="btn mini">✕</button></div>
+      <div class="export-body">
+        <label>文件名 <input id="exName" type="text" placeholder="我的流派"></label>
+        <div class="export-note">扩展名 .build 自动添加；同名会更新左栏方案名。</div>
+        <button id="exConfirm" class="btn">导出</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" hidden></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

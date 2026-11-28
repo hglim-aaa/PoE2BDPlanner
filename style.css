@@ -1,0 +1,227 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  background: #0b0e14; color: #dfe4ee; font-size: 14px;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+
+/* ---------- 顶栏 ---------- */
+#topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 14px; background: #131824; border-bottom: 1px solid #232b3d;
+  flex: 0 0 auto;
+}
+.brand { font-weight: bold; font-size: 16px; color: #ffd76b; }
+.brand .ver { font-size: 11px; color: #8a94ab; font-weight: normal; margin-left: 6px; }
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.top-actions label { font-size: 12px; color: #b8c1d4; }
+.top-actions select {
+  background: #232b3d; color: #dfe4ee; border: 1px solid #3c4560;
+  border-radius: 5px; padding: 3px 8px; font-size: 13px; cursor: pointer;
+}
+.btn {
+  background: #232b3d; color: #dfe4ee; border: 1px solid #3c4560;
+  border-radius: 6px; padding: 5px 12px; font-size: 13px; cursor: pointer;
+  font-family: inherit; transition: background .15s;
+}
+.btn:hover { background: #2e3850; }
+.btn.mini { padding: 2px 8px; font-size: 12px; }
+.btn.wide { width: 100%; margin-top: 6px; }
+.btn.toggle.off { opacity: .55; }
+
+/* ---------- 布局 ---------- */
+#layout { flex: 1 1 auto; display: flex; min-height: 0; }
+#sidePanel {
+  width: 300px; flex: 0 0 auto; background: #10141d;
+  border-right: 1px solid #232b3d; overflow-y: auto; padding: 10px;
+}
+.panel { margin-bottom: 14px; background: #131824; border: 1px solid #232b3d; border-radius: 8px; padding: 10px; }
+.panel h3 { font-size: 13px; color: #ffd76b; margin-bottom: 8px; }
+.panel h3 .sub { font-size: 11px; color: #8a94ab; font-weight: normal; margin-left: 4px; }
+.panel-note { font-size: 11px; color: #8a94ab; line-height: 1.5; margin-top: 8px; }
+
+/* 阶段列表 */
+.stage-item {
+  display: flex; align-items: center; gap: 6px; padding: 6px 8px;
+  border: 1px solid #232b3d; border-radius: 6px; margin-bottom: 5px; cursor: pointer;
+  background: #0e121b;
+}
+.stage-item:hover { border-color: #3c4560; }
+.stage-item.on { border-color: #d3ab4a; background: #1a1f2e; }
+.stage-item .st-name { flex: 1 1 auto; font-size: 13px; min-width: 0; }
+.stage-item.on .st-name { color: #ffd76b; }
+.stage-item .st-range { font-size: 11px; color: #8a94ab; flex: 0 0 auto; cursor: pointer; }
+.stage-item .st-range:hover { color: #ffd76b; }
+/* 等级区间编辑输入框 */
+.stage-item .st-range input.st-lv {
+  width: 40px; background: #232b3d; color: #dfe4ee;
+  border: 1px solid #d3ab4a; border-radius: 4px; padding: 2px 3px;
+  font-size: 11px; text-align: center;
+}
+.stage-item .st-range .st-lv-sep { color: #8a94ab; margin: 0 1px; }
+.stage-item .st-pts {
+  width: 46px; flex: 0 0 auto; background: #232b3d; color: #dfe4ee;
+  border: 1px solid #3c4560; border-radius: 4px; padding: 2px 4px; font-size: 12px; text-align: center;
+}
+.stage-item .st-del { background: none; border: none; color: #6b7488; cursor: pointer; font-size: 13px; padding: 0 2px; }
+.stage-item .st-del:hover { color: #ff6b5e; }
+.stage-item input.st-name-edit {
+  flex: 1; background: #232b3d; color: #dfe4ee; border: 1px solid #3c4560;
+  border-radius: 4px; padding: 2px 6px; font-size: 13px; font-family: inherit;
+}
+
+/* 技能列表 */
+.gem-row {
+  border: 1px solid #232b3d; border-radius: 6px; padding: 6px 8px; margin-bottom: 6px;
+  background: #0e121b;
+}
+.gem-row .gr-main { display: flex; align-items: center; gap: 6px; }
+.gem-row .gr-name { flex: 1 1 auto; font-size: 13px; color: #e8d9a0; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gem-row .gr-tag { font-size: 10px; padding: 1px 5px; border-radius: 3px; flex: 0 0 auto; }
+.gem-row .gr-tag.active { background: #3a2c14; color: #ffbe4f; }
+.gem-row .gr-tag.support { background: #14303a; color: #5bc8de; }
+.gem-row .gr-del { background: none; border: none; color: #6b7488; cursor: pointer; }
+.gem-row .gr-del:hover { color: #ff6b5e; }
+.gem-row .gr-sups { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.gem-chip {
+  display: inline-flex; align-items: center; gap: 3px; font-size: 11px;
+  background: #14303a; color: #5bc8de; border-radius: 4px; padding: 2px 6px; cursor: pointer;
+}
+.gem-chip:hover { background: #1d4552; }
+.gem-chip .x { color: #6b8a94; }
+.gem-chip .x:hover { color: #ff6b5e; }
+.gem-add-sup { font-size: 11px; color: #5bc8de; background: none; border: 1px dashed #2a5560;
+  border-radius: 4px; padding: 2px 6px; cursor: pointer; }
+.gem-add-sup:hover { background: #14303a; }
+
+/* ---------- 天赋树区 ---------- */
+#treeArea { position: relative; flex: 1 1 auto; min-width: 0; background: radial-gradient(circle at 50% 42%, #0a0e16 0%, #06090f 55%, #030509 100%); }
+#treeSvg { width: 100%; height: 100%; display: block; cursor: grab; }
+#treeSvg.panning { cursor: grabbing; }
+#treeToolbar {
+  position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+  z-index: 6; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: rgba(15,18,25,.93); border: 1px solid #3a4152; border-radius: 9px;
+  padding: 5px 10px; white-space: nowrap; max-width: calc(100% - 16px);
+}
+#treeStats { font-size: 12px; color: #dfe4ee; background: rgba(20,27,42,.82); padding: 3px 8px; border-radius: 4px; }
+#warnBox { font-size: 12px; color: #ffb3ab; background: rgba(60,20,18,.85); padding: 3px 8px; border-radius: 4px; }
+#warnBox:empty { display: none; }
+
+/* 加点类型选择 (普通 / 武器组① / 武器组②) */
+.alloc-mode {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(20,27,42,.82); padding: 2px 6px; border-radius: 6px;
+}
+.alloc-mode .am-label { font-size: 11px; color: #b8c1d4; margin-right: 2px; }
+.alloc-mode .btn { opacity: .6; }
+.alloc-mode .btn.on { opacity: 1; outline: 1px solid currentColor; }
+.alloc-mode .btn.ws1 { color: #ff6b5e; }
+.alloc-mode .btn.ws2 { color: #5be07e; }
+.alloc-mode .btn.on:not(.ws1):not(.ws2) { color: #e2a94d; }
+
+/* ---------- SVG ---------- */
+#treeSvg .edge { stroke: #3d3729; stroke-width: max(calc(11px * var(--ks, 1)), calc(1.4px * var(--inv, 1))); fill: none; }
+#treeSvg .edge.on { stroke-width: max(calc(20px * var(--ks, 1)), calc(2.6px * var(--inv, 1))); }
+#treeSvg .node { cursor: pointer; }
+#treeSvg .node .backing { stroke: none; fill: #10151f; transition: opacity .15s; }
+#treeSvg .node.canclick:hover .backing { filter: brightness(1.6); }
+#treeSvg .node.canclick:hover .halo { opacity: .55; }
+/* 全部节点均可点击 (自动寻路铺路), 给轻微悬停反馈 */
+#treeSvg .node:not(.canclick):hover .backing { filter: brightness(1.3); }
+#treeSvg .art-ring-outer { fill: none; stroke: #1b1913; stroke-width: 34; }
+#treeSvg .art-ring-mid { fill: none; stroke: #3d3320; stroke-width: 12; opacity: .9; }
+#treeSvg .art-ring-inner { fill: none; stroke: #6a5830; stroke-width: 3; opacity: .75; }
+#treeSvg .art-rim-knot { fill: #262015; stroke: #55462a; stroke-width: 3; }
+#treeSvg .node .halo { fill: none; stroke-width: max(calc(9px * var(--ks, 1)), calc(1.4px * var(--inv, 1))); }
+#treeSvg .node.canclick .backing { fill: #232c40; }
+#treeSvg .node.dim2 { opacity: .12; pointer-events: none; }
+#treeSvg .edge.dim2 { opacity: .1; }
+#treeSvg .nlabel {
+  font-size: max(calc(30px * var(--ks, 1)), 0px); fill: #c9d2e4; text-anchor: middle;
+  pointer-events: none; paint-order: stroke; stroke: rgba(5,8,14,.85); stroke-width: 3px;
+  font-family: "Microsoft YaHei", sans-serif; user-select: none;
+}
+#treeSvg .node .jewelslot { pointer-events: auto; }
+
+/* ---------- Tooltip ---------- */
+#tooltip {
+  position: absolute; z-index: 10; pointer-events: none; max-width: 340px;
+  background: rgba(10,13,20,.96); border: 1px solid #3a4152; border-radius: 7px;
+  padding: 8px 11px; font-size: 12px; line-height: 1.55; color: #dfe4ee;
+  box-shadow: 0 4px 18px rgba(0,0,0,.5);
+}
+#tooltip .tt-name { font-size: 14px; font-weight: bold; color: #ffd76b; margin-bottom: 3px; }
+#tooltip .tt-name.ws1 { color: #ff6b5e; }
+#tooltip .tt-name.ws2 { color: #5be07e; }
+#tooltip .tt-type { font-size: 11px; color: #8a94ab; margin-bottom: 4px; }
+#tooltip .tt-stats { white-space: pre-wrap; color: #b8c8e8; }
+#tooltip .tt-stage { margin-top: 4px; font-size: 12px; }
+
+/* ---------- 弹窗 / 提示 ---------- */
+.modal {
+  position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.55);
+  display: flex; align-items: center; justify-content: center;
+}
+.modal[hidden] { display: none; }
+.modal-box {
+  width: 460px; max-height: 70vh; background: #131824; border: 1px solid #3c4560;
+  border-radius: 10px; display: flex; flex-direction: column; overflow: hidden;
+}
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; border-bottom: 1px solid #232b3d; font-size: 14px; color: #ffd76b;
+}
+#gpSearch {
+  margin: 10px 14px 4px; padding: 6px 10px; background: #0e121b; color: #dfe4ee;
+  border: 1px solid #3c4560; border-radius: 6px; font-size: 13px; font-family: inherit;
+}
+#gpList { flex: 1 1 auto; overflow-y: auto; padding: 8px 14px 14px; }
+/* 宝石分组标签页 (游戏内属性分组) */
+#gpTabs { display: flex; gap: 6px; padding: 0 14px; flex-wrap: wrap; }
+.gp-tab {
+  background: #161c2a; border: 1px solid #2a3348; color: #aab3c8;
+  padding: 3px 12px; border-radius: 14px; cursor: pointer; font-size: 12px;
+}
+.gp-tab:hover { border-color: #3c4560; color: #dfe4ee; }
+.gp-tab.on {
+  background: #232c40; border-color: var(--tab-c, #d3ab4a);
+  color: var(--tab-c, #ffd76b);
+}
+/* 分组标题 */
+.gp-group {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: #8a94ab; font-weight: 600;
+  padding: 8px 4px 4px; letter-spacing: 1px;
+}
+.gp-group-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto; }
+.export-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.export-body label { display: flex; align-items: center; gap: 8px; color: #aab3c8; font-size: 13px; }
+.export-body input {
+  flex: 1 1 auto; padding: 7px 10px; background: #0e121b; color: #dfe4ee;
+  border: 1px solid #3c4560; border-radius: 6px; font-size: 13px; font-family: inherit;
+}
+.export-body input:focus { outline: none; border-color: #ffd257; }
+.export-note { color: #6b768f; font-size: 12px; }
+.export-body .btn { align-self: flex-end; }
+.gp-item {
+  padding: 6px 9px; border-radius: 6px; cursor: pointer; font-size: 13px;
+  display: flex; align-items: center; gap: 8px;
+}
+.gp-item:hover { background: #1d2537; }
+.gp-item .gp-sub { font-size: 11px; color: #8a94ab; }
+
+#toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  z-index: 60; background: rgba(24,30,46,.96); border: 1px solid #3c4560;
+  color: #dfe4ee; font-size: 13px; padding: 8px 16px; border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.5); pointer-events: none;
+}
+#toast.err { border-color: #7a3b34; color: #ffb3ab; }
+
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: #2a3145; border-radius: 5px; }
+::-webkit-scrollbar-track { background: transparent; }

@@ -1,0 +1,44 @@
+{
+ "cats": {
+  "mace": {
+   "label": "锤",
+   "color": "#c9803c",
+   "order": 1
+  },
+  "bow": {
+   "label": "弓",
+   "color": "#59b359",
+   "order": 2
+  },
+  "crossbow": {
+   "label": "战弩",
+   "color": "#b87848",
+   "order": 3
+  },
+  "spear": {
+   "label": "战矛",
+   "color": "#8fbf5a",
+   "order": 4
+  },
+  "quarterstaff": {
+   "label": "节杖",
+   "color": "#5f97dd",
+   "order": 5
+  },
+  "elemental": {
+   "label": "元素",
+   "color": "#5fa8dd",
+   "order": 6
+  },
+  "occult": {
+   "label": "秘术",
+   "color": "#9a6fd0",
+   "order": 7
+  },
+  "primal": {
+   "label": "原始",
+   "color": "#d3934a",
+   "order": 8
+  }
+ }
+}

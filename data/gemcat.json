@@ -1,0 +1,1968 @@
+{
+ "_src": "poe2db.tw 编年史简体版 Gemcutting 面板 (Uncut Skill Gem / Uncut Spirit Gem); 键=英文名归一化(小写去空格标点); cn=编年史简体名",
+ "cats": {
+  "mace": {
+   "label": "锤",
+   "color": "#c9803c",
+   "order": 1
+  },
+  "bow": {
+   "label": "弓",
+   "color": "#59b359",
+   "order": 2
+  },
+  "crossbow": {
+   "label": "战弩",
+   "color": "#b87848",
+   "order": 3
+  },
+  "spear": {
+   "label": "战矛",
+   "color": "#8fbf5a",
+   "order": 4
+  },
+  "quarterstaff": {
+   "label": "节杖",
+   "color": "#5f97dd",
+   "order": 5
+  },
+  "elemental": {
+   "label": "元素",
+   "color": "#5fa8dd",
+   "order": 6
+  },
+  "occult": {
+   "label": "秘术",
+   "color": "#9a6fd0",
+   "order": 7
+  },
+  "primal": {
+   "label": "原始",
+   "color": "#d3934a",
+   "order": 8
+  }
+ },
+ "catCN": {
+  "mace": "锤",
+  "bow": "弓",
+  "crossbow": "战弩",
+  "spear": "战矛",
+  "quarterstaff": "节杖",
+  "elemental": "元素",
+  "occult": "秘术",
+  "primal": "原始"
+ },
+ "tierLv": {
+  "1": 1,
+  "3": 6,
+  "5": 14,
+  "7": 22,
+  "9": 31,
+  "11": 41,
+  "13": 52,
+  "4": 4,
+  "8": 8,
+  "14": 14
+ },
+ "gems": {
+  "unearth": {
+   "cn": "尸术矢",
+   "c": [
+    "occult"
+   ],
+   "t": 1
+  },
+  "contagion": {
+   "cn": "瘟疫",
+   "c": [
+    "occult"
+   ],
+   "t": 1
+  },
+  "skeletalsniper": {
+   "cn": "魔侍神射手",
+   "c": [
+    "occult"
+   ],
+   "t": 1
+  },
+  "enfeeble": {
+   "cn": "衰弱",
+   "c": [
+    "occult"
+   ],
+   "t": 3
+  },
+  "bonecage": {
+   "cn": "画地为牢",
+   "c": [
+    "occult"
+   ],
+   "t": 3
+  },
+  "essencedrain": {
+   "cn": "精华吸取",
+   "c": [
+    "occult"
+   ],
+   "t": 3
+  },
+  "skeletalarsonist": {
+   "cn": "魔侍焚焰使",
+   "c": [
+    "occult"
+   ],
+   "t": 3
+  },
+  "raisezombie": {
+   "cn": "魔卫复苏",
+   "c": [
+    "occult"
+   ],
+   "t": 5
+  },
+  "bonestorm": {
+   "cn": "尖刺风暴",
+   "c": [
+    "occult"
+   ],
+   "t": 5
+  },
+  "painoffering": {
+   "cn": "苦痛奉献",
+   "c": [
+    "occult"
+   ],
+   "t": 5
+  },
+  "skeletalfrostmage": {
+   "cn": "魔侍冰霜法师",
+   "c": [
+    "occult"
+   ],
+   "t": 5
+  },
+  "vulnerability": {
+   "cn": "脆弱",
+   "c": [
+    "occult"
+   ],
+   "t": 7
+  },
+  "bindspectre": {
+   "cn": "束缚灵体",
+   "c": [
+    "occult"
+   ],
+   "t": 7
+  },
+  "detonatedead": {
+   "cn": "爆灵术",
+   "c": [
+    "occult"
+   ],
+   "t": 7
+  },
+  "profaneritual": {
+   "cn": "不敬之礼",
+   "c": [
+    "occult"
+   ],
+   "t": 7
+  },
+  "skeletalreaver": {
+   "cn": "魔侍掠夺者",
+   "c": [
+    "occult"
+   ],
+   "t": 9
+  },
+  "despair": {
+   "cn": "绝望",
+   "c": [
+    "occult"
+   ],
+   "t": 9
+  },
+  "darkeffigy": {
+   "cn": "黑暗塑像",
+   "c": [
+    "occult"
+   ],
+   "t": 9
+  },
+  "skeletalstormmage": {
+   "cn": "魔侍风暴法师",
+   "c": [
+    "occult"
+   ],
+   "t": 11
+  },
+  "hexblast": {
+   "cn": "魔蛊爆炸",
+   "c": [
+    "occult"
+   ],
+   "t": 11
+  },
+  "boneoffering": {
+   "cn": "装甲奉献",
+   "c": [
+    "occult"
+   ],
+   "t": 11
+  },
+  "skeletalbrute": {
+   "cn": "魔侍蛮兵",
+   "c": [
+    "occult"
+   ],
+   "t": 13
+  },
+  "skeletalcleric": {
+   "cn": "魔侍祭司",
+   "c": [
+    "occult"
+   ],
+   "t": 13
+  },
+  "souloffering": {
+   "cn": "灵之奉献",
+   "c": [
+    "occult"
+   ],
+   "t": 13
+  },
+  "lightningarrow": {
+   "cn": "闪电箭矢",
+   "c": [
+    "bow"
+   ],
+   "t": 1
+  },
+  "escapeshot": {
+   "cn": "逃脱射击",
+   "c": [
+    "bow"
+   ],
+   "t": 1
+  },
+  "poisonburstarrow": {
+   "cn": "毒爆箭",
+   "c": [
+    "bow"
+   ],
+   "t": 1
+  },
+  "lightningrod": {
+   "cn": "引雷针",
+   "c": [
+    "bow"
+   ],
+   "t": 1
+  },
+  "freezingsalvo": {
+   "cn": "冻结齐射",
+   "c": [
+    "bow"
+   ],
+   "t": 3
+  },
+  "stormcallerarrow": {
+   "cn": "唤雷箭",
+   "c": [
+    "bow"
+   ],
+   "t": 3
+  },
+  "snipe": {
+   "cn": "狙击",
+   "c": [
+    "bow"
+   ],
+   "t": 3
+  },
+  "vinearrow": {
+   "cn": "藤缠箭",
+   "c": [
+    "bow"
+   ],
+   "t": 3
+  },
+  "icetippedarrows": {
+   "cn": "冰尖箭矢",
+   "c": [
+    "bow"
+   ],
+   "t": 5
+  },
+  "barrage": {
+   "cn": "弹幕",
+   "c": [
+    "bow",
+    "spear"
+   ],
+   "t": 5
+  },
+  "toxicgrowth": {
+   "cn": "剧毒增生",
+   "c": [
+    "bow"
+   ],
+   "t": 5
+  },
+  "electrocutingarrow": {
+   "cn": "电殛箭",
+   "c": [
+    "bow"
+   ],
+   "t": 5
+  },
+  "gasarrow": {
+   "cn": "瓦斯之箭",
+   "c": [
+    "bow"
+   ],
+   "t": 7
+  },
+  "voltaicmark": {
+   "cn": "流电印记",
+   "c": [
+    "bow"
+   ],
+   "t": 7
+  },
+  "freezingmark": {
+   "cn": "冰冻印记",
+   "c": [
+    "bow",
+    "quarterstaff"
+   ],
+   "t": 7
+  },
+  "snipersmark": {
+   "cn": "狙击印记",
+   "c": [
+    "bow"
+   ],
+   "t": 7
+  },
+  "iceshot": {
+   "cn": "冰霜射击",
+   "c": [
+    "bow"
+   ],
+   "t": 9
+  },
+  "detonatingarrow": {
+   "cn": "爆破箭",
+   "c": [
+    "bow"
+   ],
+   "t": 9
+  },
+  "rainofarrows": {
+   "cn": "箭雨",
+   "c": [
+    "bow"
+   ],
+   "t": 9
+  },
+  "shockchainarrow": {
+   "cn": "连环震击箭",
+   "c": [
+    "bow"
+   ],
+   "t": 11
+  },
+  "tornadoshot": {
+   "cn": "龙卷射击",
+   "c": [
+    "bow"
+   ],
+   "t": 11
+  },
+  "magneticsalvo": {
+   "cn": "磁性齐射",
+   "c": [
+    "bow"
+   ],
+   "t": 13
+  },
+  "spiralvolley": {
+   "cn": "螺旋齐射",
+   "c": [
+    "bow"
+   ],
+   "t": 13
+  },
+  "toxicdomain": {
+   "cn": "毒性领域",
+   "c": [
+    "bow"
+   ],
+   "t": 13
+  },
+  "rollingslam": {
+   "cn": "轰动猛击",
+   "c": [
+    "mace"
+   ],
+   "t": 1
+  },
+  "boneshatter": {
+   "cn": "七伤破",
+   "c": [
+    "mace"
+   ],
+   "t": 1
+  },
+  "earthquake": {
+   "cn": "震地",
+   "c": [
+    "mace"
+   ],
+   "t": 1
+  },
+  "shieldcharge": {
+   "cn": "重盾冲锋",
+   "c": [
+    "mace"
+   ],
+   "t": 3
+  },
+  "shockwavetotem": {
+   "cn": "震波图腾",
+   "c": [
+    "mace",
+    "primal"
+   ],
+   "t": 3
+  },
+  "armourbreaker": {
+   "cn": "摧甲重击",
+   "c": [
+    "mace"
+   ],
+   "t": 3
+  },
+  "infernalcry": {
+   "cn": "炽焰战吼",
+   "c": [
+    "mace"
+   ],
+   "t": 3
+  },
+  "moltenblast": {
+   "cn": "熔岩爆裂",
+   "c": [
+    "mace"
+   ],
+   "t": 5
+  },
+  "perfectstrike": {
+   "cn": "完美一击",
+   "c": [
+    "mace"
+   ],
+   "t": 5
+  },
+  "resonatingshield": {
+   "cn": "共振护盾",
+   "c": [
+    "mace"
+   ],
+   "t": 5
+  },
+  "shieldwall": {
+   "cn": "盾墙",
+   "c": [
+    "mace"
+   ],
+   "t": 7
+  },
+  "earthshatter": {
+   "cn": "碎地重击",
+   "c": [
+    "mace"
+   ],
+   "t": 7
+  },
+  "volcanicfissure": {
+   "cn": "火山裂缝",
+   "c": [
+    "mace"
+   ],
+   "t": 7
+  },
+  "leapslam": {
+   "cn": "跃击",
+   "c": [
+    "mace"
+   ],
+   "t": 7
+  },
+  "fortifyingcry": {
+   "cn": "坚韧战吼",
+   "c": [
+    "mace"
+   ],
+   "t": 9
+  },
+  "forgehammer": {
+   "cn": "锻造之锤",
+   "c": [
+    "mace"
+   ],
+   "t": 9
+  },
+  "sunder": {
+   "cn": "大地震击",
+   "c": [
+    "mace"
+   ],
+   "t": 9
+  },
+  "superchargedslam": {
+   "cn": "蓄威神锤",
+   "c": [
+    "mace"
+   ],
+   "t": 11
+  },
+  "seismiccry": {
+   "cn": "震地战吼",
+   "c": [
+    "mace"
+   ],
+   "t": 11
+  },
+  "stampede": {
+   "cn": "奔踏",
+   "c": [
+    "mace"
+   ],
+   "t": 11
+  },
+  "ancestralcry": {
+   "cn": "先祖战吼",
+   "c": [
+    "mace"
+   ],
+   "t": 13
+  },
+  "hammerofthegods": {
+   "cn": "诸天之锤",
+   "c": [
+    "mace"
+   ],
+   "t": 13
+  },
+  "ancestralwarriortotem": {
+   "cn": "先祖战士图腾",
+   "c": [
+    "mace"
+   ],
+   "t": 13
+  },
+  "spark": {
+   "cn": "电球",
+   "c": [
+    "elemental"
+   ],
+   "t": 1
+  },
+  "icenova": {
+   "cn": "冰霜新星",
+   "c": [
+    "elemental"
+   ],
+   "t": 1
+  },
+  "flamewall": {
+   "cn": "烈焰之墙",
+   "c": [
+    "elemental"
+   ],
+   "t": 1
+  },
+  "frostbomb": {
+   "cn": "寒霜爆",
+   "c": [
+    "elemental"
+   ],
+   "t": 1
+  },
+  "frostdarts": {
+   "cn": "冰霜飞镖",
+   "c": [
+    "elemental"
+   ],
+   "t": 3
+  },
+  "livingbomb": {
+   "cn": "活动炸弹",
+   "c": [
+    "elemental"
+   ],
+   "t": 3
+  },
+  "fireball": {
+   "cn": "火球",
+   "c": [
+    "elemental"
+   ],
+   "t": 3
+  },
+  "orbofstorms": {
+   "cn": "风暴漩涡",
+   "c": [
+    "elemental"
+   ],
+   "t": 3
+  },
+  "arc": {
+   "cn": "电弧",
+   "c": [
+    "elemental"
+   ],
+   "t": 5
+  },
+  "frostbolt": {
+   "cn": "寒冰弹",
+   "c": [
+    "elemental"
+   ],
+   "t": 5
+  },
+  "snap": {
+   "cn": "激变",
+   "c": [
+    "elemental"
+   ],
+   "t": 5
+  },
+  "emberfusillade": {
+   "cn": "灰烬连射",
+   "c": [
+    "elemental"
+   ],
+   "t": 5
+  },
+  "elementalweakness": {
+   "cn": "元素要害",
+   "c": [
+    "elemental"
+   ],
+   "t": 7
+  },
+  "manatempest": {
+   "cn": "魔力风暴",
+   "c": [
+    "elemental"
+   ],
+   "t": 7
+  },
+  "temporalchains": {
+   "cn": "时空锁链",
+   "c": [
+    "elemental"
+   ],
+   "t": 7
+  },
+  "incinerate": {
+   "cn": "烧毁",
+   "c": [
+    "elemental"
+   ],
+   "t": 9
+  },
+  "lightningwarp": {
+   "cn": "闪电传送",
+   "c": [
+    "elemental"
+   ],
+   "t": 9
+  },
+  "frostwall": {
+   "cn": "冰墙",
+   "c": [
+    "elemental"
+   ],
+   "t": 9
+  },
+  "balllightning": {
+   "cn": "天雷之珠",
+   "c": [
+    "elemental"
+   ],
+   "t": 11
+  },
+  "firestorm": {
+   "cn": "烈炎风暴",
+   "c": [
+    "elemental"
+   ],
+   "t": 11
+  },
+  "comet": {
+   "cn": "彗星落",
+   "c": [
+    "elemental"
+   ],
+   "t": 11
+  },
+  "flameblast": {
+   "cn": "烈焰爆破",
+   "c": [
+    "elemental"
+   ],
+   "t": 13
+  },
+  "eyeofwinter": {
+   "cn": "凛冬之眼",
+   "c": [
+    "elemental"
+   ],
+   "t": 13
+  },
+  "lightningconduit": {
+   "cn": "闪电通道",
+   "c": [
+    "elemental"
+   ],
+   "t": 13
+  },
+  "disengage": {
+   "cn": "退避三舍",
+   "c": [
+    "spear"
+   ],
+   "t": 1
+  },
+  "whirlingslash": {
+   "cn": "回旋挥斩",
+   "c": [
+    "spear"
+   ],
+   "t": 1
+  },
+  "twister": {
+   "cn": "旋龙",
+   "c": [
+    "spear"
+   ],
+   "t": 1
+  },
+  "explosivespear": {
+   "cn": "爆破战矛",
+   "c": [
+    "spear"
+   ],
+   "t": 1
+  },
+  "rake": {
+   "cn": "斜掠",
+   "c": [
+    "spear"
+   ],
+   "t": 3
+  },
+  "fangsoffrost": {
+   "cn": "刺骨寒冰",
+   "c": [
+    "spear"
+   ],
+   "t": 3
+  },
+  "lightningspear": {
+   "cn": "闪电战矛",
+   "c": [
+    "spear"
+   ],
+   "t": 3
+  },
+  "culltheweak": {
+   "cn": "终结弱者",
+   "c": [
+    "spear"
+   ],
+   "t": 3
+  },
+  "rapidassault": {
+   "cn": "极速进攻",
+   "c": [
+    "spear"
+   ],
+   "t": 5
+  },
+  "stormlance": {
+   "cn": "岚舞长枪",
+   "c": [
+    "spear"
+   ],
+   "t": 5
+  },
+  "spearfield": {
+   "cn": "枪林矛阵",
+   "c": [
+    "spear"
+   ],
+   "t": 5
+  },
+  "glaciallance": {
+   "cn": "冰川长枪",
+   "c": [
+    "spear"
+   ],
+   "t": 7
+  },
+  "bloodhunt": {
+   "cn": "猎血寻腥",
+   "c": [
+    "spear"
+   ],
+   "t": 7
+  },
+  "tamebeast": {
+   "cn": "驯服野兽",
+   "c": [
+    "spear"
+   ],
+   "t": 7
+  },
+  "thunderousleap": {
+   "cn": "雷鸣飞跃",
+   "c": [
+    "spear"
+   ],
+   "t": 9
+  },
+  "primalstrikes": {
+   "cn": "原始打击",
+   "c": [
+    "spear"
+   ],
+   "t": 9
+  },
+  "bloodhoundsmark": {
+   "cn": "血犬印记",
+   "c": [
+    "spear"
+   ],
+   "t": 9
+  },
+  "elementalsundering": {
+   "cn": "元素碎裂",
+   "c": [
+    "spear"
+   ],
+   "t": 11
+  },
+  "whirlwindlance": {
+   "cn": "旋风投枪",
+   "c": [
+    "spear"
+   ],
+   "t": 11
+  },
+  "spearofsolaris": {
+   "cn": "日耀之矛",
+   "c": [
+    "spear"
+   ],
+   "t": 13
+  },
+  "windserpentsfury": {
+   "cn": "腾蛇之怒",
+   "c": [
+    "spear"
+   ],
+   "t": 13
+  },
+  "explosivegrenade": {
+   "cn": "高爆榴弹",
+   "c": [
+    "crossbow"
+   ],
+   "t": 1
+  },
+  "permafrostbolts": {
+   "cn": "永冻弩箭",
+   "c": [
+    "crossbow"
+   ],
+   "t": 1
+  },
+  "fragmentationrounds": {
+   "cn": "碎裂弹药",
+   "c": [
+    "crossbow"
+   ],
+   "t": 1
+  },
+  "armourpiercingrounds": {
+   "cn": "贯甲弹药",
+   "c": [
+    "crossbow"
+   ],
+   "t": 1
+  },
+  "flashgrenade": {
+   "cn": "闪光榴弹",
+   "c": [
+    "crossbow"
+   ],
+   "t": 3
+  },
+  "highvelocityrounds": {
+   "cn": "高速弹药",
+   "c": [
+    "crossbow"
+   ],
+   "t": 3
+  },
+  "incendiaryshot": {
+   "cn": "燃烧射击",
+   "c": [
+    "crossbow"
+   ],
+   "t": 3
+  },
+  "galvanicshards": {
+   "cn": "电光散射",
+   "c": [
+    "crossbow"
+   ],
+   "t": 5
+  },
+  "iceshards": {
+   "cn": "冰屑",
+   "c": [
+    "crossbow"
+   ],
+   "t": 5
+  },
+  "gasgrenade": {
+   "cn": "瓦斯榴弹",
+   "c": [
+    "crossbow"
+   ],
+   "t": 5
+  },
+  "rapidshot": {
+   "cn": "快速射击",
+   "c": [
+    "crossbow"
+   ],
+   "t": 5
+  },
+  "artilleryballista": {
+   "cn": "火力弩炮",
+   "c": [
+    "crossbow"
+   ],
+   "t": 7
+  },
+  "glacialbolt": {
+   "cn": "冰川弩箭",
+   "c": [
+    "crossbow"
+   ],
+   "t": 7
+  },
+  "explosiveshot": {
+   "cn": "爆炸射击",
+   "c": [
+    "crossbow"
+   ],
+   "t": 7
+  },
+  "voltaicgrenade": {
+   "cn": "电涌榴弹",
+   "c": [
+    "crossbow"
+   ],
+   "t": 7
+  },
+  "oilgrenade": {
+   "cn": "黏油榴弹",
+   "c": [
+    "crossbow"
+   ],
+   "t": 9
+  },
+  "siegeballista": {
+   "cn": "攻城炮台",
+   "c": [
+    "crossbow"
+   ],
+   "t": 9
+  },
+  "stormblastbolts": {
+   "cn": "轰雷弩箭",
+   "c": [
+    "crossbow"
+   ],
+   "t": 9
+  },
+  "hailstormrounds": {
+   "cn": "冰雹弹药",
+   "c": [
+    "crossbow"
+   ],
+   "t": 11
+  },
+  "shockburstrounds": {
+   "cn": "震爆弹药",
+   "c": [
+    "crossbow"
+   ],
+   "t": 11
+  },
+  "emergencyreload": {
+   "cn": "紧急装填",
+   "c": [
+    "crossbow"
+   ],
+   "t": 11
+  },
+  "mortarcannon": {
+   "cn": "迫击大炮",
+   "c": [
+    "crossbow"
+   ],
+   "t": 11
+  },
+  "siegecascade": {
+   "cn": "摧城倾泻",
+   "c": [
+    "crossbow"
+   ],
+   "t": 13
+  },
+  "plasmablast": {
+   "cn": "离子轰击",
+   "c": [
+    "crossbow"
+   ],
+   "t": 13
+  },
+  "clustergrenade": {
+   "cn": "集束榴弹",
+   "c": [
+    "crossbow"
+   ],
+   "t": 13
+  },
+  "fallingthunder": {
+   "cn": "霹雳闪",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 1
+  },
+  "frozenlocus": {
+   "cn": "冰凌座",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 1
+  },
+  "killingpalm": {
+   "cn": "终结掌",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 1
+  },
+  "glacialcascade": {
+   "cn": "冰川之刺",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 1
+  },
+  "staggeringpalm": {
+   "cn": "惊风掌",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 3
+  },
+  "tempestbell": {
+   "cn": "风雷钟",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 3
+  },
+  "windblast": {
+   "cn": "迅风爆",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 3
+  },
+  "icestrike": {
+   "cn": "幽寒打",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 5
+  },
+  "tempestflurry": {
+   "cn": "风暴乱舞",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 5
+  },
+  "vaultingimpact": {
+   "cn": "跳跃撞击",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 5
+  },
+  "waveoffrost": {
+   "cn": "寒霜浪涌",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 7
+  },
+  "siphoningstrike": {
+   "cn": "汲能击",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 7
+  },
+  "stormwave": {
+   "cn": "移风岚",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 7
+  },
+  "chargedstaff": {
+   "cn": "充能杖",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 9
+  },
+  "mantraofdestruction": {
+   "cn": "毁灭之兆",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 9
+  },
+  "handofchayula": {
+   "cn": "夏乌拉之手",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 9
+  },
+  "shatteringpalm": {
+   "cn": "冰裂掌",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 11
+  },
+  "whirlingassault": {
+   "cn": "旋风击",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 11
+  },
+  "flickerstrike": {
+   "cn": "闪现打击",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 13
+  },
+  "gatheringstorm": {
+   "cn": "聚风雨",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 13
+  },
+  "lunarassault": {
+   "cn": "月痕突袭",
+   "c": [
+    "primal"
+   ],
+   "t": 1
+  },
+  "entangle": {
+   "cn": "纠缠",
+   "c": [
+    "primal"
+   ],
+   "t": 1
+  },
+  "volcano": {
+   "cn": "火山",
+   "c": [
+    "primal"
+   ],
+   "t": 1
+  },
+  "rollingmagma": {
+   "cn": "熔岩奔涌",
+   "c": [
+    "primal"
+   ],
+   "t": 3
+  },
+  "wingblast": {
+   "cn": "烈风吹袭",
+   "c": [
+    "primal"
+   ],
+   "t": 3
+  },
+  "pounce": {
+   "cn": "巨狼猛扑",
+   "c": [
+    "primal"
+   ],
+   "t": 3
+  },
+  "thunderstorm": {
+   "cn": "雷霆风暴",
+   "c": [
+    "primal"
+   ],
+   "t": 5
+  },
+  "devour": {
+   "cn": "吞噬",
+   "c": [
+    "primal"
+   ],
+   "t": 5
+  },
+  "arctichowl": {
+   "cn": "极地战嚎",
+   "c": [
+    "primal"
+   ],
+   "t": 5
+  },
+  "furyofthemountain": {
+   "cn": "山岳之怒",
+   "c": [
+    "primal"
+   ],
+   "t": 5
+  },
+  "ferociousroar": {
+   "cn": "凶蛮咆哮",
+   "c": [
+    "primal"
+   ],
+   "t": 7
+  },
+  "spelltotem": {
+   "cn": "法术图腾",
+   "c": [
+    "primal"
+   ],
+   "t": 7
+  },
+  "crossslash": {
+   "cn": "双爪劈击",
+   "c": [
+    "primal"
+   ],
+   "t": 7
+  },
+  "thrashingvines": {
+   "cn": "鞭笞藤蔓",
+   "c": [
+    "primal"
+   ],
+   "t": 9
+  },
+  "oilbarrage": {
+   "cn": "黏油炮弹",
+   "c": [
+    "primal"
+   ],
+   "t": 9
+  },
+  "rampage": {
+   "cn": "横冲直撞",
+   "c": [
+    "primal"
+   ],
+   "t": 11
+  },
+  "tornado": {
+   "cn": "龙卷旋风",
+   "c": [
+    "primal"
+   ],
+   "t": 11
+  },
+  "flamebreath": {
+   "cn": "龙炎吐息",
+   "c": [
+    "primal"
+   ],
+   "t": 13
+  },
+  "lunarblessing": {
+   "cn": "月神赐福",
+   "c": [
+    "primal"
+   ],
+   "t": 13
+  },
+  "walkingcalamity": {
+   "cn": "灾厄行者",
+   "c": [
+    "primal"
+   ],
+   "t": 13
+  },
+  "grimfeast": {
+   "cn": "饕餮飨宴",
+   "c": [
+    "occult"
+   ],
+   "t": 4
+  },
+  "witheringpresence": {
+   "cn": "凋零姿态",
+   "c": [
+    "occult"
+   ],
+   "t": 4
+  },
+  "ravenousswarm": {
+   "cn": "饕餮虫群",
+   "c": [
+    "occult"
+   ],
+   "t": 4
+  },
+  "convalescence": {
+   "cn": "康复",
+   "c": [
+    "occult",
+    "elemental"
+   ],
+   "t": 4
+  },
+  "blasphemy": {
+   "cn": "诅咒光环",
+   "c": [
+    "occult"
+   ],
+   "t": 8
+  },
+  "barrierinvocation": {
+   "cn": "屏障咒言",
+   "c": [
+    "occult",
+    "elemental",
+    "quarterstaff"
+   ],
+   "t": 8
+  },
+  "castonminiondeath": {
+   "cn": "召唤生物死亡时施放",
+   "c": [
+    "occult"
+   ],
+   "t": 8
+  },
+  "castoncritical": {
+   "cn": "暴击时施放",
+   "c": [
+    "occult"
+   ],
+   "t": 14
+  },
+  "sacrifice": {
+   "cn": "替代牺牲",
+   "c": [
+    "occult"
+   ],
+   "t": 14
+  },
+  "heraldofthunder": {
+   "cn": "闪电之捷",
+   "c": [
+    "bow",
+    "spear",
+    "crossbow",
+    "quarterstaff"
+   ],
+   "t": 4
+  },
+  "plaguebearer": {
+   "cn": "瘟疫使者",
+   "c": [
+    "bow"
+   ],
+   "t": 4
+  },
+  "winddancer": {
+   "cn": "风舞者",
+   "c": [
+    "bow",
+    "spear"
+   ],
+   "t": 4
+  },
+  "heraldofplague": {
+   "cn": "荒芜之捷",
+   "c": [
+    "bow"
+   ],
+   "t": 8
+  },
+  "combatfrenzy": {
+   "cn": "战斗狂怒",
+   "c": [
+    "bow",
+    "spear"
+   ],
+   "t": 8
+  },
+  "alchemistsboon": {
+   "cn": "炼金师的恩典",
+   "c": [
+    "bow"
+   ],
+   "t": 14
+  },
+  "heraldofash": {
+   "cn": "灰烬之捷",
+   "c": [
+    "mace",
+    "primal"
+   ],
+   "t": 4
+  },
+  "magmabarrier": {
+   "cn": "岩浆屏障",
+   "c": [
+    "mace"
+   ],
+   "t": 4
+  },
+  "scavengedplating": {
+   "cn": "装甲回收",
+   "c": [
+    "mace"
+   ],
+   "t": 4
+  },
+  "ironward": {
+   "cn": "钢铁看守",
+   "c": [
+    "mace"
+   ],
+   "t": 4
+  },
+  "overwhelmingpresence": {
+   "cn": "压迫气场",
+   "c": [
+    "mace",
+    "crossbow",
+    "primal"
+   ],
+   "t": 8
+  },
+  "dreadbanner": {
+   "cn": "恐怖战旗",
+   "c": [
+    "mace",
+    "crossbow"
+   ],
+   "t": 14
+  },
+  "berserk": {
+   "cn": "盛怒",
+   "c": [
+    "mace"
+   ],
+   "t": 14
+  },
+  "arcticarmour": {
+   "cn": "极地装甲",
+   "c": [
+    "elemental"
+   ],
+   "t": 4
+  },
+  "manaremnants": {
+   "cn": "魔力残片",
+   "c": [
+    "elemental"
+   ],
+   "t": 4
+  },
+  "elementalinvocation": {
+   "cn": "元素祈求",
+   "c": [
+    "elemental",
+    "quarterstaff"
+   ],
+   "t": 8
+  },
+  "siphonelements": {
+   "cn": "汲取元素",
+   "c": [
+    "elemental"
+   ],
+   "t": 8
+  },
+  "castonelementalailment": {
+   "cn": "元素异常状态时施放",
+   "c": [
+    "elemental"
+   ],
+   "t": 14
+  },
+  "elementalconflux": {
+   "cn": "元素汇流",
+   "c": [
+    "elemental"
+   ],
+   "t": 14
+  },
+  "archmage": {
+   "cn": "大法师",
+   "c": [
+    "elemental"
+   ],
+   "t": 14
+  },
+  "heraldofblood": {
+   "cn": "赤血之捷",
+   "c": [
+    "spear"
+   ],
+   "t": 4
+  },
+  "trailofcaltrops": {
+   "cn": "铁蒺藜之路",
+   "c": [
+    "spear"
+   ],
+   "t": 8
+  },
+  "trinity": {
+   "cn": "三位一体",
+   "c": [
+    "spear",
+    "primal"
+   ],
+   "t": 14
+  },
+  "warbanner": {
+   "cn": "战旗",
+   "c": [
+    "crossbow"
+   ],
+   "t": 4
+  },
+  "attrition": {
+   "cn": "持久鏖战",
+   "c": [
+    "crossbow"
+   ],
+   "t": 4
+  },
+  "defiancebanner": {
+   "cn": "抗争战旗",
+   "c": [
+    "crossbow"
+   ],
+   "t": 8
+  },
+  "shardscavenger": {
+   "cn": "碎片回收",
+   "c": [
+    "crossbow"
+   ],
+   "t": 8
+  },
+  "chargeregulation": {
+   "cn": "能量球调节",
+   "c": [
+    "crossbow",
+    "quarterstaff"
+   ],
+   "t": 14
+  },
+  "heraldofice": {
+   "cn": "寒冰之捷",
+   "c": [
+    "quarterstaff",
+    "primal"
+   ],
+   "t": 4
+  },
+  "ghostdance": {
+   "cn": "幽灵舞步",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 4
+  },
+  "lingeringillusion": {
+   "cn": "徘徊幻影",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 8
+  },
+  "castondodge": {
+   "cn": "躲闪时施放",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 14
+  },
+  "reapersinvocation": {
+   "cn": "收割祈求",
+   "c": [
+    "quarterstaff"
+   ],
+   "t": 14
+  },
+  "briarpatch": {
+   "cn": "荆刺之缚",
+   "c": [
+    "primal"
+   ],
+   "t": 4
+  },
+  "savagefury": {
+   "cn": "凶蛮怒火",
+   "c": [
+    "primal"
+   ],
+   "t": 4
+  },
+  "wolfpack": {
+   "cn": "狼群",
+   "c": [
+    "primal"
+   ],
+   "t": 8
+  },
+  "barkskin": {
+   "cn": "树肤术",
+   "c": [
+    "primal"
+   ],
+   "t": 8
+  },
+  "eternalrage": {
+   "cn": "永恒狂怒",
+   "c": [
+    "primal"
+   ],
+   "t": 14
+  },
+  "furiousslam": {
+   "cn": "狂怒猛击",
+   "c": [
+    "primal"
+   ],
+   "t": 1
+  },
+  "rhoamount": {
+   "cn": "恐喙鸟坐骑",
+   "c": [
+    "bow",
+    "spear"
+   ],
+   "t": 14
+  },
+  "blink": {
+   "cn": "闪现",
+   "c": [
+    "elemental"
+   ],
+   "t": 8
+  },
+  "ragingspirits": {
+   "cn": "愤怒狂灵",
+   "c": [
+    "elemental"
+   ],
+   "t": 4
+  },
+  "miragearcher": {
+   "cn": "幻影射手",
+   "c": [
+    "bow",
+    "spear"
+   ],
+   "t": 8
+  },
+  "purityoffire": {
+   "c": [
+    "elemental"
+   ],
+   "t": 0,
+   "cn": "火焰净化"
+  },
+  "purityofice": {
+   "c": [
+    "elemental"
+   ],
+   "t": 0,
+   "cn": "冰霜净化"
+  },
+  "purityoflightning": {
+   "c": [
+    "elemental"
+   ],
+   "t": 0,
+   "cn": "闪电净化"
+  },
+  "flammability": {
+   "c": [
+    "elemental"
+   ],
+   "t": 0,
+   "cn": "易燃"
+  },
+  "hypothermia": {
+   "c": [
+    "elemental"
+   ],
+   "t": 0,
+   "cn": "低温症"
+  },
+  "conductivity": {
+   "c": [
+    "elemental"
+   ],
+   "t": 0,
+   "cn": "导电"
+  },
+  "impurity": {
+   "c": [
+    "elemental"
+   ],
+   "t": 0,
+   "cn": "不净"
+  },
+  "discipline": {
+   "c": [
+    "elemental"
+   ],
+   "t": 0,
+   "cn": "纪律"
+  },
+  "sigilofpower": {
+   "c": [
+    "elemental"
+   ],
+   "t": 0,
+   "cn": "咒符之力"
+  },
+  "elementalstorm": {
+   "c": [
+    "elemental"
+   ],
+   "t": 0,
+   "cn": "元素风暴"
+  },
+  "icestorm": {
+   "c": [
+    "elemental"
+   ],
+   "t": 0,
+   "cn": "冰风暴"
+  },
+  "lightningbolt": {
+   "c": [
+    "elemental"
+   ],
+   "t": 0,
+   "cn": "雷弹"
+  },
+  "firebolt": {
+   "c": [
+    "elemental"
+   ],
+   "t": 0,
+   "cn": "火弹"
+  },
+  "consecrate": {
+   "c": [
+    "elemental"
+   ],
+   "t": 0,
+   "cn": "奉献"
+  },
+  "frostflamenova": {
+   "c": [
+    "elemental"
+   ],
+   "t": 0,
+   "cn": "霜火新星"
+  },
+  "galvanicfield": {
+   "c": [
+    "elemental"
+   ],
+   "t": 0,
+   "cn": "电光领域"
+  },
+  "heartofice": {
+   "c": [
+    "elemental"
+   ],
+   "t": 0,
+   "cn": "冰雪之心"
+  },
+  "darkpact": {
+   "c": [
+    "occult"
+   ],
+   "t": 0,
+   "cn": "黑暗契约"
+  },
+  "volatiledead": {
+   "c": [
+    "occult"
+   ],
+   "t": 0,
+   "cn": "致命之息"
+  },
+  "soulrend": {
+   "c": [
+    "occult"
+   ],
+   "t": 0,
+   "cn": "灵体撕裂"
+  },
+  "exsanguinate": {
+   "c": [
+    "occult"
+   ],
+   "t": 0,
+   "cn": "抽血"
+  },
+  "reap": {
+   "c": [
+    "occult"
+   ],
+   "t": 0,
+   "cn": "收割"
+  },
+  "boneblast": {
+   "c": [
+    "occult"
+   ],
+   "t": 0,
+   "cn": "骨之爆破"
+  },
+  "wither": {
+   "c": [
+    "occult"
+   ],
+   "t": 0,
+   "cn": "死亡凋零"
+  },
+  "chaosbolt": {
+   "c": [
+    "occult"
+   ],
+   "t": 0,
+   "cn": "混沌弩箭"
+  },
+  "enervatingnova": {
+   "c": [
+    "occult"
+   ],
+   "t": 0,
+   "cn": "超能新星"
+  },
+  "chaoticsurge": {
+   "c": [
+    "occult"
+   ],
+   "t": 0,
+   "cn": "混沌波动"
+  },
+  "feralinvocation": {
+   "c": [
+    "primal"
+   ],
+   "t": 0,
+   "cn": "野性祈求"
+  },
+  "ancestralspirits": {
+   "c": [
+    "primal"
+   ],
+   "t": 0,
+   "cn": "先祖之魂"
+  },
+  "mistraven": {
+   "c": [
+    "primal"
+   ],
+   "t": 0,
+   "cn": "迷雾渡鸦"
+  },
+  "wildprotector": {
+   "c": [
+    "primal"
+   ],
+   "t": 0,
+   "cn": "荒野守护"
+  },
+  "hydrafamiliar": {
+   "c": [
+    "primal"
+   ],
+   "t": 0
+  },
+  "cacklingcompanions": {
+   "c": [
+    "primal"
+   ],
+   "t": 0
+  },
+  "azmerianwolf": {
+   "c": [
+    "primal"
+   ],
+   "t": 0
+  },
+  "azmerianswarms": {
+   "c": [
+    "primal"
+   ],
+   "t": 0
+  },
+  "summoncompanion": {
+   "c": [
+    "primal"
+   ],
+   "t": 0
+  }
+ }
+}
