@@ -1654,10 +1654,24 @@ function doExport(filename) {
   if (S.ascId) obj.ascendancy = S.ascId;
   if (passives.length) obj.passives = passives;
   if (skills.length) obj.skills = skills;
-  const blob = new Blob([JSON.stringify(obj)], { type: 'application/json' });
+  const json = JSON.stringify(obj);
+  const fname = (filename || S.name || 'build').replace(/[\\/:*?"<>|]/g, '_') + '.build';
+  // 桌面版 (pywebview): WebView2 不处理 JS 下载 → 走原生保存对话框
+  const pwApi = window.pywebview && window.pywebview.api;
+  if (pwApi && pwApi.save_build) {
+    toast('请选择保存位置...');
+    const b64 = btoa(unescape(encodeURIComponent(json)));
+    pwApi.save_build(fname, b64).then(r => {
+      if (r === 'cancelled' || !r) toast('已取消保存');
+      else toast(`已导出 ${passives.length} 个天赋 / ${skills.length} 个技能 → ${r}`);
+    }).catch(e => toast('导出失败: ' + e, 'err'));
+    return;
+  }
+  // 浏览器版: Blob 下载
+  const blob = new Blob([json], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = (filename || S.name || 'build').replace(/[\\/:*?"<>|]/g, '_') + '.build';
+  a.download = fname;
   a.click();
   URL.revokeObjectURL(a.href);
   toast(`已导出 ${passives.length} 个天赋 / ${skills.length} 个技能`);
@@ -1679,7 +1693,20 @@ $('exConfirm').addEventListener('click', () => {
 $('exName').addEventListener('keydown', ev => { if (ev.key === 'Enter') $('exConfirm').click(); });
 
 /* ---------- 导入 .build ---------- */
-$('btnImport').addEventListener('click', () => $('fileInput').click());
+$('btnImport').addEventListener('click', async () => {
+  // 桌面版 (pywebview): 走原生打开对话框 (file input 在 WebView2 下可能不可用)
+  const pwApi = window.pywebview && window.pywebview.api;
+  if (pwApi && pwApi.read_file_b64) {
+    try {
+      const b64 = await pwApi.read_file_b64('导入 .build 方案', 'build');
+      if (!b64) return;   // 用户取消
+      const json = decodeURIComponent(escape(atob(b64)));
+      doImport(JSON.parse(json));
+    } catch (e) { toast('导入失败: ' + (e.message || e), 'err'); }
+    return;
+  }
+  $('fileInput').click();
+});
 $('fileInput').addEventListener('change', ev => {
   const f = ev.target.files[0];
   if (!f) return;
