@@ -86,6 +86,26 @@ for k, a in auth.items():
     if old[:3] != (g['t'], tuple(g['gc']), g['gt']):
         changes.append(f'{g["n"]}: t={old[0]}->{g["t"]} gc={old[1]}->{tuple(g["gc"])} gt={old[2]}->{g["gt"]}')
 
+# ---- 1.5) 补充: 网页 Gemcutting tab 缺失、游戏内实际存在的宝石 (用户游戏截图确认) ----
+# 魔侍神射手 (Skeletal Sniper): 1.0 游戏秘术 T1 可切割, poe2db 网页表漏收
+# 注: SkillGemSkeletalWarrior 在 poedb 中 en 误标 'Skeletal Sniper', 与本体同名同组 (面板按名去重)
+SUPPLEMENT = [
+    ('Metadata/Items/Gems/SkillGemSkeletalSniper',  'active', ['occult'], 1),
+    ('Metadata/Items/Gems/SkillGemSkeletalWarrior', 'active', ['occult'], 1),
+]
+for k, kind, ws, tier in SUPPLEMENT:
+    g = gems.get(k)
+    if not g:
+        print(f'!! 补充条目不存在: {k}'); continue
+    old = (g.get('t'), tuple(g.get('gc') or []), g.get('gt'))
+    g['t'] = kind
+    g['gc'] = ws
+    g['gt'] = tier
+    table_keys.add(k)
+    auth[k] = {'kind': kind, 'weapons': set(ws), 'tier': tier, 'name': g['n'], 'via': 'manual'}
+    if old[:3] != (kind, tuple(ws), tier):
+        print(f'补充: {g["n"]} [{k.rsplit("/",1)[-1]}] t={kind} gc={ws} gt={tier}')
+
 # ---- 2) 表外: 清 gc / 精魂回退 (不动 Ascendancy) ----
 reverted = []
 for k, g in gems.items():
