@@ -1773,12 +1773,38 @@ function collectPassiveRuns() {
   });
   return [...runs.values()];
 }
-function doExport(filename) {
+/* 珠宝孔 → additional_text: 机器标记 [jw t s] 供导入解析 + 游戏内悬停可见的人话说明 */
+function jewelNote(jw) {
+  const def = JEWEL_TYPES[jw.t];
+  if (!def) return null;
+  const nm = def.label.replace(/^\S+\s/, '');
+  let txt;
+  if (def.disc) {
+    const i = clamp(jw.s, 0, JEWEL_DISC.length - 1);
+    txt = `${nm} · ${JEWEL_DISC_NAMES[i]}盘 (半径${JEWEL_DISC[i]})`;
+  } else {
+    const i = clamp(jw.s, 0, MUTA_RINGS.length - 1);
+    const [ri, ro] = MUTA_RINGS[i];
+    txt = `${nm} · ${MUTA_NAMES[i]}环带 (${ri}–${ro})，内圈无效`;
+  }
+  return `建议插入: ${txt} [jw ${jw.t} ${jw.s}]`;
+}
+function buildExportObj() {
   const passives = [];
   for (const r of collectPassiveRuns()) {
     const item = { id: exportId(r.pid), level_interval: [r.s, r.e] };
     if (r.ws) item.weapon_set = r.ws;
-    if (r.choice) item.choice = exportId(r.choice);   // 二选一专精的已选效果
+    // 二选一已选效果 → additional_text 标记 (官方 schema 无 choice 字段)
+    if (r.choice) {
+      const cn = NODES()[r.choice] ? (NODES()[r.choice].n || '') : '';
+      item.additional_text = `二选一已选: ${cn} [mc ${exportId(r.choice)}]`;
+    }
+    // 珠宝孔规划 → additional_text 悬停文本 (游戏内导入后悬停珠宝孔可见)
+    const jw = NODES()[r.pid] && NODES()[r.pid].j && (S.jewels || {})[r.pid];
+    if (jw) {
+      const note = jewelNote(jw);
+      if (note) item.additional_text = note;
+    }
     passives.push(item);
   }
   const skills = [];
@@ -1791,13 +1817,16 @@ function doExport(filename) {
     }
   }
   const obj = { name: S.name || '我的流派' };
-  if (S.desc) obj.description = S.desc;
+  // 无根之源开关 → description 标记 (官方 schema 无 from_nothing 字段)
+  if (S.desc || S.fnOn) obj.description = (S.desc ? S.desc + '\n' : '') + (S.fnOn ? '[fn]' : '');
   if (S.ascId) obj.ascendancy = S.ascId;
   if (passives.length) obj.passives = passives;
   if (skills.length) obj.skills = skills;
-  const jewelEntries = Object.entries(S.jewels || {}).filter(([pid]) => NODES()[pid]);
-  if (jewelEntries.length) obj.jewels = Object.fromEntries(jewelEntries);
-  if (S.fnOn) obj.from_nothing = true;
+  return obj;
+}
+function doExport(filename) {
+  const obj = buildExportObj();
+  const passives = obj.passives || [], skills = obj.skills || [];
   const json = JSON.stringify(obj);
   const fname = (filename || S.name || 'build').replace(/[\\/:*?"<>|]/g, '_') + '.build';
   // 桌面版 (pywebview): WebView2 不处理 JS 下载 → 走原生保存对话框
@@ -1876,12 +1905,13 @@ function doImport(obj) {
   }
   // 珠宝范围圈: 仅保留仍在树上的珠宝孔条目
   S.jewels = {};
-  if (obj.jewels && typeof obj.jewels === 'object') {
+  if (obj.jewels && typeof obj.jewels === 'object') {   // 旧版自定义字段 (v0.8.6 导出)
     for (const [pid, jw] of Object.entries(obj.jewels)) {
       if (NODES()[pid] && NODES()[pid].j && jw && JEWEL_TYPES[jw.t]) S.jewels[pid] = { t: jw.t, s: clamp(+jw.s || 0, 0, 8) };
     }
   }
-  S.fnOn = !!obj.from_nothing;
+  S.fnOn = !!obj.from_nothing;   // 旧版
+  if (/\[fn\]/.test(S.desc || '')) S.fnOn = true;   // 新版: description 标记
   /* 阶段重建 (与游戏内一致): 以 passives 区间起点划分阶段, 每阶段=该等级区间内已分配的全部天赋 (快照) */
   const rawPassives = (obj.passives || []).map(p => typeof p === 'string' ? { id: p } : p);
   const starts = [...new Set(rawPassives.map(p => (p.level_interval || [1, 100])[0]))].sort((a, b) => a - b);
@@ -1914,6 +1944,17 @@ function doImport(obj) {
     if (IDMAP && IDMAP[rawId]) idMapped++;
     const n = NODES()[pid];
     if (!n) { unknown++; continue; }
+    // additional_text 机器标记: 珠宝规划 [jw t s] / 二选一已选 [mc id] (官方字段携带)
+    if (p.additional_text) {
+      const at = String(p.additional_text);
+      const jm = at.match(/\[jw (\w+) (\d+)\]/);
+      if (jm && n.j && JEWEL_TYPES[jm[1]]) S.jewels[pid] = { t: jm[1], s: clamp(+jm[2] || 0, 0, 8) };
+      const cm = at.match(/\[mc (\S+)\]/);
+      if (cm && n.mc) {
+        const cpid = (IDMAP && IDMAP[cm[1]]) || cm[1];
+        p._choice = NODES()[cpid] && NODES()[cpid].mco && mcHubOf(cpid) === pid ? cpid : null;
+      }
+    }
     if (n.free || n.cs) continue;   // 珠宝插槽(j)是路径一部分, 照常分配
     if (n.a) {
       if (n.as0 || pid === startPid()) continue;
@@ -1921,10 +1962,11 @@ function doImport(obj) {
       for (const si of stagesForInterval(iv)) {
         const st = S.stages[si];
         if (!st.asc) st.asc = [];
-        if (n.mc) {   // 二选一中枢: 本体占1点, choice 字段记录已选效果
+        if (n.mc) {   // 二选一中枢: 本体占1点, 已选效果来自 p.choice (旧) 或 additional_text [mc] 标记 (新)
           if (!st.asc.includes(pid)) st.asc.push(pid);
-          if (p.choice) {
-            const cpid = (IDMAP && IDMAP[p.choice]) || p.choice;
+          const ch = p._choice || p.choice;
+          if (ch) {
+            const cpid = (IDMAP && IDMAP[ch]) || ch;
             if (NODES()[cpid] && NODES()[cpid].mco && mcHubOf(cpid) === pid) mcChosen(st)[pid] = cpid;
           }
         } else if (n.mco && mcHubOf(pid)) {   // 二选一选项条目 (旧版导出): 转为中枢占点+效果记录
@@ -2090,7 +2132,7 @@ async function boot() {
     state: () => S,
     view: () => ({ ...view }),
     TREE, GEMS,
-    refreshTreeVisual, stageOfWset, stageOfNode, wsetOf, doImport,
+    refreshTreeVisual, stageOfWset, stageOfNode, wsetOf, doImport, buildExportObj, IDMAP,
   };
 }
 boot();

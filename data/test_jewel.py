@@ -29,6 +29,8 @@ with sync_playwright() as p:
         return { nodes: cur.nodes.slice(), jewels: s.jewels, fnOn: s.fnOn,
                  circles: document.querySelectorAll('#treeSvg g[style*="pointer-events: none"] > circle, #treeSvg > g > g:nth-child(4) circle').length };
     }"""
+    def export_pid(pid):
+        return pg.evaluate("p => { const m = window.__poeplan.IDMAP || {}; for (const [k, v] of Object.entries(m)) if (String(v) === String(p)) return k; return p; }", pid)
     # 找一个珠宝孔 (先职业选游标/任意, 用数据接口找树上珠宝孔 pid)
     JS_PID = pg.evaluate("""() => {
         const T = window.__poeplan.TREE;
@@ -145,6 +147,27 @@ with sync_playwright() as p:
     st = pg.evaluate(STATE_JS)
     assert st['jewels'].get(JS_PID) == {'t': 'dark', 's': 1} and st['fnOn'] is True, f"step6 roundtrip: {st}"
     assert pg.evaluate("() => document.getElementById('fnToggle').checked") is True, "开关状态未同步"
+
+    # 7) 官方 schema 合规导出: 珠宝信息走 additional_text, 无 choice/jewels/from_nothing 自定义字段
+    pg.evaluate(f"""() => {{
+        const s = window.__poeplan.state();
+        s.jewels['{JS_PID}'] = {{ t: 'lost', s: 1 }};
+        s.fnOn = true;
+    }}""")
+    obj2 = pg.evaluate("() => window.__poeplan.buildExportObj()")
+    ats = [p.get('additional_text', '') for p in obj2['passives'] if p['id'] == export_pid(JS_PID)]
+    assert ats and '[jw lost 1]' in ats[0] and '中盘 (半径1150)' in ats[0], f"step7 additional_text: {ats}"
+    assert '[fn]' in (obj2.get('description') or ''), f"step7 description: {obj2.get('description')}"
+    flat = json.dumps(obj2, ensure_ascii=False)
+    for bad in ['"choice"', '"jewels"', '"from_nothing"']:
+        assert bad not in flat, f"step7 存在不合官方 schema 的字段 {bad}"
+
+    # 8) 新格式 roundtrip: additional_text/description 标记 → 导入还原珠宝+开关
+    pg.evaluate("() => { const s = window.__poeplan.state(); s.jewels = {}; s.fnOn = false; document.querySelector('#allocMode .btn[data-m=\"0\"]').click(); }")
+    pg.evaluate("o => window.__poeplan.doImport(o)", obj2)
+    pg.wait_for_timeout(400)
+    st = pg.evaluate(STATE_JS)
+    assert st['jewels'].get(JS_PID) == {'t': 'lost', 's': 1} and st['fnOn'] is True, f"step8 roundtrip: {st}"
 
     assert not errs, f"页面报错: {errs[:3]}"
     print("JEWEL E2E PASS")
