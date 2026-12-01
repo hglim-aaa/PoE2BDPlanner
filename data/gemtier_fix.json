@@ -1,0 +1,4408 @@
+{
+ "card_matched": {
+  "Demon_Magus": [
+   "恶魔术士",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemDemonMagus"
+   ]
+  ],
+  "Shroud": [
+   "幽影",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemShroud"
+   ]
+  ],
+  "Contagion": [
+   "瘟疫",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemContagion"
+   ]
+  ],
+  "Skeletal_Sniper": [
+   "魔侍神射手",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemSkeletalSniper",
+    "Metadata/Items/Gems/SkillGemSkeletalWarrior"
+   ]
+  ],
+  "Unearth": [
+   "开掘",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemUnearth"
+   ]
+  ],
+  "Bone_Cage": [
+   "画地为牢",
+   3,
+   [
+    "Metadata/Items/Gem/SkillGemBoneCage"
+   ]
+  ],
+  "Enfeeble": [
+   "衰弱",
+   3,
+   [
+    "Metadata/Items/Gems/SkillGemEnfeeble"
+   ]
+  ],
+  "Essence_Drain": [
+   "精华吸取",
+   3,
+   [
+    "Metadata/Items/Gems/SkillGemEssenceDrain"
+   ]
+  ],
+  "Skeletal_Arsonist": [
+   "魔侍焚焰使",
+   3,
+   [
+    "Metadata/Items/Gems/SkillGemSkeletalArsonist"
+   ]
+  ],
+  "Grim_Feast": [
+   "饕餮飨宴",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemGrimFeast"
+   ]
+  ],
+  "Ravenous_Swarm": [
+   "饕餮虫群",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemRavenousSwarm"
+   ]
+  ],
+  "Withering_Presence": [
+   "凋零姿态",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemWitheringPresence",
+    "Metadata/Items/Gems/UniqueSkillGemWitheringPresence"
+   ]
+  ],
+  "Convalescence": [
+   "康复",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemConvalescence"
+   ]
+  ],
+  "Bonestorm": [
+   "尖刺风暴",
+   5,
+   [
+    "Metadata/Items/Gem/SkillGemBonestorm"
+   ]
+  ],
+  "Pain_Offering": [
+   "苦痛奉献",
+   5,
+   [
+    "Metadata/Items/Gems/SkillGemPainOffering"
+   ]
+  ],
+  "Raise_Zombie": [
+   "魔卫复苏",
+   5,
+   [
+    "Metadata/Items/Gems/SkillGemRaiseZombie"
+   ]
+  ],
+  "Skeletal_Frost_Mage": [
+   "魔侍冰霜法师",
+   5,
+   [
+    "Metadata/Items/Gems/SkillGemSkeletalFrostMage"
+   ]
+  ],
+  "Bind_Spectre": [
+   "束缚灵体",
+   7,
+   [
+    "Metadata/Items/Gems/SkillGemBindSpectre"
+   ]
+  ],
+  "Detonate_Dead": [
+   "爆灵术",
+   7,
+   [
+    "Metadata/Items/Gems/SkillGemDetonateDead"
+   ]
+  ],
+  "Profane_Ritual": [
+   "不敬之礼",
+   7,
+   [
+    "Metadata/Items/Gem/SkillGemProfaneRitual"
+   ]
+  ],
+  "Vulnerability": [
+   "脆弱",
+   7,
+   [
+    "Metadata/Items/Gems/SkillGemVulnerability"
+   ]
+  ],
+  "Blasphemy": [
+   "诅咒光环",
+   8,
+   [
+    "Metadata/Items/Gems/SkillGemBlasphemy"
+   ]
+  ],
+  "Cast_on_Minion_Death": [
+   "召唤生物死亡时施放",
+   8,
+   [
+    "Metadata/Items/Gems/SkillGemCastOnMinionDeath"
+   ]
+  ],
+  "Barrier_Invocation": [
+   "屏障咒言",
+   8,
+   [
+    "Metadata/Items/Gems/SkillGemBarrierInvocation"
+   ]
+  ],
+  "Dark_Effigy": [
+   "黑暗塑像",
+   9,
+   [
+    "Metadata/Items/Gem/SkillGemDarkEffigy"
+   ]
+  ],
+  "Despair": [
+   "绝望",
+   9,
+   [
+    "Metadata/Items/Gems/SkillGemDespair"
+   ]
+  ],
+  "Skeletal_Reaver": [
+   "魔侍掠夺者",
+   9,
+   [
+    "Metadata/Items/Gems/SkillGemSkeletalReaver"
+   ]
+  ],
+  "Bone_Offering": [
+   "装甲奉献",
+   11,
+   [
+    "Metadata/Items/Gems/SkillGemBoneOffering"
+   ]
+  ],
+  "Hexblast": [
+   "魔蛊爆炸",
+   11,
+   [
+    "Metadata/Items/Gems/SkillGemHexblast"
+   ]
+  ],
+  "Skeletal_Storm_Mage": [
+   "魔侍风暴法师",
+   11,
+   [
+    "Metadata/Items/Gems/SkillGemSkeletalStormMage"
+   ]
+  ],
+  "Skeletal_Brute": [
+   "魔侍蛮兵",
+   13,
+   [
+    "Metadata/Items/Gems/SkillGemSkeletalBrute"
+   ]
+  ],
+  "Skeletal_Cleric": [
+   "魔侍祭司",
+   13,
+   [
+    "Metadata/Items/Gems/SkillGemSkeletalCleric"
+   ]
+  ],
+  "Soul_Offering": [
+   "灵之奉献",
+   13,
+   [
+    "Metadata/Items/Gem/SkillGemSoulOffering"
+   ]
+  ],
+  "Cast_on_Critical": [
+   "暴击时施放",
+   14,
+   [
+    "Metadata/Items/Gems/SkillGemCastOnCritical"
+   ]
+  ],
+  "Sacrifice": [
+   "替代牺牲",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemSacrifice"
+   ]
+  ],
+  "Escape_Shot": [
+   "逃脱射击",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemEscapeShot"
+   ]
+  ],
+  "Lightning_Arrow": [
+   "闪电箭矢",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemLightningArrow"
+   ]
+  ],
+  "Lightning_Rod": [
+   "引雷针",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemLightningRod"
+   ]
+  ],
+  "Poisonburst_Arrow": [
+   "毒爆箭",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemPoisonBurstArrow"
+   ]
+  ],
+  "Freezing_Salvo": [
+   "冻结齐射",
+   3,
+   [
+    "Metadata/Items/Gem/SkillGemFreezingSalvo"
+   ]
+  ],
+  "Snipe": [
+   "狙击",
+   3,
+   [
+    "Metadata/Items/Gem/SkillGemSnipe"
+   ]
+  ],
+  "Stormcaller_Arrow": [
+   "唤雷箭",
+   3,
+   [
+    "Metadata/Items/Gem/SkillGemStormcallerArrow"
+   ]
+  ],
+  "Vine_Arrow": [
+   "藤缠箭",
+   3,
+   [
+    "Metadata/Items/Gem/SkillGemVineArrow"
+   ]
+  ],
+  "Plague_Bearer": [
+   "瘟疫使者",
+   4,
+   [
+    "Metadata/Items/Gems/SkillGemPlagueBearer"
+   ]
+  ],
+  "Wind_Dancer": [
+   "风舞者",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemWindDancer"
+   ]
+  ],
+  "Herald_of_Thunder": [
+   "闪电之捷",
+   4,
+   [
+    "Metadata/Items/Gems/SkillGemHeraldOfThunder",
+    "Metadata/Items/Gems/UniqueSkillGemHeraldOfThunder"
+   ]
+  ],
+  "Electrocuting_Arrow": [
+   "电殛箭",
+   5,
+   [
+    "Metadata/Items/Gem/SkillGemElectrocutingArrow"
+   ]
+  ],
+  "Ice-Tipped_Arrows": [
+   "冰尖箭矢",
+   5,
+   [
+    "Metadata/Items/Gem/SkillGemIceTippedArrows"
+   ]
+  ],
+  "Toxic_Growth": [
+   "剧毒增生",
+   5,
+   [
+    "Metadata/Items/Gem/SkillGemToxicGrowth"
+   ]
+  ],
+  "Barrage": [
+   "弹幕",
+   5,
+   [
+    "Metadata/Items/Gems/SkillGemBarrage"
+   ]
+  ],
+  "Gas_Arrow": [
+   "瓦斯之箭",
+   7,
+   [
+    "Metadata/Items/Gem/SkillGemGasArrow"
+   ]
+  ],
+  "Snipers_Mark": [
+   "狙击印记",
+   7,
+   [
+    "Metadata/Items/Gems/SkillGemSnipersMark"
+   ]
+  ],
+  "Voltaic_Mark": [
+   "流电印记",
+   7,
+   [
+    "Metadata/Items/Gem/SkillGemVoltaicMark"
+   ]
+  ],
+  "Freezing_Mark": [
+   "冰冻印记",
+   7,
+   [
+    "Metadata/Items/Gem/SkillGemFreezingMark"
+   ]
+  ],
+  "Herald_of_Plague": [
+   "荒芜之捷",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemHeraldOfPlague"
+   ]
+  ],
+  "Combat_Frenzy": [
+   "战斗狂怒",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemCombatFrenzy"
+   ]
+  ],
+  "Mirage_Archer": [
+   "幻影射手",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemMirageArcher"
+   ]
+  ],
+  "Detonating_Arrow": [
+   "爆破箭",
+   9,
+   [
+    "Metadata/Items/Gem/SkillGemDetonatingArrow"
+   ]
+  ],
+  "Ice_Shot": [
+   "冰霜射击",
+   9,
+   [
+    "Metadata/Items/Gem/SkillGemIceShot"
+   ]
+  ],
+  "Rain_of_Arrows": [
+   "箭雨",
+   9,
+   [
+    "Metadata/Items/Gems/SkillGemRainOfArrows"
+   ]
+  ],
+  "Shockchain_Arrow": [
+   "连环震击箭",
+   11,
+   [
+    "Metadata/Items/Gem/SkillGemShockchainArrow"
+   ]
+  ],
+  "Tornado_Shot": [
+   "龙卷射击",
+   11,
+   [
+    "Metadata/Items/Gem/SkillGemTornadoShot"
+   ]
+  ],
+  "Magnetic_Salvo": [
+   "磁性齐射",
+   13,
+   [
+    "Metadata/Items/Gem/SkillGemMagneticSalvo"
+   ]
+  ],
+  "Spiral_Volley": [
+   "螺旋齐射",
+   13,
+   [
+    "Metadata/Items/Gems/SkillGemSpiralVolley"
+   ]
+  ],
+  "Toxic_Domain": [
+   "毒性领域",
+   13,
+   [
+    "Metadata/Items/Gem/SkillGemToxicDomain"
+   ]
+  ],
+  "Alchemists_Boon": [
+   "炼金师的恩典",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemAlchemistsBoon"
+   ]
+  ],
+  "Rhoa_Mount": [
+   "恐喙鸟坐骑",
+   14,
+   [
+    "Metadata/Items/Gems/SkillGemRhoaMount"
+   ]
+  ],
+  "Boneshatter": [
+   "七伤破",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemBoneshatter"
+   ]
+  ],
+  "Earthquake": [
+   "震地",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemEarthquake"
+   ]
+  ],
+  "Rolling_Slam": [
+   "轰动猛击",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemRollingSlam"
+   ]
+  ],
+  "Armour_Breaker": [
+   "摧甲重击",
+   3,
+   [
+    "Metadata/Items/Gems/SkillGemArmourBreaker"
+   ]
+  ],
+  "Infernal_Cry": [
+   "炽焰战吼",
+   3,
+   [
+    "Metadata/Items/Gems/SkillGemInfernalCry"
+   ]
+  ],
+  "Shield_Charge": [
+   "重盾冲锋",
+   3,
+   [
+    "Metadata/Items/Gems/SkillGemShieldCharge"
+   ]
+  ],
+  "Shockwave_Totem": [
+   "震波图腾",
+   3,
+   [
+    "Metadata/Items/Gems/SkillGemShockwaveTotem"
+   ]
+  ],
+  "Iron_Ward": [
+   "钢铁看守",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemIronWard"
+   ]
+  ],
+  "Magma_Barrier": [
+   "岩浆屏障",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemMagmaBarrier"
+   ]
+  ],
+  "Scavenged_Plating": [
+   "装甲回收",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemScavengedPlating"
+   ]
+  ],
+  "Herald_of_Ash": [
+   "灰烬之捷",
+   4,
+   [
+    "Metadata/Items/Gems/SkillGemHeraldOfAsh",
+    "Metadata/Items/Gems/UniqueSkillGemHeraldOfAsh"
+   ]
+  ],
+  "Molten_Blast": [
+   "熔岩爆裂",
+   5,
+   [
+    "Metadata/Items/Gem/SkillGemMoltenBlast"
+   ]
+  ],
+  "Perfect_Strike": [
+   "完美一击",
+   5,
+   [
+    "Metadata/Items/Gem/SkillGemPerfectStrike"
+   ]
+  ],
+  "Resonating_Shield": [
+   "共振护盾",
+   5,
+   [
+    "Metadata/Items/Gem/SkillGemResonatingShield"
+   ]
+  ],
+  "Earthshatter": [
+   "尖刺战吼",
+   7,
+   [
+    "Metadata/Items/Gems/SkillGemEarthshatter"
+   ]
+  ],
+  "Leap_Slam": [
+   "跃击",
+   7,
+   [
+    "Metadata/Items/Gems/SkillGemLeapSlam"
+   ]
+  ],
+  "Shield_Wall": [
+   "盾墙",
+   7,
+   [
+    "Metadata/Items/Gem/SkillGemShieldWall"
+   ]
+  ],
+  "Volcanic_Fissure": [
+   "火山裂缝",
+   7,
+   [
+    "Metadata/Items/Gems/SkillGemVolcanicFissure"
+   ]
+  ],
+  "Time_of_Need": [
+   "紧急时刻",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemTimeOfNeed"
+   ]
+  ],
+  "Overwhelming_Presence": [
+   "压迫气场",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemOverwhelmingPresence"
+   ]
+  ],
+  "Forge_Hammer": [
+   "锻造之锤",
+   9,
+   [
+    "Metadata/Items/Gem/SkillGemForgeHammer"
+   ]
+  ],
+  "Fortifying_Cry": [
+   "坚韧战吼",
+   9,
+   [
+    "Metadata/Items/Gem/SkillGemFortifyingCry"
+   ]
+  ],
+  "Sunder": [
+   "大地震击",
+   9,
+   [
+    "Metadata/Items/Gems/SkillGemSunder"
+   ]
+  ],
+  "Seismic_Cry": [
+   "震地战吼",
+   11,
+   [
+    "Metadata/Items/Gems/SkillGemSeismicCry"
+   ]
+  ],
+  "Stampede": [
+   "奔踏",
+   11,
+   [
+    "Metadata/Items/Gem/SkillGemStampede"
+   ]
+  ],
+  "Supercharged_Slam": [
+   "蓄威神锤",
+   11,
+   [
+    "Metadata/Items/Gems/SkillGemSuperchargedSlam"
+   ]
+  ],
+  "Ancestral_Cry": [
+   "先祖战吼",
+   13,
+   [
+    "Metadata/Items/Gem/SkillGemAncestralCry"
+   ]
+  ],
+  "Ancestral_Warrior_Totem": [
+   "先祖战士图腾",
+   13,
+   [
+    "Metadata/Items/Gems/SkillGemAncestralWarriorTotem"
+   ]
+  ],
+  "Hammer_of_the_Gods": [
+   "诸天之锤",
+   13,
+   [
+    "Metadata/Items/Gem/SkillGemHammerOfTheGods"
+   ]
+  ],
+  "Berserk": [
+   "盛怒",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemBerserk"
+   ]
+  ],
+  "Dread_Banner": [
+   "恐怖战旗",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemDreadBanner"
+   ]
+  ],
+  "Flame_Wall": [
+   "烈焰之墙",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemFlameWall"
+   ]
+  ],
+  "Frost_Bomb": [
+   "寒霜爆",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemFrostBomb"
+   ]
+  ],
+  "Ice_Nova": [
+   "冰霜新星",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemIceNova"
+   ]
+  ],
+  "Spark": [
+   "电球",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemUniqueEarthboundTriggeredSpark",
+    "Metadata/Items/Gems/SkillGemSpark"
+   ]
+  ],
+  "Fireball": [
+   "火球",
+   3,
+   [
+    "Metadata/Items/Gem/SkillGemFireball"
+   ]
+  ],
+  "Frost_Darts": [
+   "冰霜飞镖",
+   3,
+   [
+    "Metadata/Items/Gem/SkillGemFrostDarts"
+   ]
+  ],
+  "Living_Bomb": [
+   "活动炸弹",
+   3,
+   [
+    "Metadata/Items/Gem/SkillGemLivingBombPlayer"
+   ]
+  ],
+  "Orb_of_Storms": [
+   "风暴漩涡",
+   3,
+   [
+    "Metadata/Items/Gems/SkillGemOrbOfStorms"
+   ]
+  ],
+  "Arctic_Armour": [
+   "极地装甲",
+   4,
+   [
+    "Metadata/Items/Gems/SkillGemArcticArmour"
+   ]
+  ],
+  "Mana_Remnants": [
+   "魔力残片",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemManaRemnants"
+   ]
+  ],
+  "Raging_Spirits": [
+   "愤怒狂灵",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemRagingSpirits"
+   ]
+  ],
+  "Arc": [
+   "电弧",
+   5,
+   [
+    "Metadata/Items/Gems/SkillGemArc"
+   ]
+  ],
+  "Ember_Fusillade": [
+   "灰烬连射",
+   5,
+   [
+    "Metadata/Items/Gem/SkillGemUniqueDuskVigilTriggeredBlazingCluster",
+    "Metadata/Items/Gems/SkillGemEmberFusillade"
+   ]
+  ],
+  "Frostbolt": [
+   "寒冰弹",
+   5,
+   [
+    "Metadata/Items/Gems/SkillGemFrostbolt"
+   ]
+  ],
+  "Snap": [
+   "激变",
+   5,
+   [
+    "Metadata/Items/Gem/SkillGemColdSnap"
+   ]
+  ],
+  "Elemental_Weakness": [
+   "元素要害",
+   7,
+   [
+    "Metadata/Items/Gem/SkillGemElementalWeakness"
+   ]
+  ],
+  "Mana_Tempest": [
+   "魔力风暴",
+   7,
+   [
+    "Metadata/Items/Gems/SkillGemManaTempest"
+   ]
+  ],
+  "Temporal_Chains": [
+   "时空锁链",
+   7,
+   [
+    "Metadata/Items/Gems/SkillGemTemporalChains"
+   ]
+  ],
+  "Blink": [
+   "闪现",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemBlink",
+    "Metadata/Items/Gem/SkillGemBlinkSandPlayer"
+   ]
+  ],
+  "Siphon_Elements": [
+   "汲取元素",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemSiphonElements"
+   ]
+  ],
+  "Elemental_Invocation": [
+   "元素祈求",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemElementalInvocation"
+   ]
+  ],
+  "Frost_Wall": [
+   "冰墙",
+   9,
+   [
+    "Metadata/Items/Gems/SkillGemFrostWall"
+   ]
+  ],
+  "Incinerate": [
+   "烧毁",
+   9,
+   [
+    "Metadata/Items/Gems/SkillGemIncinerate"
+   ]
+  ],
+  "Lightning_Warp": [
+   "闪电传送",
+   9,
+   [
+    "Metadata/Items/Gems/SkillGemLightningWarp"
+   ]
+  ],
+  "Ball_Lightning": [
+   "天雷之珠",
+   11,
+   [
+    "Metadata/Items/Gems/SkillGemBallLightning"
+   ]
+  ],
+  "Comet": [
+   "彗星落",
+   11,
+   [
+    "Metadata/Items/Gems/SkillGemComet"
+   ]
+  ],
+  "Firestorm": [
+   "烈炎风暴",
+   11,
+   [
+    "Metadata/Items/Gems/SkillGemFirestorm"
+   ]
+  ],
+  "Eye_of_Winter": [
+   "凛冬之眼",
+   13,
+   [
+    "Metadata/Items/Gems/SkillGemEyeOfWinter"
+   ]
+  ],
+  "Flameblast": [
+   "烈焰爆破",
+   13,
+   [
+    "Metadata/Items/Gems/SkillGemFlameblast"
+   ]
+  ],
+  "Lightning_Conduit": [
+   "闪电通道",
+   13,
+   [
+    "Metadata/Items/Gems/SkillGemLightningConduit"
+   ]
+  ],
+  "Archmage": [
+   "大法师",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemArchmage"
+   ]
+  ],
+  "Cast_on_Elemental_Ailment": [
+   "元素异常状态时施放",
+   14,
+   [
+    "Metadata/Items/Gems/SkillGemCastOnElementalAilment"
+   ]
+  ],
+  "Elemental_Conflux": [
+   "元素汇流",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemElementalConflux"
+   ]
+  ],
+  "Disengage": [
+   "退避三舍",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemDisengage"
+   ]
+  ],
+  "Explosive_Spear": [
+   "爆破战矛",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemExplosiveSpear"
+   ]
+  ],
+  "Twister": [
+   "旋龙",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemTwister"
+   ]
+  ],
+  "Whirling_Slash": [
+   "回旋挥斩",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemWhirlingSlash"
+   ]
+  ],
+  "Cull_The_Weak": [
+   "终结弱者",
+   3,
+   [
+    "Metadata/Items/Gem/SkillGemCullTheWeak"
+   ]
+  ],
+  "Fangs_of_Frost": [
+   "刺骨寒冰",
+   3,
+   [
+    "Metadata/Items/Gem/SkillGemFangsOfFrost"
+   ]
+  ],
+  "Lightning_Spear": [
+   "闪电战矛",
+   3,
+   [
+    "Metadata/Items/Gems/SkillGemLightningSpear"
+   ]
+  ],
+  "Rake": [
+   "斜掠",
+   3,
+   [
+    "Metadata/Items/Gem/SkillGemRake"
+   ]
+  ],
+  "Herald_of_Blood": [
+   "赤血之捷",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemHeraldOfBlood"
+   ]
+  ],
+  "Rapid_Assault": [
+   "极速进攻",
+   5,
+   [
+    "Metadata/Items/Gems/SkillGemRapidAssault"
+   ]
+  ],
+  "Spearfield": [
+   "枪林矛阵",
+   5,
+   [
+    "Metadata/Items/Gems/SkillGemSpearfield"
+   ]
+  ],
+  "Storm_Lance": [
+   "岚舞长枪",
+   5,
+   [
+    "Metadata/Items/Gem/SkillGemStormLance"
+   ]
+  ],
+  "Blood_Hunt": [
+   "猎血寻腥",
+   7,
+   [
+    "Metadata/Items/Gems/SkillGemBloodHunt"
+   ]
+  ],
+  "Glacial_Lance": [
+   "冰川长枪",
+   7,
+   [
+    "Metadata/Items/Gems/SkillGemGlacialLance"
+   ]
+  ],
+  "Tame_Beast": [
+   "驯服野兽",
+   7,
+   [
+    "Metadata/Items/Gem/SkillGemTameBeast"
+   ]
+  ],
+  "Trail_of_Caltrops": [
+   "铁蒺藜之路",
+   8,
+   [
+    "Metadata/Items/Gems/SkillGemTrailOfCaltrops"
+   ]
+  ],
+  "Bloodhounds_Mark": [
+   "血犬印记",
+   9,
+   [
+    "Metadata/Items/Gem/SkillGemBloodhoundsMark"
+   ]
+  ],
+  "Primal_Strikes": [
+   "原始打击",
+   9,
+   [
+    "Metadata/Items/Gem/SkillGemPrimalStrikes"
+   ]
+  ],
+  "Thunderous_Leap": [
+   "雷鸣飞跃",
+   9,
+   [
+    "Metadata/Items/Gem/SkillGemThunderousLeap"
+   ]
+  ],
+  "Elemental_Sundering": [
+   "元素碎裂",
+   11,
+   [
+    "Metadata/Items/Gem/SkillGemElementalSundering"
+   ]
+  ],
+  "Whirlwind_Lance": [
+   "旋风投枪",
+   11,
+   [
+    "Metadata/Items/Gem/SkillGemWhirlwindLance"
+   ]
+  ],
+  "Spear_of_Solaris": [
+   "日耀之矛",
+   13,
+   [
+    "Metadata/Items/Gem/SkillGemSpearOfSolaris"
+   ]
+  ],
+  "Wind_Serpents_Fury": [
+   "腾蛇之怒",
+   13,
+   [
+    "Metadata/Items/Gem/SkillGemWindSerpentsFury"
+   ]
+  ],
+  "Trinity": [
+   "三位一体",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemTrinity"
+   ]
+  ],
+  "Armour_Piercing_Rounds": [
+   "贯甲弹药",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemArmourPiercingRounds"
+   ]
+  ],
+  "Explosive_Grenade": [
+   "高爆榴弹",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemExplosiveGrenade"
+   ]
+  ],
+  "Fragmentation_Rounds": [
+   "碎裂弹药",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemFragmentationRounds"
+   ]
+  ],
+  "Permafrost_Bolts": [
+   "永冻弩箭",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemPermafrostBolts"
+   ]
+  ],
+  "Flash_Grenade": [
+   "闪光榴弹",
+   3,
+   [
+    "Metadata/Items/Gem/SkillGemFlashGrenade"
+   ]
+  ],
+  "High_Velocity_Rounds": [
+   "高速弹药",
+   3,
+   [
+    "Metadata/Items/Gem/SkillGemHighVelocityRounds"
+   ]
+  ],
+  "Incendiary_Shot": [
+   "燃烧射击",
+   3,
+   [
+    "Metadata/Items/Gem/SkillGemIncendiaryShot"
+   ]
+  ],
+  "Attrition": [
+   "持久鏖战",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemAttrition"
+   ]
+  ],
+  "War_Banner": [
+   "战旗",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemWarBanner"
+   ]
+  ],
+  "Galvanic_Shards": [
+   "电光散射",
+   5,
+   [
+    "Metadata/Items/Gem/SkillGemGalvanicShards"
+   ]
+  ],
+  "Ice_Shards": [
+   "冰屑",
+   5,
+   [
+    "Metadata/Items/Gem/SkillGemIceShards"
+   ]
+  ],
+  "Rapid_Shot": [
+   "快速射击",
+   5,
+   [
+    "Metadata/Items/Gem/SkillGemRapidShot"
+   ]
+  ],
+  "Gas_Grenade": [
+   "瓦斯榴弹",
+   5,
+   [
+    "Metadata/Items/Gem/SkillGemGasGrenade"
+   ]
+  ],
+  "Artillery_Ballista": [
+   "火力弩炮",
+   7,
+   [
+    "Metadata/Items/Gems/SkillGemArtilleryBallista",
+    "Metadata/Items/Gems/SkillGemRipwireBallista"
+   ]
+  ],
+  "Explosive_Shot": [
+   "爆炸射击",
+   7,
+   [
+    "Metadata/Items/Gem/SkillGemExplosiveShot"
+   ]
+  ],
+  "Glacial_Bolt": [
+   "冰川弩箭",
+   7,
+   [
+    "Metadata/Items/Gem/SkillGemGlacialBolt"
+   ]
+  ],
+  "Voltaic_Grenade": [
+   "电涌榴弹",
+   7,
+   [
+    "Metadata/Items/Gems/SkillGemVoltaicGrenade"
+   ]
+  ],
+  "Defiance_Banner": [
+   "抗争战旗",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemDefianceBanner"
+   ]
+  ],
+  "Shard_Scavenger": [
+   "碎片回收",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemShardScavenger"
+   ]
+  ],
+  "Oil_Grenade": [
+   "黏油榴弹",
+   9,
+   [
+    "Metadata/Items/Gem/SkillGemOilGrenade"
+   ]
+  ],
+  "Siege_Ballista": [
+   "攻城炮台",
+   9,
+   [
+    "Metadata/Items/Gems/SkillGemArtilleryBallista"
+   ]
+  ],
+  "Stormblast_Bolts": [
+   "轰雷弩箭",
+   9,
+   [
+    "Metadata/Items/Gem/SkillGemStormblastBolts"
+   ]
+  ],
+  "Emergency_Reload": [
+   "紧急装填",
+   11,
+   [
+    "Metadata/Items/Gem/SkillGemEmergencyReload"
+   ]
+  ],
+  "Hailstorm_Rounds": [
+   "冰雹弹药",
+   11,
+   [
+    "Metadata/Items/Gem/SkillGemHailstormRounds"
+   ]
+  ],
+  "Mortar_Cannon": [
+   "迫击大炮",
+   11,
+   [
+    "Metadata/Items/Gem/SkillGemMortarCannon"
+   ]
+  ],
+  "Shockburst_Rounds": [
+   "震爆弹药",
+   11,
+   [
+    "Metadata/Items/Gem/SkillGemShockburstRounds"
+   ]
+  ],
+  "Cluster_Grenade": [
+   "集束榴弹",
+   13,
+   [
+    "Metadata/Items/Gem/SkillGemClusterGrenade"
+   ]
+  ],
+  "Plasma_Blast": [
+   "离子轰击",
+   13,
+   [
+    "Metadata/Items/Gem/SkillGemPlasmaBlast"
+   ]
+  ],
+  "Siege_Cascade": [
+   "摧城倾泻",
+   13,
+   [
+    "Metadata/Items/Gem/SkillGemSiegeCascade"
+   ]
+  ],
+  "Charge_Regulation": [
+   "能量球调节",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemChargeInfusion"
+   ]
+  ],
+  "Falling_Thunder": [
+   "霹雳闪",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemFallingThunder"
+   ]
+  ],
+  "Frozen_Locus": [
+   "冰凌座",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemFrozenLocus"
+   ]
+  ],
+  "Glacial_Cascade": [
+   "冰川之刺",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemGlacialCascade"
+   ]
+  ],
+  "Killing_Palm": [
+   "终结掌",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemKillingPalm"
+   ]
+  ],
+  "Staggering_Palm": [
+   "惊风掌",
+   3,
+   [
+    "Metadata/Items/Gems/SkillGemStaggeringPalm"
+   ]
+  ],
+  "Tempest_Bell": [
+   "风雷钟",
+   3,
+   [
+    "Metadata/Items/Gem/SkillGemTempestBell"
+   ]
+  ],
+  "Wind_Blast": [
+   "迅风爆",
+   3,
+   [
+    "Metadata/Items/Gems/SkillGemWindBlast"
+   ]
+  ],
+  "Ghost_Dance": [
+   "幽灵舞步",
+   4,
+   [
+    "Metadata/Items/Gems/SkillGemGhostDance"
+   ]
+  ],
+  "Herald_of_Ice": [
+   "寒冰之捷",
+   4,
+   [
+    "Metadata/Items/Gems/SkillGemHeraldOfIce",
+    "Metadata/Items/Gems/UniqueSkillGemHeraldOfIce"
+   ]
+  ],
+  "Ice_Strike": [
+   "幽寒打",
+   5,
+   [
+    "Metadata/Items/Gems/SkillGemIceStrike"
+   ]
+  ],
+  "Tempest_Flurry": [
+   "风暴乱舞",
+   5,
+   [
+    "Metadata/Items/Gems/SkillGemTempestFlurry"
+   ]
+  ],
+  "Vaulting_Impact": [
+   "跳跃撞击",
+   5,
+   [
+    "Metadata/Items/Gem/SkillGemVaultingImpact"
+   ]
+  ],
+  "Siphoning_Strike": [
+   "汲能击",
+   7,
+   [
+    "Metadata/Items/Gem/SkillGemSiphoningStrike"
+   ]
+  ],
+  "Storm_Wave": [
+   "移风岚",
+   7,
+   [
+    "Metadata/Items/Gem/SkillGemStormWave"
+   ]
+  ],
+  "Wave_of_Frost": [
+   "寒霜浪涌",
+   7,
+   [
+    "Metadata/Items/Gems/SkillGemWaveOfFrost"
+   ]
+  ],
+  "Lingering_Illusion": [
+   "徘徊幻影",
+   8,
+   [
+    "Metadata/Items/Gems/SkillGemLingeringIllusion"
+   ]
+  ],
+  "Charged_Staff": [
+   "充能杖",
+   9,
+   [
+    "Metadata/Items/Gems/SkillGemChargedStaff"
+   ]
+  ],
+  "Hand_of_Chayula": [
+   "夏乌拉之手",
+   9,
+   [
+    "Metadata/Items/Gem/SkillGemHandOfChayula"
+   ]
+  ],
+  "Mantra_of_Destruction": [
+   "毁灭之兆",
+   9,
+   [
+    "Metadata/Items/Gem/SkillGemMantraOfDestruction"
+   ]
+  ],
+  "Shattering_Palm": [
+   "冰裂掌",
+   11,
+   [
+    "Metadata/Items/Gems/SkillGemShatteringPalm"
+   ]
+  ],
+  "Whirling_Assault": [
+   "旋风击",
+   11,
+   [
+    "Metadata/Items/Gems/SkillGemWhirlingAssault"
+   ]
+  ],
+  "Flicker_Strike": [
+   "闪现打击",
+   13,
+   [
+    "Metadata/Items/Gems/SkillGemFlickerStrike"
+   ]
+  ],
+  "Gathering_Storm": [
+   "聚风雨",
+   13,
+   [
+    "Metadata/Items/Gem/SkillGemGatheringStorm"
+   ]
+  ],
+  "Cast_on_Dodge": [
+   "躲闪时施放",
+   14,
+   [
+    "Metadata/Items/Gems/SkillGemCastOnDodge"
+   ]
+  ],
+  "Reapers_Invocation": [
+   "收割祈求",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemReapersInvocation"
+   ]
+  ],
+  "Entangle": [
+   "纠缠",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemEntangle"
+   ]
+  ],
+  "Furious_Slam": [
+   "狂怒猛击",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemFuriousSlam"
+   ]
+  ],
+  "Lunar_Assault": [
+   "月痕突袭",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemLunarAssault"
+   ]
+  ],
+  "Volcano": [
+   "火山",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemVolcano"
+   ]
+  ],
+  "Rolling_Magma": [
+   "熔岩奔涌",
+   3,
+   [
+    "Metadata/Items/Gems/SkillGemRollingMagma"
+   ]
+  ],
+  "Wing_Blast": [
+   "烈风吹袭",
+   3,
+   [
+    "Metadata/Items/Gem/SkillGemWingBlast"
+   ]
+  ],
+  "Pounce": [
+   "巨狼猛扑",
+   3,
+   [
+    "Metadata/Items/Gems/SkillGemWolfPounce"
+   ]
+  ],
+  "Briarpatch": [
+   "荆刺之缚",
+   4,
+   [
+    "Metadata/Items/Gems/SkillGemBriarpatch"
+   ]
+  ],
+  "Savage_Fury": [
+   "凶蛮怒火",
+   4,
+   [
+    "Metadata/Items/Gems/SkillGemSavageFury"
+   ]
+  ],
+  "Fury_of_the_Mountain": [
+   "山岳之怒",
+   5,
+   [
+    "Metadata/Items/Gem/SkillGemBearFuryOfTheMountain"
+   ]
+  ],
+  "Thunderstorm": [
+   "雷霆风暴",
+   5,
+   [
+    "Metadata/Items/Gems/SkillGemThunderstorm"
+   ]
+  ],
+  "Arctic_Howl": [
+   "极地战嚎",
+   5,
+   [
+    "Metadata/Items/Gem/SkillGemWolfArcticHowl"
+   ]
+  ],
+  "Devour": [
+   "吞噬",
+   5,
+   [
+    "Metadata/Items/Gem/SkillGemWyvernDevour"
+   ]
+  ],
+  "Ferocious_Roar": [
+   "凶蛮咆哮",
+   7,
+   [
+    "Metadata/Items/Gems/SkillGemFerociousRoar"
+   ]
+  ],
+  "Spell_Totem": [
+   "法术图腾",
+   7,
+   [
+    "Metadata/Items/Gems/SkillGemSpellTotem"
+   ]
+  ],
+  "Cross_Slash": [
+   "双爪劈击",
+   7,
+   [
+    "Metadata/Items/Gem/SkillGemWolfCrossSlash"
+   ]
+  ],
+  "Barkskin": [
+   "树肤术",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemBarkskin"
+   ]
+  ],
+  "Wolf_Pack": [
+   "狼群",
+   8,
+   [
+    "Metadata/Items/Gems/SkillGemWolfPack"
+   ]
+  ],
+  "Oil_Barrage": [
+   "黏油炮弹",
+   9,
+   [
+    "Metadata/Items/Gem/SkillGemOilBarrage"
+   ]
+  ],
+  "Thrashing_Vines": [
+   "鞭笞藤蔓",
+   9,
+   [
+    "Metadata/Items/Gem/SkillGemThrashingVines"
+   ]
+  ],
+  "Rampage": [
+   "横冲直撞",
+   11,
+   [
+    "Metadata/Items/Gems/SkillGemBearRampage"
+   ]
+  ],
+  "Tornado": [
+   "龙卷旋风",
+   11,
+   [
+    "Metadata/Items/Gems/SkillGemTornado"
+   ]
+  ],
+  "Walking_Calamity": [
+   "灾厄行者",
+   13,
+   [
+    "Metadata/Items/Gems/SkillGemWalkingCalamity"
+   ]
+  ],
+  "Lunar_Blessing": [
+   "月神赐福",
+   13,
+   [
+    "Metadata/Items/Gem/SkillGemWolfLunarBlessing"
+   ]
+  ],
+  "Flame_Breath": [
+   "龙炎吐息",
+   13,
+   [
+    "Metadata/Items/Gem/SkillGemWyvernFlameBreath"
+   ]
+  ],
+  "Eternal_Rage": [
+   "永恒狂怒",
+   14,
+   [
+    "Metadata/Items/Gems/SkillGemEternalRage"
+   ]
+  ],
+  "Feral_Invocation": [
+   "野性召唤",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemFeralInvocation"
+   ]
+  ],
+  "Maul": [
+   "重殴",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemBearMaul"
+   ]
+  ],
+  "Axe_Slash": [
+   "斧挥砍",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemPlayerDefault1HAxe",
+    "Metadata/Items/Gem/SkillGemPlayerDefault2HAxe",
+    "Metadata/Items/Gem/SkillGemPlayerDefaultAxeAxe"
+   ]
+  ],
+  "Mace_Strike": [
+   "锤打击",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemPlayerDefault1HMace",
+    "Metadata/Items/Gem/SkillGemPlayerDefault2HMace",
+    "Metadata/Items/Gem/SkillGemPlayerDefaultMaceMace"
+   ]
+  ],
+  "Sword_Slash": [
+   "剑挥砍",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemPlayerDefault1HSword",
+    "Metadata/Items/Gem/SkillGemPlayerDefault2HSword",
+    "Metadata/Items/Gem/SkillGemPlayerDefaultSwordSword"
+   ]
+  ],
+  "Bow_Shot": [
+   "弓射击",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemPlayerDefaultBow"
+   ]
+  ],
+  "Claw_Stab": [
+   "爪突刺",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemPlayerDefaultClaw",
+    "Metadata/Items/Gem/SkillGemPlayerDefaultClawClaw"
+   ]
+  ],
+  "Crossbow_Shot": [
+   "战弩射击",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemPlayerDefaultCrossbow"
+   ]
+  ],
+  "Dagger_Stab": [
+   "匕首突刺",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemPlayerDefaultDagger",
+    "Metadata/Items/Gem/SkillGemPlayerDefaultDaggerDagger"
+   ]
+  ],
+  "Flail_Strike": [
+   "连枷打击",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemPlayerDefaultFlail"
+   ]
+  ],
+  "Quarterstaff_Strike": [
+   "节杖打击",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemPlayerDefaultQuarterstaff"
+   ]
+  ],
+  "Spear_Stab": [
+   "战矛突刺",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemPlayerDefaultSpear",
+    "Metadata/Items/Gem/SkillGemPlayerDefaultSpearOffHand"
+   ]
+  ],
+  "Spear_Throw": [
+   "战矛飞掷",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemPlayerDefaultSpearThrow"
+   ]
+  ],
+  "Punch": [
+   "拳击",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemPlayerDefaultUnarmed"
+   ]
+  ],
+  "Shred": [
+   "狼爪撕裂",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemWolfShred"
+   ]
+  ],
+  "Rend": [
+   "龙爪撕裂",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemRend"
+   ]
+  ],
+  "Abyssal_Pact": [
+   "深渊契约",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemAbyssalPact"
+   ]
+  ],
+  "Unleash": [
+   "释出",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyUnleash",
+    "Metadata/Items/Gems/SupportGemUnleash",
+    "Metadata/items/Gems/SkillGemStaffUnleash"
+   ]
+  ],
+  "Bone_Blast": [
+   "针刺爆发",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemBoneBlast"
+   ]
+  ],
+  "Chaos_Bolt": [
+   "混沌箭",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemChaosbolt"
+   ]
+  ],
+  "Coiling_Bolts": [
+   "盘绕魔弹",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemCoilingBolts"
+   ]
+  ],
+  "Dark_Pact": [
+   "暗夜契约",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemDarkPact"
+   ]
+  ],
+  "Discipline": [
+   "纪律",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemDiscipline"
+   ]
+  ],
+  "Enervating_Nova": [
+   "衰颓新星",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemEnervatingNova"
+   ]
+  ],
+  "Exsanguinate": [
+   "赤炼魔光",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemExsanguinate"
+   ]
+  ],
+  "Feast_of_Flesh": [
+   "血肉盛宴",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemFeastOfFlesh"
+   ]
+  ],
+  "Firebolt": [
+   "火焰弹",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemFirebolt"
+   ]
+  ],
+  "Freezing_Shards": [
+   "急冻碎片",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemFreezingShards"
+   ]
+  ],
+  "Fulmination": [
+   "轰鸣烈焰",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemFulmination"
+   ]
+  ],
+  "Galvanic_Field": [
+   "电流场",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemGalvanicField"
+   ]
+  ],
+  "Heart_of_Ice": [
+   "冰雪之心",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemHeartOfIce"
+   ]
+  ],
+  "Impurity": [
+   "不净",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemImpurity"
+   ]
+  ],
+  "Malice": [
+   "怨毒",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemMalice"
+   ]
+  ],
+  "Mana_Drain": [
+   "魔力吸取",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemManaDrain"
+   ]
+  ],
+  "Mirror_of_Refraction": [
+   "折射之镜",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemMirrorOfRefraction"
+   ]
+  ],
+  "Parry": [
+   "招架",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemParry"
+   ]
+  ],
+  "Power_Siphon": [
+   "力量抽取",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemPowerSiphon"
+   ]
+  ],
+  "Purity_of_Fire": [
+   "火焰净化",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemPurityOfFire"
+   ]
+  ],
+  "Purity_of_Ice": [
+   "冰霜净化",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemPurityOfIce"
+   ]
+  ],
+  "Purity_of_Lightning": [
+   "闪电净化",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemPurityOfLightning"
+   ]
+  ],
+  "Reap": [
+   "赤炼收割",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemReap"
+   ]
+  ],
+  "Raise_Shield": [
+   "架盾",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemShieldBlock"
+   ]
+  ],
+  "Sigil_of_Power": [
+   "威能法印",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemSigilOfPower"
+   ]
+  ],
+  "Skeletal_Warrior": [
+   "魔侍武士",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemSkeletalWarrior",
+    "Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill"
+   ]
+  ],
+  "Solar_Orb": [
+   "日曜球",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemSolarOrb"
+   ]
+  ],
+  "Soulrend": [
+   "裂魂术",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemSoulrend"
+   ]
+  ],
+  "Spellslinger": [
+   "法术节魔",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemSpellslinger"
+   ]
+  ],
+  "Spiraling_Conspiracy": [
+   "鸦群密谋",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemSpiralingConspiracy"
+   ]
+  ],
+  "Consecrate": [
+   "奉献",
+   1,
+   [
+    "Metadata/items/Gems/SkillGemStaffConsecrate"
+   ]
+  ],
+  "Volatile_Dead": [
+   "灵体火球",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemVolatileDead"
+   ]
+  ],
+  "Wither": [
+   "死亡凋零",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemWither"
+   ]
+  ],
+  "Animus_Exchange": [
+   "命源交换",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemAnimusExchange"
+   ]
+  ],
+  "Animus_Splinters": [
+   "命源碎片",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemAnimusSplinters"
+   ]
+  ],
+  "Bitter_Dead": [
+   "苦涩死亡",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemBitterDead"
+   ]
+  ],
+  "Conductive_Runes": [
+   "导电符文",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemConductiveRunes"
+   ]
+  ],
+  "Detonate_Living": [
+   "活体引爆",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemDetonateLiving"
+   ]
+  ],
+  "Eternal_March": [
+   "永恒行军",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemEternalMarch"
+   ]
+  ],
+  "Explosive_Transmutation": [
+   "烈性转化",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemExplosiveTransmutation"
+   ]
+  ],
+  "Fragments_Of_The_Past": [
+   "往昔碎片",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemFragmentsOfThePast"
+   ]
+  ],
+  "Frostflame_Nova": [
+   "霜焰新星",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemFrostflameNova"
+   ]
+  ],
+  "Grim_Pillars": [
+   "阴森之柱",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemGrimPillars"
+   ]
+  ],
+  "Hollow_Shell": [
+   "虚空之壳",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemHollowShell"
+   ]
+  ],
+  "Leylines": [
+   "地脉",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemLeylines"
+   ]
+  ],
+  "Powered_by_Verisium": [
+   "维金供能",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemPoweredByVerisium"
+   ]
+  ],
+  "Rain_of_Blades": [
+   "刀刃之雨",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemRainOfBlades"
+   ]
+  ],
+  "Refutation": [
+   "反制",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemRefutation"
+   ]
+  ],
+  "Remnants_of_Kalguur": [
+   "卡古兰残片",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemRemnantsOfKalguur"
+   ]
+  ],
+  "Repulsion": [
+   "斥退",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemRepulsion"
+   ]
+  ],
+  "Runic_Reprieve": [
+   "符文援护",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemRunicReprieve"
+   ]
+  ],
+  "Skyfall": [
+   "天降杀机",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemSkyfall"
+   ]
+  ],
+  "Triskelion_Cascade": [
+   "三耀辉轮",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemTriskelionCascade"
+   ]
+  ],
+  "Verisium_Manifestations": [
+   "维金化形",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemVerisiumManifestation"
+   ]
+  ],
+  "Voltaic_Barrier": [
+   "电能屏障",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemVoltaicBarrier"
+   ]
+  ],
+  "Wardbound_Minions": [
+   "结界仆从",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemWardboundMinions"
+   ]
+  ],
+  "Ancestral_Spirits": [
+   "先祖之灵",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyAncestralSpirits"
+   ]
+  ],
+  "Apocalypse": [
+   "天灾",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemAscendancyApocalypse"
+   ]
+  ],
+  "Archon_of_Chayula": [
+   "夏乌拉执政官",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemArchonOfChayula"
+   ]
+  ],
+  "Align_Fate": [
+   "命运同调",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyAlignFate"
+   ]
+  ],
+  "Bleeding_Concoction": [
+   "创伤灵药",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyBleedingConcoction"
+   ]
+  ],
+  "Ruzhans_Trap": [
+   "鲁詹之陷阱",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyCommandFireDjinnFlameRunes"
+   ]
+  ],
+  "Ruzhans_Fury": [
+   "鲁詹之怒火",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyCommandFireDjinnMassFusillade"
+   ]
+  ],
+  "Ruzhans_Reckoning": [
+   "鲁詹之清算",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyCommandFireDjinnMeteor"
+   ]
+  ],
+  "Kelaris_Deception": [
+   "凯拉里之诡计",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyCommandSandExplodeTeleport"
+   ]
+  ],
+  "Kelaris_Judgment": [
+   "凯拉里之审判",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyCommandSandDaggerSlam"
+   ]
+  ],
+  "Naviras_Well": [
+   "纳薇拉之井",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyCommandWaterDjinnESRecharge"
+   ]
+  ],
+  "Naviras_Fracturing": [
+   "纳薇拉之裂",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyCommandWaterDjinnGroundBurst"
+   ]
+  ],
+  "Naviras_Oasis": [
+   "纳薇拉之绿洲",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyCommandWaterDjinnOasis"
+   ]
+  ],
+  "Kelaris_Malediction": [
+   "凯拉里之诅咒",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyCorpseBeetles"
+   ]
+  ],
+  "Elemental_Expression": [
+   "元素表现",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyElementalExpression"
+   ]
+  ],
+  "Elemental_Storm": [
+   "元素风暴",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyElementalStorm"
+   ]
+  ],
+  "Encase_in_Jade": [
+   "青玉囚笼",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyEncasedInJade"
+   ]
+  ],
+  "Explosive_Concoction": [
+   "爆破灵药",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyExplosiveConcoction"
+   ]
+  ],
+  "Fulminating_Concoction": [
+   "雷鸣灵药",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyFulminatingConcoction"
+   ]
+  ],
+  "Virtuous_Barrier": [
+   "美德壁垒",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemAscendancyVirtuousBarrier"
+   ]
+  ],
+  "Meditate": [
+   "凝神思",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyMeditate"
+   ]
+  ],
+  "Moment_of_Vulnerability": [
+   "脆弱瞬间",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyMomentOfVulnerability"
+   ]
+  ],
+  "Acidic_Concoction": [
+   "酸性灵药",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyPoisonousConcoction"
+   ]
+  ],
+  "Shattering_Concoction": [
+   "碎冰灵药",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyShatteringConcoction"
+   ]
+  ],
+  "Summon_Infernal_Hound": [
+   "召唤炽焰猎犬",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancySummonInfernalHound"
+   ]
+  ],
+  "Elemental_Surge": [
+   "元素涌动",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyInfuseWeapon"
+   ]
+  ],
+  "Unbound_Avatar": [
+   "不羁化身",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyUnboundAvatar"
+   ]
+  ],
+  "Blood_Boil": [
+   "血沸",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyBloodBoil"
+   ]
+  ],
+  "Fire_Spell_on_Hit": [
+   "击中时火焰法术",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyFireSpellOnHit"
+   ]
+  ],
+  "Demon_Form": [
+   "走火入魔",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyDemonForm"
+   ]
+  ],
+  "Hollow_Focus": [
+   "虚空钟灵",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyHollowFocus"
+   ]
+  ],
+  "Hollow_Form": [
+   "虚空魅影",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyHollowForm"
+   ]
+  ],
+  "Hollow_Resonance": [
+   "虚空和鸣",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyHollowResonance"
+   ]
+  ],
+  "Inevitable_Agony": [
+   "命定苦痛",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyInevitableAgony"
+   ]
+  ],
+  "Into_the_Breach": [
+   "投身裂隙",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyIntoTheBreach"
+   ]
+  ],
+  "Manifest_Weapon": [
+   "显化武器",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyManifestWeapon"
+   ]
+  ],
+  "Called_Shots": [
+   "言出箭随",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendanyMetaDeadeyeMarks"
+   ]
+  ],
+  "Mirage_Deadeye": [
+   "蜃影神射",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyMirageDeadeye"
+   ]
+  ],
+  "Primal_Bounty": [
+   "枭羽馈赠",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemPrimalBounty"
+   ]
+  ],
+  "Queens_Procession": [
+   "女王冲锋",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyQueensProcession"
+   ]
+  ],
+  "Ritual_Sacrifice": [
+   "秘法奉献",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyRitualSacrifice"
+   ]
+  ],
+  "Sorcery_Ward": [
+   "元素结界",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancySorceryWard"
+   ]
+  ],
+  "Supporting_Fire": [
+   "支援火力",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemAscendancySupportingFire"
+   ]
+  ],
+  "Temper_Weapon": [
+   "淬炼武器",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyTemperWeapon"
+   ]
+  ],
+  "Temporal_Rift": [
+   "时空裂隙",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyTemporalRift"
+   ]
+  ],
+  "Time_Freeze": [
+   "时间冻结",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyTimeFreeze"
+   ]
+  ],
+  "Time_Snap": [
+   "时间捕捉",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyTimeSnap"
+   ]
+  ],
+  "Vivid_Stampede": [
+   "雄鹿践踏",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyVividStampede"
+   ]
+  ],
+  "Void_Illusion": [
+   "虚空幻影",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyVoidIllusion"
+   ]
+  ],
+  "Wild_Protector": [
+   "野性守护",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemWildProtector"
+   ]
+  ],
+  "Untether": [
+   "深渊心爆",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAbyssalLivingBomb"
+   ]
+  ],
+  "Wildwoods_Gifts": [
+   "荒林之赐",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemAncientGifts"
+   ]
+  ],
+  "Life_Remnants": [
+   "生命残片",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemAscendancyLifeRemnants"
+   ]
+  ],
+  "Azmerian_Swarms": [
+   "阿兹莫里虫群",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemAzmerianSwarm"
+   ]
+  ],
+  "Azmerian_Wolf": [
+   "阿兹莫里巨狼",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemAzmerianWolf"
+   ]
+  ],
+  "Black_Powder_Blitz": [
+   "黑火药闪击",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemBlackPowderBlitz"
+   ]
+  ],
+  "Thundergods_Wrath": [
+   "雷霆神祇之怒",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemLightningSpellOnHit"
+   ]
+  ],
+  "Cast_on_Block": [
+   "格挡时施放",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemCastOnBlock"
+   ]
+  ],
+  "Cast_on_Charm_Use": [
+   "使用咒符时施放",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemCastOnCharmUse"
+   ]
+  ],
+  "Chaotic_Surge": [
+   "混沌涌动",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemChaoticInfusion"
+   ]
+  ],
+  "Decompose": [
+   "降解",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemCorpseCloud",
+    "Metadata/Items/Gems/SkillGemCorpsewadeCorpseCloud"
+   ]
+  ],
+  "Crackling_Palm": [
+   "霹雳掌",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemCracklingPalm"
+   ]
+  ],
+  "Requiem": [
+   "镇魂曲",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemCrossbowRequiem"
+   ]
+  ],
+  "Crushing_Fear": [
+   "恐惧终结",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemCrushingFear"
+   ]
+  ],
+  "Bursting_Fen_Toad": [
+   "爆裂沼蟾",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemExplodingPoisonToad"
+   ]
+  ],
+  "Gemini_Surge": [
+   "双灵涌动",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemGeminiSurge"
+   ]
+  ],
+  "Harbinger_of_Madness": [
+   "疯魔先驱",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemHarbingerOfMadness"
+   ]
+  ],
+  "Cackling_Companions": [
+   "鬣狗同伴",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemHyenaCackle"
+   ]
+  ],
+  "Icestorm": [
+   "冰风暴",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemIcestorm"
+   ]
+  ],
+  "Lightning_Bolt": [
+   "闪电",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemUniqueBreachLightningBolt",
+    "Metadata/Items/Gems/SkillGemLightningBolt"
+   ]
+  ],
+  "Midnight_Zenith": [
+   "午夜天顶",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemMidnightStar"
+   ]
+  ],
+  "Mist_Raven": [
+   "雾鸦",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemMistRaven"
+   ]
+  ],
+  "Molten_Crash": [
+   "熔岩冲击",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemMoltenCrash"
+   ]
+  ],
+  "Molten_Shower": [
+   "熔岩骤雨",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemMoltenShower"
+   ]
+  ],
+  "Soaring_Midnight": [
+   "午夜翱翔",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemGlacialClash"
+   ]
+  ],
+  "Phantasmal_Arrow": [
+   "幻灵箭",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemPhantasmalArrow"
+   ]
+  ],
+  "Pinnacle_of_Power": [
+   "力量巅峰",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemPinnacleOfPower"
+   ]
+  ],
+  "Righteous_Descent": [
+   "正义天降",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemRighteousDescent"
+   ]
+  ],
+  "Runic_Tempering": [
+   "符文淬炼",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemRunicTempering"
+   ]
+  ],
+  "Sanguine_Revelry": [
+   "嗜血狂宴",
+   1,
+   [
+    "Metadata/Items/Gem/SkillGemSanguineRevelry"
+   ]
+  ],
+  "Shattering_Spite": [
+   "碎裂恶意",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemShatteringSpite"
+   ]
+  ],
+  "Rite_of_Restoration": [
+   "恢复圣仪",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemSigilOfLife"
+   ]
+  ],
+  "Spirit_Vessel": [
+   "灵魂容器",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemSpiritVessel"
+   ]
+  ],
+  "Starborn_Onslaught": [
+   "星辰冲击",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemStarbornOnslaught"
+   ]
+  ],
+  "The_Stars_Answer": [
+   "群星召唤",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemTheStarsAnswer"
+   ]
+  ],
+  "Herald_of_the_Royal_Queen": [
+   "皇后之捷",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemUniqueAtziriHerald"
+   ]
+  ],
+  "Valakos_Charge": [
+   "瓦拉克怒冲",
+   1,
+   [
+    "Metadata/Items/Gems/SkillGemValakosCharge"
+   ]
+  ]
+ },
+ "spirit_matched": {
+  "Grim_Feast": [
+   "饕餮飨宴",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemGrimFeast"
+   ]
+  ],
+  "Ravenous_Swarm": [
+   "饕餮虫群",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemRavenousSwarm"
+   ]
+  ],
+  "Withering_Presence": [
+   "凋零姿态",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemWitheringPresence",
+    "Metadata/Items/Gems/UniqueSkillGemWitheringPresence"
+   ]
+  ],
+  "Convalescence": [
+   "康复",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemConvalescence"
+   ]
+  ],
+  "Blasphemy": [
+   "诅咒光环",
+   8,
+   [
+    "Metadata/Items/Gems/SkillGemBlasphemy"
+   ]
+  ],
+  "Cast_on_Minion_Death": [
+   "召唤生物死亡时施放",
+   8,
+   [
+    "Metadata/Items/Gems/SkillGemCastOnMinionDeath"
+   ]
+  ],
+  "Barrier_Invocation": [
+   "屏障咒言",
+   8,
+   [
+    "Metadata/Items/Gems/SkillGemBarrierInvocation"
+   ]
+  ],
+  "Cast_on_Critical": [
+   "暴击时施放",
+   14,
+   [
+    "Metadata/Items/Gems/SkillGemCastOnCritical"
+   ]
+  ],
+  "Sacrifice": [
+   "替代牺牲",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemSacrifice"
+   ]
+  ],
+  "Plague_Bearer": [
+   "瘟疫使者",
+   4,
+   [
+    "Metadata/Items/Gems/SkillGemPlagueBearer"
+   ]
+  ],
+  "Wind_Dancer": [
+   "风舞者",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemWindDancer"
+   ]
+  ],
+  "Herald_of_Thunder": [
+   "闪电之捷",
+   4,
+   [
+    "Metadata/Items/Gems/SkillGemHeraldOfThunder",
+    "Metadata/Items/Gems/UniqueSkillGemHeraldOfThunder"
+   ]
+  ],
+  "Herald_of_Plague": [
+   "荒芜之捷",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemHeraldOfPlague"
+   ]
+  ],
+  "Combat_Frenzy": [
+   "战斗狂怒",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemCombatFrenzy"
+   ]
+  ],
+  "Mirage_Archer": [
+   "幻影射手",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemMirageArcher"
+   ]
+  ],
+  "Alchemists_Boon": [
+   "炼金师的恩典",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemAlchemistsBoon"
+   ]
+  ],
+  "Rhoa_Mount": [
+   "恐喙鸟坐骑",
+   14,
+   [
+    "Metadata/Items/Gems/SkillGemRhoaMount"
+   ]
+  ],
+  "Iron_Ward": [
+   "钢铁看守",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemIronWard"
+   ]
+  ],
+  "Magma_Barrier": [
+   "岩浆屏障",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemMagmaBarrier"
+   ]
+  ],
+  "Scavenged_Plating": [
+   "装甲回收",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemScavengedPlating"
+   ]
+  ],
+  "Herald_of_Ash": [
+   "灰烬之捷",
+   4,
+   [
+    "Metadata/Items/Gems/SkillGemHeraldOfAsh",
+    "Metadata/Items/Gems/UniqueSkillGemHeraldOfAsh"
+   ]
+  ],
+  "Time_of_Need": [
+   "紧急时刻",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemTimeOfNeed"
+   ]
+  ],
+  "Overwhelming_Presence": [
+   "压迫气场",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemOverwhelmingPresence"
+   ]
+  ],
+  "Berserk": [
+   "盛怒",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemBerserk"
+   ]
+  ],
+  "Dread_Banner": [
+   "恐怖战旗",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemDreadBanner"
+   ]
+  ],
+  "Arctic_Armour": [
+   "极地装甲",
+   4,
+   [
+    "Metadata/Items/Gems/SkillGemArcticArmour"
+   ]
+  ],
+  "Mana_Remnants": [
+   "魔力残片",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemManaRemnants"
+   ]
+  ],
+  "Raging_Spirits": [
+   "愤怒狂灵",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemRagingSpirits"
+   ]
+  ],
+  "Blink": [
+   "闪现",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemBlink",
+    "Metadata/Items/Gem/SkillGemBlinkSandPlayer"
+   ]
+  ],
+  "Siphon_Elements": [
+   "汲取元素",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemSiphonElements"
+   ]
+  ],
+  "Elemental_Invocation": [
+   "元素祈求",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemElementalInvocation"
+   ]
+  ],
+  "Archmage": [
+   "大法师",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemArchmage"
+   ]
+  ],
+  "Cast_on_Elemental_Ailment": [
+   "元素异常状态时施放",
+   14,
+   [
+    "Metadata/Items/Gems/SkillGemCastOnElementalAilment"
+   ]
+  ],
+  "Elemental_Conflux": [
+   "元素汇流",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemElementalConflux"
+   ]
+  ],
+  "Herald_of_Blood": [
+   "赤血之捷",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemHeraldOfBlood"
+   ]
+  ],
+  "Trail_of_Caltrops": [
+   "铁蒺藜之路",
+   8,
+   [
+    "Metadata/Items/Gems/SkillGemTrailOfCaltrops"
+   ]
+  ],
+  "Trinity": [
+   "三位一体",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemTrinity"
+   ]
+  ],
+  "Attrition": [
+   "持久鏖战",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemAttrition"
+   ]
+  ],
+  "War_Banner": [
+   "战旗",
+   4,
+   [
+    "Metadata/Items/Gem/SkillGemWarBanner"
+   ]
+  ],
+  "Defiance_Banner": [
+   "抗争战旗",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemDefianceBanner"
+   ]
+  ],
+  "Shard_Scavenger": [
+   "碎片回收",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemShardScavenger"
+   ]
+  ],
+  "Charge_Regulation": [
+   "能量球调节",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemChargeInfusion"
+   ]
+  ],
+  "Ghost_Dance": [
+   "幽灵舞步",
+   4,
+   [
+    "Metadata/Items/Gems/SkillGemGhostDance"
+   ]
+  ],
+  "Herald_of_Ice": [
+   "寒冰之捷",
+   4,
+   [
+    "Metadata/Items/Gems/SkillGemHeraldOfIce",
+    "Metadata/Items/Gems/UniqueSkillGemHeraldOfIce"
+   ]
+  ],
+  "Lingering_Illusion": [
+   "徘徊幻影",
+   8,
+   [
+    "Metadata/Items/Gems/SkillGemLingeringIllusion"
+   ]
+  ],
+  "Cast_on_Dodge": [
+   "躲闪时施放",
+   14,
+   [
+    "Metadata/Items/Gems/SkillGemCastOnDodge"
+   ]
+  ],
+  "Reapers_Invocation": [
+   "收割祈求",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemReapersInvocation"
+   ]
+  ],
+  "Briarpatch": [
+   "荆刺之缚",
+   4,
+   [
+    "Metadata/Items/Gems/SkillGemBriarpatch"
+   ]
+  ],
+  "Savage_Fury": [
+   "凶蛮怒火",
+   4,
+   [
+    "Metadata/Items/Gems/SkillGemSavageFury"
+   ]
+  ],
+  "Barkskin": [
+   "树肤术",
+   8,
+   [
+    "Metadata/Items/Gem/SkillGemBarkskin"
+   ]
+  ],
+  "Wolf_Pack": [
+   "狼群",
+   8,
+   [
+    "Metadata/Items/Gems/SkillGemWolfPack"
+   ]
+  ],
+  "Eternal_Rage": [
+   "永恒狂怒",
+   14,
+   [
+    "Metadata/Items/Gems/SkillGemEternalRage"
+   ]
+  ],
+  "Feral_Invocation": [
+   "野性召唤",
+   14,
+   [
+    "Metadata/Items/Gem/SkillGemFeralInvocation"
+   ]
+  ]
+ },
+ "un_card": [
+  [
+   "DNT_Crushing_Earth",
+   "[DNT] Crushing Earth",
+   1
+  ],
+  [
+   "Ruzhan%2C_the_Blazing_Sword",
+   "鲁詹，炽焰之剑",
+   1
+  ],
+  [
+   "Kelari%2C_the_Tainted_Sands",
+   "凯拉里，污秽沙暴",
+   1
+  ],
+  [
+   "Navira%2C_the_Last_Mirage",
+   "纳薇拉，终末幻影",
+   1
+  ],
+  [
+   "Future-Past",
+   "未来的过去",
+   1
+  ]
+ ],
+ "un_spirit": [],
+ "changed": [
+  [
+   "Metadata/Items/Gems/UniqueSkillGemWitheringPresence",
+   "凋零姿态",
+   [
+    "active",
+    4,
+    [
+     "occult"
+    ]
+   ],
+   [
+    "spirit",
+    4,
+    [
+     "occult"
+    ]
+   ]
+  ],
+  [
+   "Metadata/Items/Gems/UniqueSkillGemHeraldOfThunder",
+   "闪电之捷",
+   [
+    "active",
+    4,
+    [
+     "bow",
+     "spear",
+     "crossbow",
+     "quarterstaff"
+    ]
+   ],
+   [
+    "spirit",
+    4,
+    [
+     "bow",
+     "crossbow",
+     "quarterstaff",
+     "spear"
+    ]
+   ]
+  ],
+  [
+   "Metadata/Items/Gems/UniqueSkillGemHeraldOfAsh",
+   "灰烬之捷",
+   [
+    "active",
+    4,
+    [
+     "mace",
+     "primal"
+    ]
+   ],
+   [
+    "spirit",
+    4,
+    [
+     "mace",
+     "primal"
+    ]
+   ]
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemTimeOfNeed",
+   "紧急时刻",
+   [
+    "spirit",
+    null,
+    [
+     "mace",
+     "primal"
+    ]
+   ],
+   [
+    "spirit",
+    8,
+    [
+     "mace",
+     "primal"
+    ]
+   ]
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemBlinkSandPlayer",
+   "闪现",
+   [
+    "active",
+    8,
+    [
+     "elemental"
+    ]
+   ],
+   [
+    "spirit",
+    8,
+    [
+     "elemental"
+    ]
+   ]
+  ],
+  [
+   "Metadata/Items/Gems/UniqueSkillGemHeraldOfIce",
+   "寒冰之捷",
+   [
+    "active",
+    4,
+    [
+     "quarterstaff",
+     "primal"
+    ]
+   ],
+   [
+    "spirit",
+    4,
+    [
+     "primal",
+     "quarterstaff"
+    ]
+   ]
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemFeralInvocation",
+   "野性祈求",
+   [
+    "spirit",
+    0,
+    [
+     "primal"
+    ]
+   ],
+   [
+    "spirit",
+    14,
+    [
+     "primal"
+    ]
+   ]
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemDemonMagus",
+   "恶魔术士",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemShroud",
+   "幽影",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemArtilleryBallista",
+   "攻城炮台",
+   9,
+   7
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemArtilleryBallista",
+   "攻城炮台",
+   7,
+   9
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemBearMaul",
+   "爪击",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefault1HAxe",
+   "斧挥砍",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefault2HAxe",
+   "斧挥砍",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefaultAxeAxe",
+   "斧挥砍",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefault1HMace",
+   "锤之打击",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefault2HMace",
+   "锤之打击",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefaultMaceMace",
+   "锤之打击",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefault1HSword",
+   "剑挥砍",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefault2HSword",
+   "剑挥砍",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefaultSwordSword",
+   "剑挥砍",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefaultBow",
+   "弓箭射击",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefaultClaw",
+   "爪突刺",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefaultClawClaw",
+   "爪突刺",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefaultCrossbow",
+   "十字弓射击",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefaultDagger",
+   "匕首突刺",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefaultDaggerDagger",
+   "匕首突刺",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefaultFlail",
+   "连枷打击",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefaultQuarterstaff",
+   "细杖打击",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefaultSpear",
+   "长矛刺击",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefaultSpearOffHand",
+   "长矛刺击",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefaultSpearThrow",
+   "长矛投掷",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPlayerDefaultUnarmed",
+   "正拳",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemWolfShred",
+   "裂碎",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemRend",
+   "撕扯",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemAbyssalPact",
+   "深渊契约",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyUnleash",
+   "释放",
+   null,
+   1
+  ],
+  [
+   "Metadata/items/Gems/SkillGemStaffUnleash",
+   "释放",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemBoneBlast",
+   "骨之爆破",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemChaosbolt",
+   "混沌弩箭",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemCoilingBolts",
+   "寂缠弹",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemDarkPact",
+   "黑暗契约",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemDiscipline",
+   "纪律",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemEnervatingNova",
+   "超能新星",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemExsanguinate",
+   "抽血",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemFeastOfFlesh",
+   "血肉盛宴",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemFirebolt",
+   "火弹",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemFreezingShards",
+   "冰冻裂片",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemFulmination",
+   "剧烈爆发",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemGalvanicField",
+   "电光领域",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemHeartOfIce",
+   "冰雪之心",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemImpurity",
+   "不净",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemMalice",
+   "绝灭恨恶",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemManaDrain",
+   "魔力吸取",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemMirrorOfRefraction",
+   "镜面折射",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemParry",
+   "招架",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemPowerSiphon",
+   "力量抽取",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemPurityOfFire",
+   "火焰净化",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemPurityOfIce",
+   "冰霜净化",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemPurityOfLightning",
+   "闪电净化",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemReap",
+   "收割",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemShieldBlock",
+   "举盾",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemSigilOfPower",
+   "咒符之力",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill",
+   "骷髅战士",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemSolarOrb",
+   "日耀球",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemSoulrend",
+   "灵体撕裂",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemSpellslinger",
+   "抛法者",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemSpiralingConspiracy",
+   "邪鸦旋缠",
+   null,
+   1
+  ],
+  [
+   "Metadata/items/Gems/SkillGemStaffConsecrate",
+   "奉献",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemVolatileDead",
+   "致命之息",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemWither",
+   "死亡凋零",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemAnimusExchange",
+   "意志转换",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemAnimusSplinters",
+   "意志裂片",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemBitterDead",
+   "苦涩衰亡",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemConductiveRunes",
+   "导电符文",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemDetonateLiving",
+   "活体引爆",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemEternalMarch",
+   "永恒行军",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemExplosiveTransmutation",
+   "爆炸转化",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemFragmentsOfThePast",
+   "往昔碎片",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemFrostflameNova",
+   "霜火新星",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemGrimPillars",
+   "恐怖之柱",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemHollowShell",
+   "空无披甲",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemLeylines",
+   "地脉",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemPoweredByVerisium",
+   "维里西姆强化",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemRainOfBlades",
+   "刀刃之雨",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemRefutation",
+   "驳斥",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemRemnantsOfKalguur",
+   "卡尔葛之痕",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemRepulsion",
+   "推斥",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemRunicReprieve",
+   "符文喘息",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemSkyfall",
+   "天坠",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemTriskelionCascade",
+   "三曲爆发",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemVerisiumManifestation",
+   "维里西姆显化",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemVoltaicBarrier",
+   "伏打电盾",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemWardboundMinions",
+   "战缚召唤物",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyAncestralSpirits",
+   "先祖之魂",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemAscendancyApocalypse",
+   "坏灭灾变",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemArchonOfChayula",
+   "夏乌拉统治者",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyAlignFate",
+   "命运同调",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyBleedingConcoction",
+   "流血混合物",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyCommandFireDjinnFlameRunes",
+   "鲁兹安的陷阱",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyCommandFireDjinnMassFusillade",
+   "鲁兹安的怒火",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyCommandFireDjinnMeteor",
+   "鲁兹安的清算",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyCommandSandExplodeTeleport",
+   "克拉里的欺瞒",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyCommandSandDaggerSlam",
+   "克拉里的审判",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyCommandWaterDjinnESRecharge",
+   "纳维拉的水井",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyCommandWaterDjinnGroundBurst",
+   "纳维拉的封冻",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyCommandWaterDjinnOasis",
+   "纳维拉的绿洲",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyCorpseBeetles",
+   "克拉里的恶言",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyElementalExpression",
+   "元素表现",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyElementalStorm",
+   "元素风暴",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyEncasedInJade",
+   "包覆于翠玉中",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyExplosiveConcoction",
+   "爆裂物",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyFulminatingConcoction",
+   "烈性混合物",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemAscendancyVirtuousBarrier",
+   "高尚御盾",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyMeditate",
+   "冥想",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyMomentOfVulnerability",
+   "可趁之刻",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyPoisonousConcoction",
+   "酸性灵药",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyShatteringConcoction",
+   "粉碎混合物",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancySummonInfernalHound",
+   "召唤狱炎猎犬",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyInfuseWeapon",
+   "元素波动",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyUnboundAvatar",
+   "无缚化身",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyBloodBoil",
+   "鲜血沸腾",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyFireSpellOnHit",
+   "击中时火焰法术",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyDemonForm",
+   "恶魔变身",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyHollowFocus",
+   "空无专注",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyHollowForm",
+   "空无型态",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyHollowResonance",
+   "空无共鸣",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyInevitableAgony",
+   "命定苦痛",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyIntoTheBreach",
+   "遁入裂痕",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyManifestWeapon",
+   "幻化武器",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendanyMetaDeadeyeMarks",
+   "预告射击",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyMirageDeadeye",
+   "幻影锐眼",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPrimalBounty",
+   "原始赏金",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyQueensProcession",
+   "女王冲锋",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyRitualSacrifice",
+   "仪式献祭",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancySorceryWard",
+   "巫术护盾",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemAscendancySupportingFire",
+   "支援火力",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyTemperWeapon",
+   "锻炼武器",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyTemporalRift",
+   "时空裂隙",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyTimeFreeze",
+   "时间冻结",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyTimeSnap",
+   "时间短缩",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyVividStampede",
+   "灵现奔窜",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyVoidIllusion",
+   "虚空幻影",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemWildProtector",
+   "荒野守护",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAbyssalLivingBomb",
+   "深渊心爆",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemAncientGifts",
+   "荒林礼赠",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemAscendancyLifeRemnants",
+   "生命痕迹",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemAzmerianSwarm",
+   "阿兹莫里群落",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemAzmerianWolf",
+   "阿兹莫里巨狼",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemBlackPowderBlitz",
+   "火药疾行",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemLightningSpellOnHit",
+   "雷神之怒",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemCastOnBlock",
+   "格挡时施放",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemCastOnCharmUse",
+   "使用护符时施放",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemChaoticInfusion",
+   "混沌波动",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemCorpseCloud",
+   "分解",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemCorpsewadeCorpseCloud",
+   "分解",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemCracklingPalm",
+   "闪光掌",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemCrossbowRequiem",
+   "安魂曲",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemCrushingFear",
+   "死惧碎击",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemExplodingPoisonToad",
+   "爆发沼地蟾蜍",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemGeminiSurge",
+   "双灵波动",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemHarbingerOfMadness",
+   "神谕之狂",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemHyenaCackle",
+   "奸笑鬣狗群",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemIcestorm",
+   "冰风暴",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemUniqueBreachLightningBolt",
+   "雷弹",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemLightningBolt",
+   "雷弹",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemMidnightStar",
+   "午夜天顶",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemMistRaven",
+   "迷雾渡鸦",
+   0,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemMoltenCrash",
+   "熔岩破灭",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemMoltenShower",
+   "熔火喷溅",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemGlacialClash",
+   "午夜飞掠",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPhantasmalArrow",
+   "幻影箭矢",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemPinnacleOfPower",
+   "力量巅峰",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemRighteousDescent",
+   "神翼惩降",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemRunicTempering",
+   "符文冶炼",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gem/SkillGemSanguineRevelry",
+   "腥红狂欢",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemShatteringSpite",
+   "憎恶碎绽",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemSigilOfLife",
+   "新生之仪",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemSpiritVessel",
+   "魂灵容器",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemStarbornOnslaught",
+   "星裔猛袭",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemTheStarsAnswer",
+   "群星回应",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemUniqueAtziriHerald",
+   "女皇之捷",
+   null,
+   1
+  ],
+  [
+   "Metadata/Items/Gems/SkillGemValakosCharge",
+   "瓦拉库的冲锋",
+   null,
+   1
+  ]
+ ]
+}

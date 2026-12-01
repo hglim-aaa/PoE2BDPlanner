@@ -101,7 +101,7 @@ const JEWEL_TYPES = {
 const FN_R = 1000;   // 无根之源: 固定小盘, 圆心在绑定的核心天赋上
 
 /* ---------- 更新自检 ---------- */
-const APP_VERSION = '0.9.7';
+const APP_VERSION = '0.9.8';
 /* 更新源: jsdelivr CDN 国内可达优先, raw.githubusercontent 兜底 */
 const UPD_SOURCES = [
   'https://cdn.jsdelivr.net/gh/hglim-aaa/PoE2BDPlanner@main/version.json',

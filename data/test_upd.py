@@ -92,7 +92,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(300)
     assert not pg.evaluate("() => document.getElementById('updBanner').hidden"), "新版本横幅未显示"
     txt = pg.evaluate("() => document.getElementById('updText').textContent")
-    assert '9.9.9' in txt and 'v0.9.7' in txt, f"横幅文本: {txt}"
+    assert '9.9.9' in txt and 'v0.9.8' in txt, f"横幅文本: {txt}"
     # 2b) 已是最新
     pg.evaluate("() => { window.__mockVer = { version: '0.9.7', url: '' }; }")
     pg.evaluate("() => window.__poeplan.checkUpdate(true)")
@@ -109,7 +109,7 @@ with sync_playwright() as p:
     t = pg.evaluate("() => document.getElementById('toast').textContent")
     assert '无法连接' in t or '检查更新失败' in t, f"失败提示: {t}"
     ver = pg.evaluate("() => window.__poeplan.APP_VERSION")
-    assert ver == '0.9.7', f"APP_VERSION: {ver}"
+    assert ver == '0.9.8', f"APP_VERSION: {ver}"
 
     assert not errs, f"页面报错: {errs[:3]}"
     print("UPD E2E PASS")
