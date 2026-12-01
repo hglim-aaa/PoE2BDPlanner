@@ -18,6 +18,15 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={'width': 1600, 'height': 950})
+    # 测试环境拦截 GitHub 更新自检 fetch (避免无外网时的 console 资源错误)
+    pg.add_init_script("""
+      const _of = window.fetch ? window.fetch.bind(window) : null;
+      window.fetch = (u, o) => {
+        const s = String(u);
+        if (s.includes('raw.githubusercontent.com') || s.includes('jsdelivr')) return Promise.reject(new Error('test-blocked'));
+        return _of ? _of(u, o) : Promise.reject(new Error('no fetch'));
+      };
+    """)
     errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto(f"http://127.0.0.1:{PORT}/index.html")

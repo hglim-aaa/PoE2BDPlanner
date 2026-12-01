@@ -247,3 +247,14 @@ body {
 #jewelMenu button.jm-head { color: #9fb3d9; font-size: 12px; cursor: default; }
 #jewelMenu button.jm-head:hover { background: none; }
 #jewelMenu button.jm-remove:hover { background: #3a2126; color: #ffb3ab; }
+
+/* ---------- 更新自检横幅 ---------- */
+#updBanner {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: rgba(53,184,164,.12); border: 1px solid #2c6e63; border-radius: 8px;
+  padding: 8px 10px; margin-bottom: 10px; font-size: 13px; color: #d8f3ec;
+}
+#updBanner[hidden] { display: none; }
+#updBanner b { color: #ffd37a; }
+#updBanner .btn { background: #35b8a4; border-color: #35b8a4; color: #0b2a25; font-weight: 600; }
+#updBanner .btn:hover { background: #4ccab6; }

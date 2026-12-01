@@ -50,6 +50,16 @@ class Api:
         with open(p, 'rb') as f:
             return base64.b64encode(f.read()).decode('ascii')
 
+    def open_url(self, url):
+        """更新自检: 用系统默认浏览器打开发布页 (WebView2 内 window.open 受限)"""
+        import re
+        import webbrowser
+        url = str(url or '')
+        if not re.match(r'^https?://', url):
+            return 'blocked'
+        webbrowser.open(url)
+        return 'ok'
+
 
 def main():
     index = os.path.join(app_dir(), 'index.html')

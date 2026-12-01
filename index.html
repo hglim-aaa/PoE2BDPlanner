@@ -8,18 +8,23 @@
 </head>
 <body>
   <header id="topbar">
-    <div class="brand">⚔ PoE2 BD 规划器 <span class="ver">v0.8.7 · 珠宝规划写入游戏内悬停文本 (官方 .build 格式合规) / 珠宝范围圈 / 阶段复制粘贴</span></div>
+    <div class="brand">⚔ PoE2 BD 规划器 <span class="ver">v0.8.8 · 更新自检 / 力抗黑暗固定中盘 / 珠宝规划写入游戏内悬停文本</span></div>
     <div class="top-actions">
       <label>职业 <select id="classSel"></select></label>
       <label>升华 <select id="ascSel"><option value="">未选择</option></select></label>
       <button id="btnExport" class="btn">导出 .build</button>
       <button id="btnImport" class="btn">导入 .build</button>
+      <button id="btnCheckUpd" class="btn mini" title="检查 GitHub 上的新版本">⟳ 检查更新</button>
       <input type="file" id="fileInput" accept=".build,.json" hidden>
     </div>
   </header>
 
   <main id="layout">
     <aside id="sidePanel">
+      <div id="updBanner" hidden>
+        <span id="updText"></span>
+        <button id="updGo" class="btn mini">前往下载</button>
+      </div>
       <section class="panel">
         <h3>方案阶段</h3>
         <div id="stageList"></div>
@@ -46,7 +51,7 @@
           右键点击<b>已分配</b>的珠宝孔可插入珠宝：<br>
           💛 失落珠宝（小/中/大/超大 圆盘）<br>
           💜 可控变形（极小~巨大 8 档环带，内圈无效）<br>
-          💙 力抗黑暗（默认中盘，可调大小）<br>
+          💙 力抗黑暗（固定中盘 半径1150，游戏内同款不可调）<br>
           取消珠宝孔的分配点数会自动移除其珠宝。
         </div>
       </section>

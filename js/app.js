@@ -77,9 +77,48 @@ const MUTA_NAMES = ['极小', '小', '中小', '中', '中大', '大', '极大',
 const JEWEL_TYPES = {
   lost: { label: '💛 失落珠宝', col: '#f0c060', fill: 'rgba(240,192,96,.13)', disc: true },
   muta: { label: '💜 可控变形', col: '#c26df0', fill: 'rgba(194,109,240,.14)', disc: false },
-  dark: { label: '💙 力抗黑暗', col: '#6db9f0', fill: 'rgba(109,185,240,.13)', disc: true, defSize: 1 },  // 当前版本: 中盘
+  dark: { label: '💙 力抗黑暗', col: '#6db9f0', fill: 'rgba(109,185,240,.13)', disc: true, fixed: '中盘 (半径1150)' },  // 游戏内固定中盘, 不可调
 };
 const FN_R = 1000;   // 无根之源: 固定小盘, 圆心在绑定的核心天赋上
+
+/* ---------- 更新自检 ---------- */
+const APP_VERSION = '0.8.8';
+/* 更新源: jsdelivr CDN 国内可达优先, raw.githubusercontent 兜底 */
+const UPD_SOURCES = [
+  'https://cdn.jsdelivr.net/gh/hglim-aaa/PoE2BDPlanner@main/version.json',
+  'https://raw.githubusercontent.com/hglim-aaa/PoE2BDPlanner/main/version.json',
+];
+const UPD_REL = 'https://github.com/hglim-aaa/PoE2BDPlanner/releases/latest';
+function cmpVer(a, b) {
+  const pa = String(a).split('.').map(Number), pb = String(b).split('.').map(Number);
+  for (let i = 0; i < 3; i++) { const x = pa[i] || 0, y = pb[i] || 0; if (x !== y) return x - y; }
+  return 0;
+}
+function openExternal(url) {
+  const pwApi = window.pywebview && window.pywebview.api;
+  if (pwApi && pwApi.open_url) pwApi.open_url(url);
+  else window.open(url, '_blank');
+}
+async function checkUpdate(manual) {
+  const banner = $('updBanner');
+  if (!banner) return;
+  let info = null;
+  for (const u of UPD_SOURCES) {
+    try {
+      const r = await fetch(u + '?t=' + Date.now(), { cache: 'no-store' });
+      if (r.ok) { info = await r.json(); break; }
+    } catch (e) { /* 源不可达 → 尝试下一个 */ }
+  }
+  if (info && info.version && cmpVer(info.version, APP_VERSION) > 0) {
+    $('updText').innerHTML = `⬆ 发现新版本 <b>v${esc(info.version)}</b> <span style="color:#6b768f">(当前 v${APP_VERSION})</span>`;
+    $('updGo').onclick = () => openExternal(info.url || UPD_REL);
+    banner.hidden = false;
+    if (manual) toast(`发现新版本 v${info.version}`);
+  } else {
+    banner.hidden = true;
+    if (manual) toast(info ? '已是最新版本' : '无法连接 GitHub，检查更新失败');
+  }
+}
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {} }
 function load() {
   try { const s = localStorage.getItem(SAVE_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; }
@@ -469,7 +508,14 @@ function openJewelMenu(pid, ev) {
     head.textContent = def.label;
     menu.appendChild(head);
     if (def.disc) {
-      JEWEL_DISC.forEach((r, i) => {
+      if (def.fixed) {   // 固定范围珠宝 (力抗黑暗): 只有一个插入选项
+        const on = cur && cur.t === tk;
+        addBtn(`　固定${def.fixed}${on ? ' ✓' : ''}`, on ? 'jm-on' : '', () => {
+          S.jewels[pid] = { t: tk, s: 1 };
+          closeJewelMenu(); rebuildJewels(); save();
+          toast(`已插入${def.label.replace(/^\S+\s/, '')}：${def.fixed}`);
+        });
+      } else JEWEL_DISC.forEach((r, i) => {
         const on = cur && cur.t === tk && cur.s === i;
         addBtn(`　半径 ${r}（${JEWEL_DISC_NAMES[i]}盘）${on ? ' ✓' : ''}`, on ? 'jm-on' : '', () => {
           S.jewels[pid] = { t: tk, s: i };
@@ -535,7 +581,7 @@ function rebuildJewels() {
     const def = JEWEL_TYPES[jw.t];
     if (!def) continue;
     if (def.disc) {
-      const r = JEWEL_DISC[clamp(jw.s, 0, JEWEL_DISC.length - 1)];
+      const r = def.fixed ? JEWEL_DISC[1] : JEWEL_DISC[clamp(jw.s, 0, JEWEL_DISC.length - 1)];
       gJewels.appendChild(svgEl('circle', {
         cx: n.x, cy: n.y, r, fill: def.fill, stroke: def.col, 'stroke-opacity': .6,
         'stroke-width': 2.5, 'vector-effect': 'non-scaling-stroke',
@@ -1720,6 +1766,7 @@ $('btnViewMode').addEventListener('click', () => {
 });
 $('btnResetView').addEventListener('click', () => focusXY(0, 0, 0.30));
 $('btnFitAll').addEventListener('click', fitAll);
+$('btnCheckUpd').addEventListener('click', () => { toast('正在检查更新...'); checkUpdate(true); });
 $('fnToggle').addEventListener('change', ev => {
   S.fnOn = ev.target.checked;
   rebuildJewels(); save();
@@ -1780,8 +1827,11 @@ function jewelNote(jw) {
   const nm = def.label.replace(/^\S+\s/, '');
   let txt;
   if (def.disc) {
-    const i = clamp(jw.s, 0, JEWEL_DISC.length - 1);
-    txt = `${nm} · ${JEWEL_DISC_NAMES[i]}盘 (半径${JEWEL_DISC[i]})`;
+    if (def.fixed) txt = `${nm} · 固定${def.fixed}`;
+    else {
+      const i = clamp(jw.s, 0, JEWEL_DISC.length - 1);
+      txt = `${nm} · ${JEWEL_DISC_NAMES[i]}盘 (半径${JEWEL_DISC[i]})`;
+    }
   } else {
     const i = clamp(jw.s, 0, MUTA_RINGS.length - 1);
     const [ri, ro] = MUTA_RINGS[i];
@@ -1907,7 +1957,7 @@ function doImport(obj) {
   S.jewels = {};
   if (obj.jewels && typeof obj.jewels === 'object') {   // 旧版自定义字段 (v0.8.6 导出)
     for (const [pid, jw] of Object.entries(obj.jewels)) {
-      if (NODES()[pid] && NODES()[pid].j && jw && JEWEL_TYPES[jw.t]) S.jewels[pid] = { t: jw.t, s: clamp(+jw.s || 0, 0, 8) };
+      if (NODES()[pid] && NODES()[pid].j && jw && JEWEL_TYPES[jw.t]) S.jewels[pid] = { t: jw.t, s: jw.t === 'dark' ? 1 : clamp(+jw.s || 0, 0, 8) };
     }
   }
   S.fnOn = !!obj.from_nothing;   // 旧版
@@ -1948,7 +1998,7 @@ function doImport(obj) {
     if (p.additional_text) {
       const at = String(p.additional_text);
       const jm = at.match(/\[jw (\w+) (\d+)\]/);
-      if (jm && n.j && JEWEL_TYPES[jm[1]]) S.jewels[pid] = { t: jm[1], s: clamp(+jm[2] || 0, 0, 8) };
+      if (jm && n.j && JEWEL_TYPES[jm[1]]) S.jewels[pid] = { t: jm[1], s: jm[1] === 'dark' ? 1 : clamp(+jm[2] || 0, 0, 8) };
       const cm = at.match(/\[mc (\S+)\]/);
       if (cm && n.mc) {
         const cpid = (IDMAP && IDMAP[cm[1]]) || cm[1];
@@ -2127,12 +2177,14 @@ async function boot() {
   refreshAll();
   $('fnToggle').checked = S.fnOn;
   focusXY(0, 0, 0.30);
+  checkUpdate(false);   // 启动时静默自检 GitHub 新版本
   window.__poeplan = {
     focusOn, focusAsc, fitAll, focusXY,
     state: () => S,
     view: () => ({ ...view }),
     TREE, GEMS,
     refreshTreeVisual, stageOfWset, stageOfNode, wsetOf, doImport, buildExportObj, IDMAP,
+    APP_VERSION, checkUpdate,
   };
 }
 boot();
