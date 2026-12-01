@@ -227,3 +227,23 @@ body {
 ::-webkit-scrollbar { width: 9px; height: 9px; }
 ::-webkit-scrollbar-thumb { background: #2a3145; border-radius: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- 珠宝范围圈 ---------- */
+.fn-toggle { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #c7cfdd; cursor: pointer; margin: 4px 0 6px; }
+.fn-toggle input { accent-color: #35b8a4; }
+.fn-toggle .sub { color: #6b768f; font-size: 11px; }
+#jewelMenu {
+  position: fixed; z-index: 70; min-width: 200px; max-height: 60vh; overflow: auto;
+  background: rgba(22,28,44,.98); border: 1px solid #3c4560; border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.55); padding: 6px;
+}
+#jewelMenu .jm-title { font-size: 11px; color: #8a94ab; padding: 4px 8px 6px; }
+#jewelMenu button {
+  display: block; width: 100%; text-align: left; background: none; border: 0; color: #dfe4ee;
+  font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 6px; cursor: pointer;
+}
+#jewelMenu button:hover { background: #1d2537; }
+#jewelMenu button.jm-on { color: #ffd37a; }
+#jewelMenu button.jm-head { color: #9fb3d9; font-size: 12px; cursor: default; }
+#jewelMenu button.jm-head:hover { background: none; }
+#jewelMenu button.jm-remove:hover { background: #3a2126; color: #ffb3ab; }

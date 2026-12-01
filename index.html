@@ -8,7 +8,7 @@
 </head>
 <body>
   <header id="topbar">
-    <div class="brand">⚔ PoE2 BD 规划器 <span class="ver">v0.8.5 · 阶段/方案复制粘贴 + 桌面版导出保存路径 / 升华二选一修复 / 编年史宝石分类</span></div>
+    <div class="brand">⚔ PoE2 BD 规划器 <span class="ver">v0.8.6 · 珠宝孔范围圈 (失落/可控变形/力抗黑暗/无根之源) / 阶段复制粘贴 / 桌面版导出修复</span></div>
     <div class="top-actions">
       <label>职业 <select id="classSel"></select></label>
       <label>升华 <select id="ascSel"><option value="">未选择</option></select></label>
@@ -38,6 +38,17 @@
         <div id="skillList"></div>
         <button id="btnAddSkill" class="btn mini wide">＋ 添加技能宝石</button>
         <div class="panel-note">技能方案独立于天赋阶段：各自设置等级区间，导出时按方案区间写入 level_interval。</div>
+      </section>
+      <section class="panel">
+        <h3>珠宝与范围圈</h3>
+        <label class="fn-toggle"><input type="checkbox" id="fnToggle"> 显示所有「无根之源」范围圈 <span class="sub">(核心天赋为圆心, 半径1000)</span></label>
+        <div class="panel-note">
+          右键点击<b>已分配</b>的珠宝孔可插入珠宝：<br>
+          💛 失落珠宝（小/中/大/超大 圆盘）<br>
+          💜 可控变形（极小~巨大 8 档环带，内圈无效）<br>
+          💙 力抗黑暗（默认中盘，可调大小）<br>
+          取消珠宝孔的分配点数会自动移除其珠宝。
+        </div>
       </section>
     </aside>
 
@@ -82,6 +93,7 @@
   </div>
 
   <div id="toast" hidden></div>
+  <div id="jewelMenu" hidden></div>
   <script src="js/app.js"></script>
 </body>
 </html>

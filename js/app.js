@@ -64,8 +64,22 @@ function freshState() {
     allocMode: 0,        // 0=普通 1=武器① 2=武器②
     name: '我的流派', desc: '',
     skillsHidden: false,
+    jewels: {},          // pid -> {t:'lost'|'muta'|'dark', s:sizeIdx} 已分配珠宝孔插入的珠宝
+    fnOn: false,         // 无根之源范围圈总开关
   };
 }
+
+/* ---------- 珠宝范围圈 (官方数值: PoB2 数据挖掘) ---------- */
+const JEWEL_DISC = [1000, 1150, 1300, 1500];            // 圆盘半径: 小/中/大/超大
+const JEWEL_DISC_NAMES = ['小', '中', '大', '超大'];
+const MUTA_RINGS = [[650,950],[800,1100],[950,1250],[1100,1400],[1250,1550],[1400,1700],[1650,1950],[1800,2100]];
+const MUTA_NAMES = ['极小', '小', '中小', '中', '中大', '大', '极大', '巨大'];
+const JEWEL_TYPES = {
+  lost: { label: '💛 失落珠宝', col: '#f0c060', fill: 'rgba(240,192,96,.13)', disc: true },
+  muta: { label: '💜 可控变形', col: '#c26df0', fill: 'rgba(194,109,240,.14)', disc: false },
+  dark: { label: '💙 力抗黑暗', col: '#6db9f0', fill: 'rgba(109,185,240,.13)', disc: true, defSize: 1 },  // 当前版本: 中盘
+};
+const FN_R = 1000;   // 无根之源: 固定小盘, 圆心在绑定的核心天赋上
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {} }
 function load() {
   try { const s = localStorage.getItem(SAVE_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; }
@@ -282,6 +296,7 @@ const nodeEls = new Map();
 const edgeEls = [];
 let gWorld = null, gEdges = null, gNodes = null, gLabels = null;
 let gAscEdges = null, gAscNodes = null, gAscLabels = null;
+let gJewels = null;   // 珠宝范围圈图层 (位于主树节点之上, 升华层之下)
 const ascLabelEls = [];
 let ascOverlayOffset = null;   // 升华悬浮层当前偏移 {dx,dy}
 
@@ -425,6 +440,118 @@ function nodeSize(n) {
   return SIZE.normal;
 }
 
+/* ---------- 珠宝范围圈: 交互与渲染 ---------- */
+function jewelAllocated(pid) {
+  // 珠宝孔在任一阶段被分配即可插珠宝 (与游戏一致: 分配孔位后才能镶)
+  if (allocatedSet().has(pid)) return true;
+  return false;
+}
+
+function openJewelMenu(pid, ev) {
+  const menu = $('jewelMenu');
+  if (!jewelAllocated(pid)) { toast('先给珠宝孔分配点数，才能插入珠宝', 'err'); return; }
+  menu.innerHTML = '';
+  const title = document.createElement('div');
+  title.className = 'jm-title';
+  title.textContent = '珠宝孔 ' + pid + ' — 选择插入的珠宝';
+  menu.appendChild(title);
+  const cur = S.jewels[pid];
+  const addBtn = (text, cls, fn) => {
+    const b = document.createElement('button');
+    b.textContent = text;
+    if (cls) b.className = cls;
+    b.addEventListener('click', () => { fn(); });
+    menu.appendChild(b);
+  };
+  for (const [tk, def] of Object.entries(JEWEL_TYPES)) {
+    const head = document.createElement('button');
+    head.className = 'jm-head';
+    head.textContent = def.label;
+    menu.appendChild(head);
+    if (def.disc) {
+      JEWEL_DISC.forEach((r, i) => {
+        const on = cur && cur.t === tk && cur.s === i;
+        addBtn(`　半径 ${r}（${JEWEL_DISC_NAMES[i]}盘）${on ? ' ✓' : ''}`, on ? 'jm-on' : '', () => {
+          S.jewels[pid] = { t: tk, s: i };
+          closeJewelMenu(); rebuildJewels(); save();
+          toast(`已插入${def.label.replace(/^\S+\s/, '')}：${JEWEL_DISC_NAMES[i]}盘 (半径${r})`);
+        });
+      });
+    } else {
+      MUTA_RINGS.forEach(([ri, ro], i) => {
+        const on = cur && cur.t === tk && cur.s === i;
+        addBtn(`　${MUTA_NAMES[i]}环带 ${ri}–${ro}${on ? ' ✓' : ''}`, on ? 'jm-on' : '', () => {
+          S.jewels[pid] = { t: tk, s: i };
+          closeJewelMenu(); rebuildJewels(); save();
+          toast(`已插入可控变形：${MUTA_NAMES[i]}环带 (${ri}–${ro})，内圈无效`);
+        });
+      });
+    }
+  }
+  if (cur) {
+    addBtn('✕ 移除珠宝', 'jm-remove', () => {
+      delete S.jewels[pid];
+      closeJewelMenu(); rebuildJewels(); save();
+      toast('已移除珠宝');
+    });
+  }
+  menu.hidden = false;
+  const mw = menu.offsetWidth, mh = menu.offsetHeight;
+  const px = Math.min(ev.clientX, window.innerWidth - mw - 12);
+  const py = Math.min(ev.clientY, window.innerHeight - mh - 12);
+  menu.style.left = Math.max(8, px) + 'px';
+  menu.style.top = Math.max(8, py) + 'px';
+}
+function closeJewelMenu() { $('jewelMenu').hidden = true; }
+document.addEventListener('click', ev => {
+  if (!ev.target.closest || !ev.target.closest('#jewelMenu')) closeJewelMenu();
+});
+document.addEventListener('contextmenu', ev => { if (!ev.target.closest || !ev.target.closest('#jewelMenu')) closeJewelMenu(); });
+
+function svgEl(tag, attrs) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
+  return el;
+}
+
+function rebuildJewels() {
+  if (!gJewels) return;
+  gJewels.innerHTML = '';
+  const alloc = allocatedSet();
+  // 无根之源: 全部核心天赋为圆心的固定小盘 (珠宝可插任意孔, 圈以所选核心天赋为中心)
+  if (S.fnOn) {
+    for (const [pid, n] of Object.entries(NODES())) {
+      if (!n.k) continue;
+      gJewels.appendChild(svgEl('circle', {
+        cx: n.x, cy: n.y, r: FN_R, fill: 'rgba(53,184,164,.10)',
+        stroke: '#35b8a4', 'stroke-opacity': .45,
+        'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'stroke-dasharray': '10 8',
+      }));
+    }
+  }
+  for (const [pid, jw] of Object.entries(S.jewels || {})) {
+    const n = NODES()[pid];
+    if (!n || !alloc.has(pid)) continue;   // 孔位已退点 → 圈不显示
+    const def = JEWEL_TYPES[jw.t];
+    if (!def) continue;
+    if (def.disc) {
+      const r = JEWEL_DISC[clamp(jw.s, 0, JEWEL_DISC.length - 1)];
+      gJewels.appendChild(svgEl('circle', {
+        cx: n.x, cy: n.y, r, fill: def.fill, stroke: def.col, 'stroke-opacity': .6,
+        'stroke-width': 2.5, 'vector-effect': 'non-scaling-stroke',
+      }));
+    } else {
+      const [ri, ro] = MUTA_RINGS[clamp(jw.s, 0, MUTA_RINGS.length - 1)];
+      // 环带: 内外双圈 evenodd 填充 (内圈死区)
+      const d = `M ${n.x - ro} ${n.y} A ${ro} ${ro} 0 1 0 ${n.x + ro} ${n.y} A ${ro} ${ro} 0 1 0 ${n.x - ro} ${n.y} Z ` +
+        `M ${n.x - ri} ${n.y} A ${ri} ${ri} 0 1 1 ${n.x + ri} ${n.y} A ${ri} ${ri} 0 1 1 ${n.x - ri} ${n.y} Z`;
+      gJewels.appendChild(svgEl('path', { d, 'fill-rule': 'evenodd', fill: def.fill, stroke: 'none' }));
+      gJewels.appendChild(svgEl('circle', { cx: n.x, cy: n.y, r: ro, fill: 'none', stroke: def.col, 'stroke-opacity': .6, 'stroke-width': 2.5, 'vector-effect': 'non-scaling-stroke' }));
+      gJewels.appendChild(svgEl('circle', { cx: n.x, cy: n.y, r: ri, fill: 'none', stroke: def.col, 'stroke-opacity': .5, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'stroke-dasharray': '8 6' }));
+    }
+  }
+}
+
 function buildTreeDom() {
   const svg = $('treeSvg');
   svg.innerHTML = '';
@@ -492,7 +619,10 @@ function buildTreeDom() {
   gAscEdges = document.createElementNS(SVG_NS, 'g');
   gAscNodes = document.createElementNS(SVG_NS, 'g');
   gAscLabels = document.createElementNS(SVG_NS, 'g');
+  gJewels = document.createElementNS(SVG_NS, 'g');
+  gJewels.style.pointerEvents = 'none';
   gWorld.appendChild(gEdges); gWorld.appendChild(gNodes); gWorld.appendChild(gLabels);
+  gWorld.appendChild(gJewels);
   gWorld.appendChild(gAscEdges); gWorld.appendChild(gAscNodes); gWorld.appendChild(gAscLabels);
   ascLabelEls.length = 0;
 
@@ -550,7 +680,8 @@ function buildTreeDom() {
       backing.setAttribute('class', 'backing');
       g.appendChild(backing);
       g.addEventListener('click', () => onNodeClick(pid));
-      nodeEls.set(pid, { g, halo, backing, icon: null, frame: null, label: null, meEl: null, sz: 36 });
+      g.addEventListener('contextmenu', ev => { ev.preventDefault(); ev.stopPropagation(); openJewelMenu(pid, ev); });
+      nodeEls.set(pid, { g, halo, backing, icon: null, frame: null, label: null, meEl: null, sz: 36, jewel: true });
     } else {
       const halo = document.createElementNS(SVG_NS, 'circle');
       halo.setAttribute('r', sz / 2 + 9);
@@ -873,6 +1004,11 @@ function onNodeClick(pid) {
 /* ---------- 渲染刷新 ---------- */
 function refreshTreeVisual() {
   const alloc = allocatedSet();
+  // 珠宝孔退点 → 自动移除其珠宝 (游戏规则: 孔位未分配不能镶珠宝)
+  for (const pid of Object.keys(S.jewels || {})) {
+    if (!alloc.has(pid)) delete S.jewels[pid];
+  }
+  rebuildJewels();
   const viewAlloc = viewAllocSet();
   const curStart = startPid();
   const ascStart = S.ascId ? ascNodes().find(p => NODES()[p].as0) : null;
@@ -1584,6 +1720,11 @@ $('btnViewMode').addEventListener('click', () => {
 });
 $('btnResetView').addEventListener('click', () => focusXY(0, 0, 0.30));
 $('btnFitAll').addEventListener('click', fitAll);
+$('fnToggle').addEventListener('change', ev => {
+  S.fnOn = ev.target.checked;
+  rebuildJewels(); save();
+  toast(S.fnOn ? '已显示所有「无根之源」范围圈 (圆心=核心天赋)' : '已隐藏「无根之源」范围圈');
+});
 $('btnToggleLabel').addEventListener('click', () => {
   S.labelsOn = !S.labelsOn;
   updateToggleBtns();
@@ -1654,6 +1795,9 @@ function doExport(filename) {
   if (S.ascId) obj.ascendancy = S.ascId;
   if (passives.length) obj.passives = passives;
   if (skills.length) obj.skills = skills;
+  const jewelEntries = Object.entries(S.jewels || {}).filter(([pid]) => NODES()[pid]);
+  if (jewelEntries.length) obj.jewels = Object.fromEntries(jewelEntries);
+  if (S.fnOn) obj.from_nothing = true;
   const json = JSON.stringify(obj);
   const fname = (filename || S.name || 'build').replace(/[\\/:*?"<>|]/g, '_') + '.build';
   // 桌面版 (pywebview): WebView2 不处理 JS 下载 → 走原生保存对话框
@@ -1730,6 +1874,14 @@ function doImport(obj) {
     }
     S.ascId = obj.ascendancy;
   }
+  // 珠宝范围圈: 仅保留仍在树上的珠宝孔条目
+  S.jewels = {};
+  if (obj.jewels && typeof obj.jewels === 'object') {
+    for (const [pid, jw] of Object.entries(obj.jewels)) {
+      if (NODES()[pid] && NODES()[pid].j && jw && JEWEL_TYPES[jw.t]) S.jewels[pid] = { t: jw.t, s: clamp(+jw.s || 0, 0, 8) };
+    }
+  }
+  S.fnOn = !!obj.from_nothing;
   /* 阶段重建 (与游戏内一致): 以 passives 区间起点划分阶段, 每阶段=该等级区间内已分配的全部天赋 (快照) */
   const rawPassives = (obj.passives || []).map(p => typeof p === 'string' ? { id: p } : p);
   const starts = [...new Set(rawPassives.map(p => (p.level_interval || [1, 100])[0]))].sort((a, b) => a - b);
@@ -1824,6 +1976,7 @@ function doImport(obj) {
   // 预算对齐实际点数, 避免导入后显示超额
   for (const st of S.stages) st.pts = st.nodes.length;
   sanitizeMc();
+  $('fnToggle').checked = S.fnOn;
   if (unknown) toast(`导入完成，${unknown} 个未知条目已跳过${idMapped ? ` (识别 ${idMapped} 个官方ID)` : ''}`);
   else toast(`导入成功${idMapped ? ` (${idMapped} 个天赋ID)` : ''}`);
   renderClass();
@@ -1841,6 +1994,12 @@ function refreshAll() {
   refreshTreeVisual();
   refreshAscOverlay();
   refreshLabels();
+  // 珠宝孔退点后自动移除其珠宝; 重画范围圈
+  const alloc = allocatedSet();
+  for (const pid of Object.keys(S.jewels || {})) {
+    if (!alloc.has(pid)) delete S.jewels[pid];
+  }
+  rebuildJewels();
 }
 
 /* ---------- 启动 ---------- */
@@ -1910,6 +2069,8 @@ async function boot() {
   for (const st of S.stages) if (!st.asc) st.asc = [];
   sanitizeMc();
   if (S.allocMode === undefined) S.allocMode = 0;
+  if (!S.jewels || typeof S.jewels !== 'object') S.jewels = {};
+  if (S.fnOn === undefined) S.fnOn = false;
   // 旧版存档迁移: 全局武器点并入当前阶段 (各阶段方案独立)
   if (S.wset && Object.keys(S.wset).length) {
     const t = S.stages[Math.min(S.activeStage || 0, S.stages.length - 1)];
@@ -1922,6 +2083,7 @@ async function boot() {
   renderClass();
   updateToggleBtns();
   refreshAll();
+  $('fnToggle').checked = S.fnOn;
   focusXY(0, 0, 0.30);
   window.__poeplan = {
     focusOn, focusAsc, fitAll, focusXY,
