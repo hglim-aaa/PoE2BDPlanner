@@ -5,3 +5,12 @@ test_export.build
 _import_check.png
 __pycache__/
 *.pyc
+# 开发临时文件: 抓取原始页 / ECH 浏览器 profile / 诊断截图 / 中间产物
+data/raw_assets/
+data/.edge_ech_profile*/
+data/modpanel_final.png
+assets/_icon_check.png
+data/gems_raw.json
+data/tree_raw.json
+data/gems_icons_missing.json
+data/icon_dl_failed.json

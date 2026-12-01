@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""v0.8.8 e2e: 力抗黑暗固定中盘菜单 + 更新自检横幅 (mock fetch)"""
+"""v0.9.6 e2e: 力抗黑暗固定中盘菜单 + 更新自检横幅 (mock fetch)"""
 import threading, http.server, socketserver, sys, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 from playwright.sync_api import sync_playwright
@@ -92,9 +92,9 @@ with sync_playwright() as p:
     pg.wait_for_timeout(300)
     assert not pg.evaluate("() => document.getElementById('updBanner').hidden"), "新版本横幅未显示"
     txt = pg.evaluate("() => document.getElementById('updText').textContent")
-    assert '9.9.9' in txt and 'v0.8.8' in txt, f"横幅文本: {txt}"
+    assert '9.9.9' in txt and 'v0.9.7' in txt, f"横幅文本: {txt}"
     # 2b) 已是最新
-    pg.evaluate("() => { window.__mockVer = { version: '0.8.8', url: '' }; }")
+    pg.evaluate("() => { window.__mockVer = { version: '0.9.7', url: '' }; }")
     pg.evaluate("() => window.__poeplan.checkUpdate(true)")
     pg.wait_for_timeout(300)
     assert pg.evaluate("() => document.getElementById('updBanner').hidden"), "无新版时横幅应隐藏"
@@ -109,7 +109,7 @@ with sync_playwright() as p:
     t = pg.evaluate("() => document.getElementById('toast').textContent")
     assert '无法连接' in t or '检查更新失败' in t, f"失败提示: {t}"
     ver = pg.evaluate("() => window.__poeplan.APP_VERSION")
-    assert ver == '0.8.8', f"APP_VERSION: {ver}"
+    assert ver == '0.9.7', f"APP_VERSION: {ver}"
 
     assert not errs, f"页面报错: {errs[:3]}"
     print("UPD E2E PASS")

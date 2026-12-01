@@ -61,10 +61,11 @@ ALLOC_JS = """(args) => {
 }"""
 
 ADD_GEM_JS = """() => {
-    document.getElementById('btnAddSkill').click();
-    const items = document.querySelectorAll('#gpList .gp-item');
-    if (!items.length) return null;
-    items[0].click();
+    document.getElementById('btnOpenSkill').click();
+    document.getElementById('pmAddActive').click();
+    const cards = document.querySelectorAll('#pmTierGrid .gemc');
+    if (!cards.length) return null;
+    cards[0].click();
     return true;
 }"""
 
@@ -141,25 +142,21 @@ def main():
         assert s1check == 4, f'阶段1被影响: {s1check}'
         assert len(extra) == 1, f'新阶段加点失败: {extra}'
 
-        # --- 技能方案: 方案1 加 2 颗宝石, 复制 → 方案2 粘贴 → 粘贴为新方案 ---
-        pg.evaluate(ADD_GEM_JS); pg.wait_for_timeout(150)
-        pg.evaluate(ADD_GEM_JS); pg.wait_for_timeout(150)
-        pg.evaluate("() => document.querySelectorAll('#skillPlanList .stage-item')[0].querySelector('.st-copy').click()")
+        # --- 技能方案: 方案1 加 2 颗宝石, 复制 → 粘贴为新方案 ---
+        pg.evaluate(ADD_GEM_JS); pg.wait_for_timeout(200)
+        pg.evaluate(ADD_GEM_JS); pg.wait_for_timeout(200)
+        pg.click('#pmSchemeCopy')
         pg.wait_for_timeout(150)
-        vis2 = pg.evaluate("() => document.getElementById('btnPastePlan').style.display !== 'none'")
+        vis2 = pg.evaluate("() => document.getElementById('pmSchemePaste').style.display !== 'none'")
         assert vis2, '粘贴为新方案按钮未显示'
-        pg.evaluate("() => document.querySelectorAll('#skillPlanList .stage-item')[1].click()")
-        pg.wait_for_timeout(150)
-        pg.evaluate("() => document.querySelectorAll('#skillPlanList .stage-item')[1].querySelector('.st-paste').click()")
-        pg.wait_for_timeout(150)
-        p1d = pg.evaluate("() => { const s=window.__poeplan.state(); const g=s.skillPlans[0].gems; return g.map(x=>x.id).sort(); }")
-        p2d = pg.evaluate(PLAN_JS)
-        assert p2d['gems'] == p1d and len(p1d) == 2, f'方案2 gems 不一致: {p2d["gems"]} vs {p1d}'
-        pg.evaluate("() => document.getElementById('btnPastePlan').click()")
+        pg.click('#pmSchemePaste')
         pg.wait_for_timeout(200)
+        p1d = pg.evaluate("() => { const s=window.__poeplan.state(); const g=s.skillPlans[0].gems; return g.map(x=>x.id).sort(); }")
         p3d = pg.evaluate(PLAN_JS)
         assert p3d['n'] == 5 and p3d['active'] == 4, f'新方案: n={p3d["n"]} active={p3d["active"]}'
-        assert p3d['gems'] == p1d, '新方案 gems 不一致'
+        assert p3d['gems'] == p1d and len(p1d) == 2, f'新方案 gems 不一致: {p3d["gems"]} vs {p1d}'
+        pg.click('#pmClose')
+        pg.wait_for_timeout(150)
 
         # --- 刷新后剪贴板状态正常 (粘贴按钮按 CLIP 显隐, 数据持久) ---
         pg.reload(); pg.wait_for_timeout(2000)

@@ -66,7 +66,26 @@ function freshState() {
     skillsHidden: false,
     jewels: {},          // pid -> {t:'lost'|'muta'|'dark', s:sizeIdx} 已分配珠宝孔插入的珠宝
     fnOn: false,         // 无根之源范围圈总开关
+    gearSchemes: defaultGearSchemes(),   // 装备方案: [{name,min,max,slots:{Helm1:'词条笔记…'}}]
+    gearActive: 0,
   };
+}
+
+/* ---------- 装备方案 (官方 BuildInventorySlot 字段) ---------- */
+/* inventory_id 合法值来自游戏 Inventories 表: Weapon1/Offhand1/Weapon2/Offhand2/Helm1/BodyArmour1/Gloves1/Boots1/Amulet1/Ring1/Ring2/Belt1 */
+const GEAR_SLOTS = [
+  ['Weapon1', '武器 Ⅰ'], ['Offhand1', '副手 Ⅰ'], ['Weapon2', '武器 Ⅱ'], ['Offhand2', '副手 Ⅱ'],
+  ['Helm1', '头盔'], ['BodyArmour1', '胸甲'], ['Gloves1', '手套'], ['Boots1', '鞋子'],
+  ['Amulet1', '项链'], ['Ring1', '戒指 Ⅰ'], ['Ring2', '戒指 Ⅱ'], ['Belt1', '腰带'],
+];
+/* 本地附加槽位: 药剂/咒符 (仅本地笔记与词缀参考, 不参与官方 inventory_slots 导出) */
+const LOCAL_SLOTS = [
+  ['LifeFlask1', '生命药剂'], ['ManaFlask1', '魔力药剂'],
+  ['Charm1', '咒符 Ⅰ'], ['Charm2', '咒符 Ⅱ'], ['Charm3', '咒符 Ⅲ'],
+];
+const ALL_SLOTS = [...GEAR_SLOTS, ...LOCAL_SLOTS];
+function defaultGearSchemes() {
+  return [{ name: '装备方案', min: 1, max: 100, slots: {} }];
 }
 
 /* ---------- 珠宝范围圈 (官方数值: PoB2 数据挖掘) ---------- */
@@ -82,7 +101,7 @@ const JEWEL_TYPES = {
 const FN_R = 1000;   // 无根之源: 固定小盘, 圆心在绑定的核心天赋上
 
 /* ---------- 更新自检 ---------- */
-const APP_VERSION = '0.8.8';
+const APP_VERSION = '0.9.7';
 /* 更新源: jsdelivr CDN 国内可达优先, raw.githubusercontent 兜底 */
 const UPD_SOURCES = [
   'https://cdn.jsdelivr.net/gh/hglim-aaa/PoE2BDPlanner@main/version.json',
@@ -1318,7 +1337,7 @@ function makeRangeEditable(span, item, list, onChanged) {
 }
 
 /* ---------- 阶段/方案复制粘贴 (会话内剪贴板) ---------- */
-const CLIP = { stage: null, plan: null };
+const CLIP = { stage: null, plan: null, gear: null };
 const deepClone = o => JSON.parse(JSON.stringify(o));
 function stageClipSummary(st) {
   const w = st.wset || {};
@@ -1357,8 +1376,10 @@ function planPasteInto(pl, clip, name) {
   toast(`已粘贴「${name}」的技能: ${planClipSummary(pl)}`);
 }
 function pasteBtnsVisible() {
-  $('btnPasteStage').style.display = CLIP.stage ? '' : 'none';
-  $('btnPastePlan').style.display = CLIP.plan ? '' : 'none';
+  const ps = $('btnPasteStage');
+  if (ps) ps.style.display = CLIP.stage ? '' : 'none';
+  const pp = $('pmSchemePaste');
+  if (pp) pp.style.display = (PM.tab === 'skill' ? CLIP.plan : CLIP.gear) ? '' : 'none';
 }
 $('btnPasteStage').addEventListener('click', () => {
   if (!CLIP.stage) return;
@@ -1368,16 +1389,6 @@ $('btnPasteStage').addEventListener('click', () => {
   S.stages.push(st);
   stagePasteInto(st, CLIP.stage, CLIP.stage.name);
   S.activeStage = S.stages.length - 1;
-  refreshAll(); save();
-});
-$('btnPastePlan').addEventListener('click', () => {
-  if (!CLIP.plan) return;
-  const last = S.skillPlans[S.skillPlans.length - 1];
-  const min = clamp(last.max + 1, 1, 100);
-  const pl = { name: '新方案', min, max: Math.min(100, min + 10), gems: [] };
-  S.skillPlans.push(pl);
-  planPasteInto(pl, CLIP.plan, CLIP.plan.name);
-  S.activeSkillPlan = S.skillPlans.length - 1;
   refreshAll(); save();
 });
 
@@ -1459,122 +1470,769 @@ function curSP() {
   if (!sp.gems) sp.gems = [];
   return sp;
 }
-function renderSkillPlans() {
-  const list = $('skillPlanList');
-  list.innerHTML = '';
-  const sp = curSP();
-  $('skillPlanSub').textContent = `${sp.name} · Lv.${sp.min}-${sp.max}`;
-  S.skillPlans.forEach((pl, i) => {
-    const div = document.createElement('div');
-    div.className = 'stage-item' + (i === S.activeSkillPlan ? ' on' : '');
-    div.innerHTML = `
-      <span class="st-name" title="点击改名">${esc(pl.name)}</span>
-      <span class="st-range" title="点击修改等级区间 (后续方案自动衔接)">Lv.${pl.min}-${pl.max}</span>
-      <span class="st-range">${(pl.gems || []).length} 技能</span>
-      <button class="st-cp st-copy" title="复制本方案技能">⧉</button>
-      <button class="st-cp st-paste" title="粘贴剪贴板的技能到本方案 (覆盖)">📋</button>
-      <button class="st-del" title="删除方案">✕</button>`;
-    div.addEventListener('click', ev => {
-      if (ev.target.classList.contains('st-del') || ev.target.classList.contains('st-cp') ||
-          ev.target.closest('.st-cp') || ev.target.closest('.st-range') ||
-          ev.target.classList.contains('st-name') && ev.detail === 2) return;
-      S.activeSkillPlan = i;
-      refreshAll(); save();
+/* 技能方案列表 / 技能编辑 / 装备方案 → 统一在「装备与技能」弹窗中管理 (见 planModal 模块) */
+
+/* ---------- 装备面板 (独立方案, 官方 inventory_slots 字段) ---------- */
+function curGS() {
+  sanitizeGear();
+  return S.gearSchemes[S.gearActive];
+}
+/* 装备方案列表 / 槽位编辑 → 统一在弹窗纸娃娃视图中管理 */
+
+/* ============================================================
+   装备与技能弹窗 (游戏内背包/技能宝石窗口样式)
+   PM.tab: 'skill' | 'gear'
+   PM.scene: 'list' (技能管理) | 'picker' (主动宝石选择窗口)
+   ============================================================ */
+const ROMAN = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V', 6: 'VI', 7: 'VII', 8: 'VIII', 9: 'IX', 10: 'X', 11: 'XI', 12: 'XII', 13: 'XIII', 14: 'XIV' };
+let PM = { open: false, tab: 'skill', scene: 'list', sel: -1, cat: 'all', kw: '', supTab: 'rec', cb: null };
+let geSlot = null;   // 当前编辑的装备槽位 {sid,label,slotEl}
+
+/* 宝石图标: assets/gems/<key末段>.webp; 无图标的宝石 (1.0 新增, poedb 尚未收录) 渲染暗色底托 (游戏内未解锁剪影风) */
+function gemIcon(key, round) {
+  const g = GEMS[key] || {};
+  const f = key.split('/').pop();
+  const cls = g.c === 'r' ? 'c-r' : g.c === 'g' ? 'c-g' : g.c === 'b' ? 'c-b' : 'c-w';
+  const img = (!window.__POE2_GEM_ICONS || window.__POE2_GEM_ICONS.has(f + '.webp'))
+    ? `<img src="assets/gems/${f}.webp" loading="lazy" alt="" onerror="this.remove()">` : '';
+  return `<span class="gico ${cls}${round ? ' round' : ''}">${img}</span>`;
+}
+
+function openPlanModal(tab) {
+  PM = { open: true, tab, scene: 'list', sel: -1, cat: 'all', kw: '', supTab: 'rec', cb: null };
+  $('planModal').hidden = false;
+  renderPlanModal();
+}
+function closePlanModal() {
+  PM.open = false; PM.cb = null; geSlot = null;
+  $('pmGearEditor').hidden = true;
+  $('planModal').hidden = true;
+}
+function pmCurList() { return PM.tab === 'skill' ? S.skillPlans : S.gearSchemes; }
+function pmCurIdx() { return PM.tab === 'skill' ? S.activeSkillPlan : S.gearActive; }
+function pmSetIdx(i) { if (PM.tab === 'skill') S.activeSkillPlan = i; else S.gearActive = i; }
+
+/* 输入中不重绘 (textarea/输入框失焦前保持 DOM) */
+function renderPlanModal() {
+  if (!PM.open) return;
+  const ae = document.activeElement;
+  if (ae && $('planModal').contains(ae) && (ae.tagName === 'TEXTAREA' || ae.tagName === 'INPUT') && ae.id !== 'pmSearch') return;
+  document.querySelectorAll('#planModal .pm-navtab').forEach(b => b.classList.toggle('on', b.dataset.tab === PM.tab));
+  $('pmTitle').textContent = PM.tab === 'skill' ? '技能方案' : '装备方案';
+  $('pmSkillScene').hidden = PM.tab !== 'skill' || PM.scene !== 'list';
+  $('pmPickerScene').hidden = PM.tab !== 'skill' || PM.scene !== 'picker';
+  $('pmGearScene').hidden = PM.tab !== 'gear';
+  renderPmSchemeBar();
+  if (PM.tab === 'skill') {
+    if (PM.scene === 'list') { renderPmEquipped(); renderPmSupPane(); }
+    else renderPmPicker();
+  } else {
+    renderPmDoll();
+  }
+}
+
+/* --- 方案标签栏 + 等级区间 + 操作按钮 --- */
+function renderPmSchemeBar() {
+  const tabs = $('pmSchemeTabs');
+  const list = pmCurList();
+  const idx = pmCurIdx();
+  tabs.innerHTML = '';
+  list.forEach((pl, i) => {
+    const chip = document.createElement('span');
+    chip.className = 'pm-sch' + (i === idx ? ' on' : '');
+    const extra = PM.tab === 'skill'
+      ? `${(pl.gems || []).length} 技能`
+      : `${GEAR_SLOTS.filter(([sid]) => (pl.slots[sid] || '').trim()).length}/${GEAR_SLOTS.length} 槽`;
+    chip.innerHTML = `<b class="pm-sch-name">${esc(pl.name)}</b><span class="pm-sch-lv">Lv.${pl.min}-${pl.max} · ${extra}</span>`;
+    chip.addEventListener('click', ev => {
+      if (chip.querySelector('input')) return;
+      pmSetIdx(i); PM.sel = -1;
+      renderPlanModal(); save();
     });
-    makeRangeEditable(div.querySelector('.st-range'), pl, S.skillPlans);
-    div.querySelector('.st-name').addEventListener('dblclick', () => {
-      const span = div.querySelector('.st-name');
-      const inp = document.createElement('input');
-      inp.className = 'st-name-edit';
-      inp.value = pl.name;
-      span.replaceWith(inp);
-      inp.focus(); inp.select();
-      const done = () => {
-        pl.name = inp.value.trim() || pl.name;
-        refreshAll(); save();
-      };
-      inp.addEventListener('blur', done);
-      inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); });
-    });
-    div.querySelector('.st-del').addEventListener('click', () => {
-      if (S.skillPlans.length <= 1) { toast('至少保留一个技能方案', 'err'); return; }
-      S.skillPlans.splice(i, 1);
-      if (S.activeSkillPlan >= S.skillPlans.length) S.activeSkillPlan = S.skillPlans.length - 1;
-      refreshAll(); save();
-    });
-    div.querySelector('.st-copy').addEventListener('click', () => {
-      CLIP.plan = planClipFrom(pl);
-      pasteBtnsVisible();
-      toast(`已复制「${pl.name}」的技能: ${planClipSummary(pl)} — 可粘贴到其他方案或"粘贴为新方案"`);
-    });
-    div.querySelector('.st-paste').addEventListener('click', () => {
-      if (!CLIP.plan) { toast('剪贴板为空，请先点击某个方案的 ⧉ 复制', 'err'); return; }
-      planPasteInto(pl, CLIP.plan, CLIP.plan.name);
-      refreshAll(); save();
-    });
-    list.appendChild(div);
+    chip.querySelector('.pm-sch-name').addEventListener('dblclick', () => pmRenameChip(chip, pl));
+    tabs.appendChild(chip);
   });
+  // 等级区间 (可点击编辑, 后续方案自动衔接)
+  const cur = list[idx];
+  const range = $('pmSchemeRange');
+  range.innerHTML = '';
+  const rspan = document.createElement('span');
+  rspan.textContent = `Lv.${cur.min}-${cur.max}`;
+  range.appendChild(rspan);
+  makeRangeEditable(rspan, cur, list);
   pasteBtnsVisible();
 }
-$('btnAddSkillPlan').addEventListener('click', () => {
-  const last = S.skillPlans[S.skillPlans.length - 1];
+function pmRenameChip(chip, pl) {
+  const b = chip.querySelector('.pm-sch-name');
+  const inp = document.createElement('input');
+  inp.className = 'pm-sch-edit';
+  inp.value = pl.name;
+  b.replaceWith(inp);
+  inp.focus(); inp.select();
+  const done = () => {
+    pl.name = inp.value.trim() || pl.name;
+    renderPlanModal(); save();
+  };
+  inp.addEventListener('blur', done);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); });
+  inp.addEventListener('click', e => e.stopPropagation());
+}
+$('pmSchemeAdd').addEventListener('click', () => {
+  const list = pmCurList();
+  const last = list[list.length - 1];
   const min = clamp(last.max + 1, 1, 100);
-  S.skillPlans.push({ name: '新方案', min, max: Math.min(100, min + 10), gems: [] });
-  if (last.max >= 100) toast('上一方案已到 100 级，新方案区间为 Lv.100-100，可点击区间数字修改', 'err');
-  S.activeSkillPlan = S.skillPlans.length - 1;
-  refreshAll(); save();
+  if (PM.tab === 'skill') {
+    S.skillPlans.push({ name: '新方案', min, max: Math.min(100, min + 10), gems: [] });
+    S.activeSkillPlan = S.skillPlans.length - 1;
+  } else {
+    S.gearSchemes.push({ name: '新方案', min, max: Math.min(100, min + 10), slots: {} });
+    S.gearActive = S.gearSchemes.length - 1;
+  }
+  PM.sel = -1;
+  renderPlanModal(); save();
 });
-function renderSkills() {
-  const list = $('skillList');
-  list.innerHTML = '';
+$('pmSchemeCopy').addEventListener('click', () => {
+  const list = pmCurList();
+  const pl = list[pmCurIdx()];
+  if (PM.tab === 'skill') {
+    CLIP.plan = planClipFrom(pl);
+    toast(`已复制「${pl.name}」的技能: ${planClipSummary(pl)} — 可粘贴为其他方案`);
+  } else {
+    const filled = GEAR_SLOTS.filter(([sid]) => (pl.slots[sid] || '').trim()).length;
+    CLIP.gear = { name: pl.name, slots: deepClone(pl.slots) };
+    toast(`已复制「${pl.name}」的装备笔记 (${filled}/${GEAR_SLOTS.length} 槽) — 可粘贴为其他方案`);
+  }
+  pasteBtnsVisible();
+});
+$('pmSchemePaste').addEventListener('click', () => {
+  const list = pmCurList();
+  const last = list[list.length - 1];
+  const min = clamp(last.max + 1, 1, 100);
+  if (PM.tab === 'skill') {
+    if (!CLIP.plan) { toast('剪贴板为空，请先 ⧉ 复制一个技能方案', 'err'); return; }
+    const pl = { name: CLIP.plan.name + ' 副本', min, max: Math.min(100, min + 10), gems: deepClone(CLIP.plan.gems) };
+    S.skillPlans.push(pl);
+    S.activeSkillPlan = S.skillPlans.length - 1;
+    toast(`已创建新技能方案「${pl.name}」: ${planClipSummary(pl)}`);
+  } else {
+    if (!CLIP.gear) { toast('剪贴板为空，请先 ⧉ 复制一个装备方案', 'err'); return; }
+    const pl = { name: CLIP.gear.name + ' 副本', min, max: Math.min(100, min + 10), slots: deepClone(CLIP.gear.slots) };
+    S.gearSchemes.push(pl);
+    S.gearActive = S.gearSchemes.length - 1;
+    toast(`已创建新装备方案「${pl.name}」`);
+  }
+  PM.sel = -1;
+  renderPlanModal(); save();
+});
+$('pmSchemeDel').addEventListener('click', () => {
+  const list = pmCurList();
+  if (list.length <= 1) { toast('至少保留一个方案', 'err'); return; }
+  const i = pmCurIdx();
+  list.splice(i, 1);
+  pmSetIdx(Math.min(i, list.length - 1));
+  PM.sel = -1;
+  renderPlanModal(); save();
+});
+
+/* --- 技能: 左侧已装备列表 (游戏内辅助宝石窗口左侧样式) --- */
+function renderPmEquipped() {
+  const box = $('pmEquipped');
   const sp = curSP();
-  const gems = sp.gems;
+  const gems = sp.gems || [];
+  box.innerHTML = '';
   if (!gems.length) {
-    list.innerHTML = '<div class="panel-note">当前技能方案还没有技能。点击下方按钮添加主动技能，再挂辅助宝石。</div>';
+    box.innerHTML = '<div class="pm-empty">还没有技能。<br>点击下方「添加技能宝石」，<br>按武器分类挑选主动技能；<br>选中技能后在右侧挂辅助宝石。</div>';
+    return;
   }
   gems.forEach((row, ri) => {
     const g = GEMS[row.id];
     const div = document.createElement('div');
-    div.className = 'gem-row';
-    let html = `<div class="gr-main">
-      <span class="gr-tag active">主动</span>
-      <span class="gr-name" title="${esc(row.id)}">${esc(g ? g.n : row.id)}</span>
-      <button class="gr-del" title="删除">✕</button></div>`;
-    const sups = row.sup || [];
-    if (sups.length) {
-      html += `<div class="gr-sups">`;
-      sups.forEach((sp, si2) => {
-        const sg = GEMS[sp];
-        html += `<span class="gem-chip" data-si="${si2}" title="点击移除">${esc(sg ? sg.n : sp)}<span class="x">✕</span></span>`;
-      });
-      html += `</div>`;
-    }
-    html += `<div style="margin-top:5px"><button class="gem-add-sup">＋ 辅助宝石</button></div>`;
-    div.innerHTML = html;
-    div.querySelector('.gr-del').addEventListener('click', () => {
-      gems.splice(ri, 1); renderSkills(); save();
+    div.className = 'pm-eq' + (PM.sel === ri ? ' sel' : '');
+    const sups = (row.sup || []).map((s, si) =>
+      `<span class="pm-sup-chip" data-si="${si}" title="点击移除">${gemIcon(s, true)}${esc(GEMS[s] ? GEMS[s].n : s)}<span class="x">✕</span></span>`
+    ).join('') || '<span style="font-size:10px;color:#6b6048">未挂辅助</span>';
+    div.innerHTML = `${gemIcon(row.id)}
+      <div class="pm-eq-info">
+        <div class="pm-eq-name">${esc(g ? g.n : row.id)}</div>
+        <div class="pm-eq-sups">${sups}</div>
+      </div>
+      <button class="pm-eq-del" title="删除技能">✕</button>`;
+    div.addEventListener('click', ev => {
+      if (ev.target.classList.contains('pm-eq-del')) {
+        gems.splice(ri, 1);
+        if (PM.sel >= gems.length) PM.sel = gems.length - 1;
+        renderPlanModal(); save();
+        return;
+      }
+      const chip = ev.target.closest('.pm-sup-chip');
+      if (chip) {
+        row.sup.splice(+chip.dataset.si, 1);
+        renderPlanModal(); save();
+        return;
+      }
+      PM.sel = ri;
+      renderPlanModal(); save();
     });
-    div.querySelectorAll('.gem-chip').forEach(ch => {
-      ch.addEventListener('click', () => {
-        row.sup.splice(+ch.dataset.si, 1); renderSkills(); save();
-      });
-    });
-    div.querySelector('.gem-add-sup').addEventListener('click', () => {
-      openGemPicker('选择辅助宝石', 'support', sp => {
-        if (!row.sup) row.sup = [];
-        if (row.sup.includes(sp)) { toast('该辅助宝石已添加', 'err'); return; }
-        row.sup.push(sp); renderSkills(); save();
-      }, row);
-    });
-    list.appendChild(div);
+    box.appendChild(div);
   });
 }
-$('btnAddSkill').addEventListener('click', () => {
-  openGemPicker('选择主动技能宝石', 'active', id => {
-    curSP().gems.push({ id, sup: [] });
-    renderSkills(); save();
+
+/* --- 技能: 右侧辅助宝石 (游戏内 推荐/所有 + 圆形宝石网格) --- */
+function renderPmSupPane() {
+  const pane = $('pmSupPane');
+  const sp = curSP();
+  const gems = sp.gems || [];
+  if (PM.sel < 0 || !gems[PM.sel]) {
+    pane.innerHTML = `<div class="pm-side-head">◈ 辅助宝石</div>
+      <div class="pm-empty" style="margin-top:36px">在左侧点击一个技能<br>即可为它挑选辅助宝石</div>`;
+    return;
+  }
+  const row = gems[PM.sel];
+  const g = GEMS[row.id];
+  const recs = (g && g.sup || []).filter(id => GEMS[id] && GEMS[id].t === 'support' && !/\[DNT/i.test(GEMS[id].n));
+  pane.innerHTML = `
+    <div class="pm-side-head">◈ 辅助宝石 — ${esc(g ? g.n : row.id)}</div>
+    <div class="pm-sup-tabs">
+      <button class="pm-sup-tab ${PM.supTab === 'rec' ? 'on' : ''}" data-t="rec">推荐</button>
+      <button class="pm-sup-tab ${PM.supTab === 'all' ? 'on' : ''}" data-t="all">所有宝石</button>
+    </div>
+    <div class="pm-sup-body"><div class="pm-sup-grid" id="pmSupGrid"></div></div>`;
+  pane.querySelectorAll('.pm-sup-tab').forEach(b => b.addEventListener('click', () => {
+    PM.supTab = b.dataset.t;
+    renderPmSupPane();
+  }));
+  const grid = pane.querySelector('#pmSupGrid');
+  let arr = PM.supTab === 'rec' ? recs.slice()
+    : Object.keys(GEMS).filter(k => GEMS[k].t === 'support' && !/\[DNT/i.test(GEMS[k].n) && !/\[DNT/i.test(GEMS[k].en));
+  arr = [...new Set(arr)];
+  const mkSupCard = k => {
+    const c = document.createElement('div');
+    c.className = 'pm-supc' + ((row.sup || []).includes(k) ? ' added' : '');
+    c.title = (GEMS[k].en && GEMS[k].en !== GEMS[k].n ? GEMS[k].en + '\n' : '') + '点击挂载 / 取消';
+    c.innerHTML = `${gemIcon(k, true)}<span class="pm-supc-name">${esc(GEMS[k].n)}</span>${GEMS[k].gl ? `<span class="gemc-lv">等级 ${GEMS[k].gl}</span>` : ''}`;
+    c.addEventListener('click', () => {
+      if (!row.sup) row.sup = [];
+      const at = row.sup.indexOf(k);
+      if (at >= 0) row.sup.splice(at, 1);
+      else {
+        if (row.sup.length >= 5) { toast('最多挂 5 颗辅助宝石', 'err'); return; }
+        row.sup.push(k);
+      }
+      renderPmEquipped(); renderPmSupPane(); save();
+    });
+    return c;
+  };
+  if (PM.supTab === 'rec') {
+    arr.sort((a, b) => (GEMS[a].sl || 9) - (GEMS[b].sl || 9) || GEMS[a].n.localeCompare(GEMS[b].n, 'zh'));
+    arr.forEach(k => grid.appendChild(mkSupCard(k)));
+  } else {
+    // 所有宝石: 按切割等级 Ⅰ-Ⅴ 分组, 无切割来源的归 血统/特殊
+    const ROMAN5 = { 1: 'Ⅰ', 2: 'Ⅱ', 3: 'Ⅲ', 4: 'Ⅳ', 5: 'Ⅴ' };
+    const groups = {};
+    for (const k of arr) {
+      const sl = GEMS[k].sl || 0;
+      (groups[sl] = groups[sl] || []).push(k);
+    }
+    const order = [1, 2, 3, 4, 5, 0];
+    let shown = 0;
+    for (const sl of order) {
+      const ks = groups[sl];
+      if (!ks || !ks.length) continue;
+      ks.sort((a, b) => GEMS[a].n.localeCompare(GEMS[b].n, 'zh'));
+      const h = document.createElement('div');
+      h.className = 'pm-sup-grp';
+      h.textContent = sl ? `切割等级 ${ROMAN5[sl]}` : '血统 / 特殊';
+      grid.appendChild(h);
+      ks.forEach(k => { grid.appendChild(mkSupCard(k)); shown++; });
+    }
+    if (!shown) grid.innerHTML = '<div class="pm-empty">没有匹配的宝石</div>';
+  }
+  if (!arr.length) grid.innerHTML = '<div class="pm-empty">没有匹配的宝石</div>';
+}
+$('pmAddActive').addEventListener('click', () => {
+  openPmPicker('active', k => {
+    curSP().gems.push({ id: k, sup: [] });
+    PM.scene = 'list';
+    PM.sel = curSP().gems.length - 1;
+    renderPlanModal(); save();
+    toast(`已添加「${GEMS[k].n}」`);
   });
 });
+
+/* --- 主动宝石选择窗口 (游戏内技能宝石窗口: 左分类 / 右等阶网格 / 底部搜索) --- */
+function openPmPicker(type, cb) {
+  PM.scene = 'picker';
+  PM.pickType = type;
+  PM.cb = cb;
+  PM.cat = 'all';
+  PM.sub = 'active';
+  PM.kw = '';
+  $('pmSearch').value = '';
+  renderPlanModal();
+  setTimeout(() => $('pmSearch').focus(), 60);
+}
+/* 第一层级: 武器分类 (精魂技能同样按武器分类) + 其他 */
+function pmCats() {
+  if (PM.pickType === 'support') {
+    return [
+      { key: 'all', label: '所有宝石', color: '#b8b8b8' },
+      { key: 'L1', label: '切割 Ⅰ', color: '#7fbf6f' },
+      { key: 'L2', label: '切割 Ⅱ', color: '#6fae5f' },
+      { key: 'L3', label: '切割 Ⅲ', color: '#5f9d4f' },
+      { key: 'L4', label: '切割 Ⅳ', color: '#4f8c3f' },
+      { key: 'L5', label: '切割 Ⅴ', color: '#3f7b2f' },
+      { key: 'Lx', label: '血统/特殊', color: '#b88ad8' },
+    ];
+  }
+  return [
+    { key: 'all', label: '所有分类', color: '#b8b8b8' },
+    ...gpCatTabs(),
+    { key: 'other', label: '其他', color: '#7d8699' },
+  ];
+}
+/* 第二层级: 当前武器分类下的子界面 (主动技能 / 精魂技能; 其他 → 装备技能 / 升华技能) */
+function pmSubCats() {
+  if (PM.pickType !== 'active') return [];
+  if (PM.cat === 'other') {
+    return [
+      { key: 'equip', label: '装备技能', color: '#7d8699' },
+      { key: 'ascend', label: '升华技能', color: '#b88ad8' },
+    ];
+  }
+  const spiritHas = Object.values(GEMS).some(g =>
+    g.t === 'spirit' && !/\[DNT/i.test(g.n) && (PM.cat === 'all' || (g.gc && g.gc.includes(PM.cat))));
+  return [
+    { key: 'active', label: '主动技能', color: '#d8c37f' },
+    ...(spiritHas ? [{ key: 'spirit', label: '精魂技能', color: '#7fd0d8' }] : []),
+  ];
+}
+function renderPmPicker() {
+  // 左侧分类: 第一层级武器分类 + 第二层级子界面
+  const cats = $('pmCats');
+  cats.innerHTML = '';
+  pmCats().forEach(t => {
+    const b = document.createElement('div');
+    b.className = 'pm-cat' + (PM.cat === t.key ? ' on' : '');
+    b.innerHTML = `<span class="cat-dot" style="background:${t.color || '#b8b8b8'}"></span>${t.label}`;
+    b.addEventListener('click', () => { PM.cat = t.key; PM.sub = (PM.pickType === 'active' && t.key === 'other') ? 'equip' : 'active'; renderPmPicker(); });
+    cats.appendChild(b);
+  });
+  const subs = pmSubCats();
+  if (subs.length) {
+    const bar = document.createElement('div');
+    bar.className = 'pm-subcats';
+    subs.forEach(t => {
+      const b = document.createElement('div');
+      b.className = 'pm-subcat' + (PM.sub === t.key ? ' on' : '');
+      b.innerHTML = `<span class="cat-dot" style="background:${t.color || '#b8b8b8'}"></span>${t.label}`;
+      b.addEventListener('click', () => { PM.sub = t.key; renderPmPicker(); });
+      bar.appendChild(b);
+    });
+    cats.appendChild(bar);
+  }
+  // 右侧等阶网格
+  const grid = $('pmTierGrid');
+  grid.innerHTML = '';
+  const kw = PM.kw.trim().toLowerCase();
+  const sp = curSP();
+  const lvMax = sp.max;
+  const added = new Set((sp.gems || []).map(r => r.id));
+  const seen = new Set();
+  const groups = {};
+  const isSpiritView = PM.pickType === 'active' && PM.sub === 'spirit';
+  for (const [k, g] of Object.entries(GEMS)) {
+    if (PM.pickType === 'active') {
+      // 子界面决定宝石类型: 主动技能界面只看 active, 精魂技能界面只看 spirit
+      if (g.t !== (isSpiritView ? 'spirit' : 'active')) continue;
+    } else if (g.t !== PM.pickType) continue;
+    if (/\[DNT/i.test(g.n) || /\[DNT/i.test(g.en)) continue;
+    if (kw && !g.n.toLowerCase().includes(kw) && !g.en.toLowerCase().includes(kw)) continue;
+    let grp;
+    if (g.t === 'spirit') {
+      // 精魂按官方 Gemcutting 武器分组展开 (同一宝石可属多分类, 与游戏一致); 无归属 → 通用精魂
+      const cats = (g.gc && g.gc.length) ? g.gc : ['spiritgen'];
+      for (const c of cats) {
+        if (PM.cat !== 'all' && c !== PM.cat) continue;
+        (groups[c] = groups[c] || []).push([k, g]);
+      }
+      continue;
+    }
+    if (PM.pickType === 'support') grp = 'L' + (g.sl || 'x');
+    else grp = (g.gc && g.gc[0]) || (/Ascendancy/.test(k) ? 'ascend' : 'equip');
+    if (PM.pickType === 'active') {
+      // 第一层级过滤: 武器分类 / 其他(装备+升华) / 所有
+      if (PM.cat === 'other') { if (grp !== 'equip' && grp !== 'ascend') continue; }
+      else if (PM.cat !== 'all' && grp !== PM.cat) continue;
+    }
+    (groups[grp] = groups[grp] || []).push([k, g]);
+  }
+  let order;
+  if (PM.pickType === 'support') order = ['L1', 'L2', 'L3', 'L4', 'L5', 'Lx'];
+  else if (PM.cat === 'other') order = PM.sub === 'ascend' ? ['ascend'] : ['equip'];
+  else if (isSpiritView) order = PM.cat === 'all'
+    ? [...gpCatTabs().map(t => t.key), 'spiritgen']
+    : [PM.cat];
+  else order = PM.cat === 'all' ? gpCatTabs().map(t => t.key) : [PM.cat];
+  let shown = 0;
+  for (const grp of order) {
+    const arr = groups[grp];
+    if (!arr || !arr.length) continue;
+    // 组内按名字去重 (同一宝石可属多个精魂分类, 各组独立显示)
+    const gseen = new Set();
+    const uniq = arr.filter(([k, g]) => { if (gseen.has(g.n)) return false; gseen.add(g.n); return true; });
+    uniq.sort((a, b) => (a[1].gt || 0) - (b[1].gt || 0) || (a[1].gl || 0) - (b[1].gl || 0) || a[1].n.localeCompare(b[1].n, 'zh'));
+    // 组内按等阶 (gt) 分行, 游戏内 I/III/V/VII… 罗马数字徽章
+    const tiers = {};
+    for (const [k, g] of uniq) {
+      const t = g.gt && g.gt > 0 ? g.gt : 0;
+      (tiers[t] = tiers[t] || []).push([k, g]);
+    }
+    const meta = GC_META[grp] || {};
+    const label = PM.pickType === 'support'
+      ? ({ L1: '切割 Ⅰ', L2: '切割 Ⅱ', L3: '切割 Ⅲ', L4: '切割 Ⅳ', L5: '切割 Ⅴ', Lx: '血统/特殊' })[grp]
+      : ({ spiritgen: '通用精魂', equip: '装备技能', ascend: '升华技能' })[grp] || meta.label || grp;
+    const tierKeys = Object.keys(tiers).map(Number).sort((a, b) => a - b);
+    for (const t of tierKeys) {
+      const rowEl = document.createElement('div');
+      rowEl.className = 'pm-tier';
+      const badge = document.createElement('span');
+      badge.className = 'pm-tier-badge';
+      badge.textContent = t > 0 ? (ROMAN[t] || t) : '·';
+      if (t === 0) badge.style.opacity = '.45';
+      badge.title = label + (t > 0 ? ` · ${t} 阶` : '');
+      const cells = document.createElement('div');
+      cells.className = 'pm-tier-cells';
+      tiers[t].forEach(([k, g]) => { cells.appendChild(pmGemCard(k, g, added, lvMax)); shown++; });
+      rowEl.appendChild(badge);
+      rowEl.appendChild(cells);
+      grid.appendChild(rowEl);
+    }
+  }
+  if (!shown) grid.innerHTML = '<div class="pm-empty">没有匹配的宝石</div>';
+}
+function pmGemCard(k, g, added, lvMax) {
+  const d = document.createElement('div');
+  const locked = g.gl && g.gl > lvMax;
+  d.className = 'gemc' + (locked ? ' locked' : '') + (added.has(k) ? ' added' : '');
+  d.innerHTML = `${locked ? '<span class="gemc-alert">!</span>' : ''}${gemIcon(k)}
+    <span class="gemc-name">${esc(g.n)}</span>${g.gl ? `<span class="gemc-lv">等级 ${g.gl}</span>` : ''}`;
+  d.title = (g.en && g.en !== g.n ? g.en + '\n' : '') + (locked ? `需要等级 ${g.gl} (当前方案 Lv.${lvMax})` : '点击加入当前技能方案');
+  d.addEventListener('click', () => { if (PM.cb) PM.cb(k); });
+  return d;
+}
+$('pmSearch').addEventListener('input', () => { PM.kw = $('pmSearch').value; renderPmPicker(); });
+$('pmSearchClr').addEventListener('click', () => { $('pmSearch').value = ''; PM.kw = ''; renderPmPicker(); $('pmSearch').focus(); });
+
+/* --- 装备: 纸娃娃 (游戏内背包样式, 槽位布局与游戏一致) --- */
+const SLOT_ART = {
+  weapon: `<svg width="52" height="72" viewBox="0 0 52 72"><g fill="none" stroke="#a99a76" stroke-width="2.4" stroke-linecap="round"><path d="M26 6 L30 14 L30 44 L26 50 L22 44 L22 14 Z" fill="rgba(169,154,118,.25)"/><path d="M14 46 L38 46"/><path d="M26 50 L26 62"/><path d="M20 62 L32 62"/></g></svg>`,
+  offhand: `<svg width="52" height="72" viewBox="0 0 52 72"><g fill="none" stroke="#a99a76" stroke-width="2.4" stroke-linecap="round"><path d="M14 10 Q26 4 38 10 L38 40 Q38 56 26 62 Q14 56 14 40 Z" fill="rgba(169,154,118,.2)"/><path d="M26 14 L26 58"/></g></svg>`,
+  helm: `<svg width="66" height="52" viewBox="0 0 66 52"><g fill="none" stroke="#a99a76" stroke-width="2.4" stroke-linecap="round"><path d="M14 40 L14 22 Q14 8 33 8 Q52 8 52 22 L52 40 L40 40 L40 28 Q40 22 33 22 Q26 22 26 28 L26 40 Z" fill="rgba(169,154,118,.18)"/></g></svg>`,
+  body: `<svg width="64" height="72" viewBox="0 0 64 72"><g fill="none" stroke="#a99a76" stroke-width="2.4" stroke-linecap="round"><path d="M20 8 L10 14 L6 34 L14 36 L14 64 L50 64 L50 36 L58 34 L54 14 L44 8 Q40 14 32 14 Q24 14 20 8 Z" fill="rgba(169,154,118,.18)"/></g></svg>`,
+  gloves: `<svg width="56" height="60" viewBox="0 0 56 60"><g fill="none" stroke="#a99a76" stroke-width="2.4" stroke-linecap="round"><path d="M12 10 L12 34 Q12 40 18 40 L18 52 L40 52 L40 26 Q40 20 34 20 L34 10 M34 10 Q34 6 30 6 Q26 6 26 10 L26 18 M26 18 L26 8 M26 8 Q26 4 22 4 Q18 4 18 8 L18 10" fill="rgba(169,154,118,.18)"/></g></svg>`,
+  boots: `<svg width="62" height="56" viewBox="0 0 62 56"><g fill="none" stroke="#a99a76" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 L18 34 Q18 40 24 42 L48 48 Q56 50 56 44 L56 38 Q56 34 50 33 L34 28 L34 6 Z" fill="rgba(169,154,118,.18)"/></g></svg>`,
+  belt: `<svg width="76" height="34" viewBox="0 0 76 34"><g fill="none" stroke="#a99a76" stroke-width="2.4" stroke-linecap="round"><path d="M6 12 L70 12 L70 24 L6 24 Z" fill="rgba(169,154,118,.18)"/><rect x="32" y="9" width="12" height="18" rx="2"/></g></svg>`,
+  amulet: `<svg width="48" height="52" viewBox="0 0 48 52"><g fill="none" stroke="#a99a76" stroke-width="2.4" stroke-linecap="round"><path d="M12 6 Q24 16 36 6"/><path d="M24 20 L34 30 L24 44 L14 30 Z" fill="rgba(169,154,118,.25)"/></g></svg>`,
+  ring: `<svg width="44" height="44" viewBox="0 0 44 44"><g fill="none" stroke="#a99a76" stroke-width="2.6"><circle cx="22" cy="24" r="12" fill="rgba(169,154,118,.2)"/><path d="M17 12 L22 4 L27 12 Z" fill="rgba(169,154,118,.35)"/></g></svg>`,
+  flaskR: `<svg width="20" height="38" viewBox="0 0 18 34"><path d="M6 4 L12 4 L12 10 Q16 16 16 24 Q16 30 9 30 Q2 30 2 24 Q2 16 6 10 Z" fill="rgba(160,40,40,.5)" stroke="#a99a76" stroke-width="1.6"/></svg>`,
+  flaskB: `<svg width="20" height="38" viewBox="0 0 18 34"><path d="M6 4 L12 4 L12 10 Q16 16 16 24 Q16 30 9 30 Q2 30 2 24 Q2 16 6 10 Z" fill="rgba(60,80,160,.5)" stroke="#a99a76" stroke-width="1.6"/></svg>`,
+  charm: `<svg width="30" height="30" viewBox="0 0 30 30"><g fill="none" stroke="#a99a76" stroke-width="2"><circle cx="15" cy="11" r="4" fill="rgba(169,154,118,.2)"/><path d="M15 15 L15 20"/><circle cx="15" cy="23" r="3.5" fill="rgba(169,154,118,.3)"/></g></svg>`,
+};
+let pmWSet = 1;   // 当前展示的武器组 Ⅰ/Ⅱ (仅影响纸娃娃展示, 数据仍存全部 12 槽)
+const WS_ROMAN = { 1: 'Ⅰ', 2: 'Ⅱ' };
+/* 槽位画布坐标 [left%, top%, width%, height%] — 按游戏内背包布局 (武器/副手高瘦居两侧,
+   头盔在上、胸甲居中、项链戒指贴身侧, 腰带下: 血药 · 咒符×3 · 蓝药) */
+const PM_DOLL_POS = {
+  wpn:    [14.8, 15.3, 14.8, 38.0],
+  off:    [68.4, 15.3, 13.4, 36.6],
+  helm:   [42.0, 12.6, 14.0, 20.0],
+  body:   [41.6, 34.0, 13.9, 28.6],
+  amu:    [58.3, 31.3,  7.2, 10.0],
+  ring1:  [32.0, 42.9,  6.7,  9.3],
+  ring2:  [58.3, 42.9,  7.2,  9.3],
+  glov:   [25.3, 54.6, 13.4, 18.6],
+  belt:   [42.0, 64.6, 13.4,  9.3],
+  boots:  [58.3, 54.6, 12.9, 18.6],
+  flaskR: [28.2, 75.9,  7.2, 18.0],
+  mana:   [61.7, 74.6,  7.2, 20.0],
+  charm1: [37.9, 80.6,  5.8,  9.3],
+  charm2: [45.0, 80.6,  5.8,  9.3],
+  charm3: [52.1, 80.6,  6.2,  9.3],
+};
+function pmPos(el, key) {
+  const [l, t, w, h] = PM_DOLL_POS[key];
+  el.style.left = l + '%'; el.style.top = t + '%';
+  el.style.width = w + '%'; el.style.height = h + '%';
+}
+function renderPmDoll() {
+  const gs = curGS();
+  const doll = $('pmDoll');
+  doll.innerHTML = '';
+  const defs = [
+    ['Weapon' + pmWSet, '武器 ' + WS_ROMAN[pmWSet], 'wpn', 'weapon'],
+    ['Offhand' + pmWSet, '副手 ' + WS_ROMAN[pmWSet], 'off', 'offhand'],
+    ['Helm1', '头盔', 'helm', 'helm'], ['BodyArmour1', '胸甲', 'body', 'body'],
+    ['Gloves1', '手套', 'glov', 'gloves'], ['Boots1', '鞋子', 'boots', 'boots'],
+    ['Belt1', '腰带', 'belt', 'belt'], ['Amulet1', '项链', 'amu', 'amulet'],
+    ['Ring1', '戒指 Ⅰ', 'ring1', 'ring'], ['Ring2', '戒指 Ⅱ', 'ring2', 'ring'],
+  ];
+  for (const [sid, label, area, art] of defs) {
+    const filled = !!(gs.slots[sid] || '').trim();
+    const s = document.createElement('div');
+    s.className = 'pm-slot' + (filled ? ' filled' : '');
+    pmPos(s, area);
+    s.innerHTML = `<span class="pm-slot-label">${label}</span><span class="pm-slot-art">${SLOT_ART[art]}</span>${filled ? '<span class="pm-slot-has">✓ 已填</span>' : ''}`;
+    s.addEventListener('click', () => openGearEditor(sid, label, s));
+    doll.appendChild(s);
+  }
+  // 药剂 + 咒符 (与装备槽同一画布绝对定位: 血药 | 咒符 Ⅰ-Ⅲ | 蓝药)
+  const row = $('pmFlaskRow');
+  row.innerHTML = '';
+  const fdefs = [
+    ['LifeFlask1', '生命药剂', 'flaskR', 'flaskR'],
+    ['Charm1', '咒符 Ⅰ', 'charm', 'charm1'], ['Charm2', '咒符 Ⅱ', 'charm', 'charm2'], ['Charm3', '咒符 Ⅲ', 'charm', 'charm3'],
+    ['ManaFlask1', '魔力药剂', 'flaskB', 'mana'],
+  ];
+  for (const [sid, label, art, poskey] of fdefs) {
+    const filled = !!(gs.slots[sid] || '').trim();
+    const s = document.createElement('div');
+    s.className = 'pm-flask pm-slot' + (filled ? ' filled' : '');
+    pmPos(s, poskey);
+    s.innerHTML = `<span class="pm-slot-label">${label}</span><span class="pm-slot-art">${SLOT_ART[art]}</span>${filled ? '<span class="pm-slot-has">✓ 已填</span>' : ''}`;
+    s.addEventListener('click', () => openGearEditor(sid, label, s));
+    row.appendChild(s);
+  }
+  // 武器组切换按钮: 高亮当前组, 已填笔记的组带 ✓ 角标
+  document.querySelectorAll('#pmGearScene .pm-wset').forEach(b => {
+    const ws = +b.dataset.ws;
+    b.classList.toggle('on', ws === pmWSet);
+    const has = (gs.slots['Weapon' + ws] || '').trim() || (gs.slots['Offhand' + ws] || '').trim();
+    b.classList.toggle('has', !!has);
+  });
+}
+document.querySelectorAll('#pmGearScene .pm-wset').forEach(b => {
+  b.addEventListener('click', () => {
+    if (pmWSet === +b.dataset.ws) return;
+    pmWSet = +b.dataset.ws;
+    $('pmGearEditor').hidden = true;
+    geSlot = null;
+    renderPmDoll();
+  });
+});
+function openGearEditor(sid, label, slotEl) {
+  geSlot = { sid, label, slotEl };
+  const gs = curGS();
+  $('pmGearEditor').hidden = false;
+  $('pmModPanel').hidden = true;
+  $('pmGeTitle').textContent = `${label} · 「${gs.name}」 Lv.${gs.min}-${gs.max}`;
+  $('pmGeTxt').value = gs.slots[sid] || '';
+  $('pmGeTxt').focus();
+}
+$('pmGeTxt').addEventListener('input', () => {
+  if (!geSlot) return;
+  curGS().slots[geSlot.sid] = $('pmGeTxt').value;
+  geSlot.slotEl.classList.toggle('filled', !!$('pmGeTxt').value.trim());
+});
+$('pmGeTxt').addEventListener('change', () => { save(); renderPmDoll(); });
+$('pmGeClose').addEventListener('click', () => { $('pmGearEditor').hidden = true; $('pmModPanel').hidden = true; geSlot = null; save(); });
+
+/* --- 词缀参考 (编年史数据 data/mods_cn.json / mods_cn.js, 点击词缀插入笔记) ---
+   层级: 槽位类别 → 分类(武器类型等) → 前缀/后缀 → 具体词缀档位表 */
+const PM_MOD_KINDS = [
+  ['weapon1h', '单手武器'], ['weapon2h', '双手武器'], ['offhand', '副手/盾'],
+  ['helm', '头盔'], ['body', '胸甲'], ['glove', '手套'], ['boot', '鞋子'],
+  ['amulet', '项链'], ['ring', '戒指'], ['belt', '腰带'],
+  ['charm', '咒符'], ['flask_life', '生命药剂'], ['flask_mana', '魔力药剂'],
+];
+const SLOT_MOD_KINDS = {
+  Weapon1: ['weapon1h', 'weapon2h'], Weapon2: ['weapon1h', 'weapon2h'],
+  Offhand1: ['offhand'], Offhand2: ['offhand'],
+  Helm1: ['helm'], BodyArmour1: ['body'], Gloves1: ['glove'], Boots1: ['boot'],
+  Amulet1: ['amulet'], Ring1: ['ring'], Ring2: ['ring'], Belt1: ['belt'],
+  Charm1: ['charm'], Charm2: ['charm'], Charm3: ['charm'],
+  LifeFlask1: ['flask_life'], ManaFlask1: ['flask_mana'],
+};
+const MOD_GEN_META = [
+  [1, '前缀', 'pfx'], [2, '后缀', 'sfx'], [0, '通用', 'hyb'],
+];
+let MODS = null;   // null=未加载, false=加载失败, object=数据
+let pmMod = { kind: 'helm', cat: null, gen: null, fam: null, kw: '', tier: {} };   // tier: 词缀key → 当前选中阶索引
+
+async function ensureMods() {
+  if (MODS !== null) return !!MODS;
+  try {
+    MODS = await fetch('data/mods_cn.json').then(r => r.json());
+  } catch (e) {
+    try {
+      await loadScript('data/mods_cn.js');
+      MODS = window.__POE2_MODS || false;
+    } catch (e2) { MODS = false; }
+  }
+  return !!MODS;
+}
+function modKindOf(sid) {
+  const ks = SLOT_MOD_KINDS[sid] || ['helm'];
+  return ks.filter(k => MODS && MODS.slots[k]);
+}
+function renderPmMods() {
+  const list = $('pmModList');
+  const kindsBar = $('pmModKinds'), catsBar = $('pmModCats'), gensBar = $('pmModGens');
+  // 槽位可用的词缀类别页签
+  const avail = geSlot ? modKindOf(geSlot.sid) : [pmMod.kind];
+  if (avail.length > 1) {
+    kindsBar.innerHTML = avail.map(k => {
+      const label = (PM_MOD_KINDS.find(x => x[0] === k) || [k, k])[1];
+      return `<span class="pm-mod-kind${pmMod.kind === k ? ' on' : ''}" data-k="${k}">${label}</span>`;
+    }).join('');
+    kindsBar.querySelectorAll('.pm-mod-kind').forEach(el => {
+      el.addEventListener('click', () => {
+        pmMod.kind = el.dataset.k; pmMod.cat = null; pmMod.fam = null; pmMod.gen = null;
+        renderPmMods();
+      });
+    });
+  } else kindsBar.innerHTML = '';
+  if (!MODS) return;
+  const kw = pmMod.kw.trim().toLowerCase();
+  const catsData = MODS.slots[pmMod.kind] || {};
+  const catNames = Object.keys(catsData);
+  const multi = catNames.length > 1;
+  // 分类 chips (单手武器 → 匕首/单手剑/…; 单分类槽位不显示这行)
+  if (multi) {
+    catsBar.innerHTML = ['<span class="pm-mod-kind' + (pmMod.cat === null ? ' on' : '') + '" data-c="">全部</span>']
+      .concat(catNames.map(c =>
+        `<span class="pm-mod-kind${pmMod.cat === c ? ' on' : ''}" data-c="${esc(c)}">${esc(c)}</span>`)).join('');
+    catsBar.querySelectorAll('.pm-mod-kind').forEach(el => {
+      el.addEventListener('click', () => {
+        pmMod.cat = el.dataset.c || null; pmMod.fam = null;
+        renderPmMods();
+      });
+    });
+  } else catsBar.innerHTML = '';
+  const activeCats = multi ? (pmMod.cat ? [pmMod.cat] : catNames) : catNames.slice(0, 1);
+  const blocks = activeCats.map(c => ({ cat: c, fams: catsData[c] || {} }));
+  // 前缀/后缀/通用 过滤 chips
+  const gensPresent = new Set();
+  for (const b of blocks) for (const fd of Object.values(b.fams)) gensPresent.add(fd.g);
+  if (gensPresent.size > 1) {
+    gensBar.innerHTML = MOD_GEN_META.filter(([g]) => gensPresent.has(g)).map(([g, label]) =>
+      `<span class="pm-mod-kind${pmMod.gen === g ? ' on' : ''}" data-g="${g}">${label}</span>`).join('');
+    gensBar.querySelectorAll('.pm-mod-kind').forEach(el => {
+      el.addEventListener('click', () => {
+        const g = +el.dataset.g;
+        pmMod.gen = pmMod.gen === g ? null : g;
+        renderPmMods();
+      });
+    });
+  } else gensBar.innerHTML = '';
+  const matchKw = (fam, fd) => !kw || fam.toLowerCase().includes(kw)
+    || fd.tiers.some(t => t.t.toLowerCase().includes(kw) || (t.n || '').toLowerCase().includes(kw));
+  // 分组渲染: 分类 → 前缀/后缀/通用 → 词缀族 → 档位
+  let html = '';
+  let shown = 0;
+  const famIndex = {};   // 词缀key → 词缀族数据 (供监听器闭包查询)
+  for (const b of blocks) {
+    for (const [g, glabel, gcls] of MOD_GEN_META) {
+      if (pmMod.gen !== null && pmMod.gen !== g) continue;
+      const famEntries = Object.entries(b.fams)
+        .filter(([f, fd]) => fd.g === g && matchKw(f, fd))
+        .sort((a, b2) => b2[1].tiers.length - a[1].tiers.length);
+      if (!famEntries.length) continue;
+      html += `<div class="pm-mod-sec">${multi ? `<span class="pm-mod-sec-cat">${esc(b.cat)}</span>` : ''}
+        <span class="pm-mod-badge ${gcls}">${glabel}</span><span class="pm-mod-sec-line"></span></div>`;
+      for (const [fam, fd] of famEntries) {
+        const key = b.cat + '|' + fam;
+        famIndex[key] = fd;
+        // 直接展示词缀文本 (不带阶名形容词), 默认选中最高阶; T 阶 chips 跟在后面, 切换即换数值区间
+        const n = fd.tiers.length;
+        const ti = Math.min(pmMod.tier[key] ?? n - 1, n - 1);
+        const t = fd.tiers[ti];
+        const full = t.t;
+        html += `<div class="pm-mod-fam" data-fam="${esc(key)}">
+          <div class="pm-mod-row" data-txt="${esc(full)}" title="点击插入到笔记">
+            <span class="pm-mod-txt">${esc(full)}</span>
+            <span class="pm-mod-lv">Lv.${t.l}</span></div>
+          <div class="pm-mod-tiers">${fd.tiers.map((tt, i) => ({ tt, i }))
+            .sort((a, c) => c.i - a.i)   // T1(最高阶, 数值最好) 排最前, 阶号倒序标
+            .map(({ tt, i }) =>
+            `<span class="pm-mod-tchip${i === ti ? ' on' : ''}" data-i="${i}" title="T${n - i} · Lv.${tt.l} ${(tt.n || '')}${esc(tt.t)}">T${n - i}</span>`).join('')}</div>
+        </div>`;
+      }
+      shown += famEntries.length;
+    }
+  }
+  if (!shown) html = '<div class="pm-mod-empty">没有匹配的词缀</div>';
+  list.innerHTML = html;
+  list.querySelectorAll('.pm-mod-fam').forEach(famEl => {
+    const key = famEl.dataset.fam;
+    const fd = famIndex[key];
+    famEl.querySelector('.pm-mod-row').addEventListener('click', e => {
+      if (e.target.classList.contains('pm-mod-tchip')) return;
+      const txt = famEl.querySelector('.pm-mod-row').dataset.txt;
+      const ta = $('pmGeTxt');
+      const v = ta.value;
+      const pos = ta.selectionStart === undefined ? v.length : ta.selectionStart;
+      const ins = (v && !v.endsWith('\n') ? '\n' : '') + txt;
+      ta.value = v.slice(0, pos) + ins + v.slice(pos);
+      ta.dispatchEvent(new Event('input'));
+      toast(`已插入词缀: ${txt}`);
+    });
+    famEl.querySelectorAll('.pm-mod-tchip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const i = +chip.dataset.i;
+        pmMod.tier[key] = i;
+        const t = fd.tiers[i];
+        const full = t.t;   // 不带阶名形容词
+        const row = famEl.querySelector('.pm-mod-row');
+        row.dataset.txt = full;
+        row.querySelector('.pm-mod-txt').textContent = full;
+        row.querySelector('.pm-mod-lv').textContent = 'Lv.' + t.l;
+        famEl.querySelectorAll('.pm-mod-tchip').forEach(c => c.classList.toggle('on', +c.dataset.i === i));
+      });
+    });
+  });
+}
+$('pmGeModBtn').addEventListener('click', async () => {
+  const panel = $('pmModPanel');
+  if (panel.hidden) {
+    if (!await ensureMods()) { toast('词缀数据加载失败 (data/mods_cn.js 缺失)', 'err'); return; }
+    if (geSlot) {
+      const ks = modKindOf(geSlot.sid);
+      if (ks.length && !ks.includes(pmMod.kind)) {
+        pmMod.kind = ks[0]; pmMod.cat = null; pmMod.fam = null; pmMod.gen = null;
+      }
+    }
+    panel.hidden = false;
+    renderPmMods();
+    $('pmModSearch').focus({ preventScroll: true });
+    panel.scrollIntoView({ block: 'end' });
+  } else panel.hidden = true;
+});
+$('pmModSearch').addEventListener('input', () => { pmMod.kw = $('pmModSearch').value; renderPmMods(); });
+
+/* --- 弹窗开关 / 标签切换 / 快捷键 --- */
+$('btnOpenSkill').addEventListener('click', () => openPlanModal('skill'));
+$('btnOpenGear').addEventListener('click', () => openPlanModal('gear'));
+$('pmClose').addEventListener('click', closePlanModal);
+$('planModal').addEventListener('click', ev => { if (ev.target === $('planModal')) closePlanModal(); });
+document.querySelectorAll('#planModal .pm-navtab').forEach(b => {
+  b.addEventListener('click', () => {
+    PM.tab = b.dataset.tab;
+    PM.scene = 'list';
+    PM.sel = -1;
+    PM.cb = null;
+    $('pmGearEditor').hidden = true;
+    renderPlanModal();
+  });
+});
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape' && PM.open && !$('planModal').hidden) closePlanModal();
+});
+
+/* 侧栏摘要 */
+function renderPlanSidebar() {
+  const sub = $('planSub');
+  if (sub) sub.textContent = `技能 ${S.skillPlans.length} 套 · 装备 ${S.gearSchemes.length} 套`;
+}
 
 /* ---------- 宝石选择器 (编年史 Gemcutting 分组: 技能/精魂按类别(锤/弓/战弩/战矛/节杖/元素/秘术/原始), 辅助按属性) ---------- */
 /* 升华节点授予的技能 → 自动加入当前技能方案 (按名字匹配宝石) */
@@ -1587,10 +2245,9 @@ function addGrantedSkill(gsk) {
   if (!sp.gems.some(x => x.id === hit[0])) {
     sp.gems.push({ id: hit[0], sup: [] });
     toast(`已将授予技能「${hit[1].n}」加入技能方案「${sp.name}」`);
+    if (PM.open) renderPlanModal();
   }
 }
-let gpCb = null;
-let gpState = { type: 'active', forRow: null, tab: 'all' };
 /* 宝石类别元数据: 数据驱动 (gemcat.json cats → gemcats.json / data.js), 1.0 加新武器类别零代码 */
 const GC_META_DEFAULT = {
   mace: { label: '锤', color: '#c9803c', order: 1 },
@@ -1608,111 +2265,6 @@ function gpCatTabs() {
     .sort((a, b) => (a[1].order || 99) - (b[1].order || 99))
     .map(([key, m]) => ({ key, label: m.label || key, color: m.color, activeOnly: true }));
 }
-function GP_TABS() {
-  return [
-    { key: 'all', label: '全部' },
-    ...gpCatTabs(),
-    { key: 'str', label: '力量', color: '#e05243' },
-    { key: 'dex', label: '敏捷', color: '#59b359' },
-    { key: 'int', label: '智慧', color: '#5f97dd' },
-    { key: 'gen', label: '通用', color: '#b8b8b8' },
-    { key: 'other', label: '其他', color: '#7d8699' },
-  ];
-}
-/* 主动/精魂: 按编年史类别 (可属多组); 无分类→other。辅助: 按属性 */
-function gemGroupOf(g) {
-  if (gpState.type === 'support') {
-    if (g.c === 'r') return 'str';
-    if (g.c === 'g') return 'dex';
-    if (g.c === 'b') return 'int';
-    return 'gen';
-  }
-  return (g.gc && g.gc[0]) ? 'gc' : 'other';
-}
-function openGemPicker(title, type, cb, forRow) {
-  $('gpTitle').textContent = title;
-  gpCb = cb;
-  gpState = { type, forRow: forRow || null, tab: 'all' };
-  $('gpSearch').value = '';
-  renderGemList();
-  $('gemPicker').hidden = false;
-  $('gpSearch').focus();
-}
-function renderGemList() {
-  const list = $('gpList');
-  list.innerHTML = '';
-  // 顶部标签页
-  const tabs = $('gpTabs');
-  tabs.innerHTML = '';
-  const visTabs = GP_TABS().filter(t => t.key === 'all' || t.key === 'other' ||
-    (gpState.type === 'active' ? t.activeOnly : !t.activeOnly && ['str', 'dex', 'int', 'gen'].includes(t.key)));
-  visTabs.forEach(t => {
-    const btn = document.createElement('button');
-    btn.className = 'gp-tab' + (gpState.tab === t.key ? ' on' : '');
-    btn.textContent = t.label;
-    if (t.color) btn.style.setProperty('--tab-c', t.color);
-    btn.addEventListener('click', () => { gpState.tab = t.key; renderGemList(); });
-    tabs.appendChild(btn);
-  });
-  const kw = $('gpSearch').value.trim().toLowerCase();
-  const rec = (gpState.type === 'support' && gpState.forRow && GEMS[gpState.forRow.id]) ? (GEMS[gpState.forRow.id].sup || []) : [];
-  // 收集去重 + 分组 (主动技能按编年史类别可入多组; 组内按等阶/等级排序)
-  const seen = new Set();
-  const groups = {};
-  const orderTabs = gpState.tab === 'all' ? visTabs.map(t => t.key) : [gpState.tab];
-  for (const [k, g] of Object.entries(GEMS)) {
-    if (g.t !== gpState.type && !(gpState.type === 'active' && g.t === 'spirit')) continue;
-    if (/\[DNT/i.test(g.n) || /\[DNT/i.test(g.en)) continue;   // 未实装占位宝石
-    if (seen.has(g.n)) continue; seen.add(g.n);
-    if (kw && !g.n.toLowerCase().includes(kw) && !g.en.toLowerCase().includes(kw)) continue;
-    if (gpState.type === 'active') {
-      const cats = (g.gc && g.gc.length) ? g.gc : ['other'];
-      for (const cat of cats) {
-        if (gpState.tab !== 'all' && gpState.tab !== cat) continue;
-        (groups[cat] = groups[cat] || []).push([k, g]);
-      }
-    } else {
-      const grp = gemGroupOf(g);
-      if (gpState.tab !== 'all' && gpState.tab !== grp) continue;
-      (groups[grp] = groups[grp] || []).push([k, g]);
-    }
-  }
-  let shown = 0;
-  for (const grp of orderTabs) {
-    const arr = groups[grp];
-    if (!arr || !arr.length) continue;
-    // 组内排序: 先等阶/等级, 后名称
-    arr.sort((a, b) => (a[1].gl || 0) - (b[1].gl || 0) || a[1].n.localeCompare(b[1].n, 'zh'));
-    let def = GP_TABS().find(t => t.key === grp);
-    let label, color;
-    if (gpState.type === 'active' && grp !== 'other') { label = (GC_META[grp] || {}).label || grp; color = (GC_META[grp] || {}).color; }
-    else { label = def ? def.label : grp; color = def ? def.color : '#b8b8b8'; }
-    const h = document.createElement('div');
-    h.className = 'gp-group';
-    h.innerHTML = `<span class="gp-group-dot" style="background:${color || '#b8b8b8'}"></span>${label} · ${arr.length}`;
-    list.appendChild(h);
-    for (const [k, g] of arr) {
-      const div = document.createElement('div');
-      div.innerHTML = `<span>${esc(g.n)}</span>` +
-        (g.gt ? `<span class="gp-sub">${gpState.type === 'active' ? 'T' + g.gt + ' Lv.' + g.gl : 'Lv.' + g.gl}</span>` : '') +
-        (g.en !== g.n ? `<span class="gp-sub">${esc(g.en)}</span>` : '') +
-        (rec.includes(k) ? '<span class="gp-sub">★推荐</span>' : '');
-      div.className = 'gp-item';
-      div.addEventListener('click', () => {
-        $('gemPicker').hidden = true;
-        gpCb(k);
-      });
-      list.appendChild(div);
-      shown++;
-    }
-  }
-  if (!shown) list.innerHTML = '<div class="panel-note">没有匹配的宝石</div>';
-}
-$('gpSearch').addEventListener('input', () => renderGemList());
-$('gpClose').addEventListener('click', () => { $('gemPicker').hidden = true; });
-$('gemPicker').addEventListener('click', ev => {
-  if (ev.target === $('gemPicker')) $('gemPicker').hidden = true;
-});
 
 /* ---------- 职业面板 ---------- */
 function renderClass() {
@@ -1867,6 +2419,18 @@ function buildExportObj() {
     }
   }
   const obj = { name: S.name || '我的流派' };
+  // 装备方案 → 官方 inventory_slots (游戏内背包装备栏悬停蓝色图标可见)
+  const inv = [];
+  for (const gs of (S.gearSchemes || [])) {
+    if (!gs || !gs.slots) continue;
+    const iv = [clamp(+gs.min || 1, 0, 100), clamp(+gs.max || 100, 0, 100)];
+    for (const [sid] of GEAR_SLOTS) {
+      const txt = (gs.slots[sid] || '').trim();
+      if (!txt) continue;
+      inv.push({ inventory_id: sid, level_interval: iv, additional_text: txt });
+    }
+  }
+  if (inv.length) obj.inventory_slots = inv;
   // 无根之源开关 → description 标记 (官方 schema 无 from_nothing 字段)
   if (S.desc || S.fnOn) obj.description = (S.desc ? S.desc + '\n' : '') + (S.fnOn ? '[fn]' : '');
   if (S.ascId) obj.ascendancy = S.ascId;
@@ -2067,6 +2631,30 @@ function doImport(obj) {
   }
   // 预算对齐实际点数, 避免导入后显示超额
   for (const st of S.stages) st.pts = st.nodes.length;
+  /* 装备笔记 → 装备方案 (官方 inventory_slots 字段) */
+  if (Array.isArray(obj.inventory_slots) && obj.inventory_slots.length) {
+    const ivs = new Set();
+    const slots = {};
+    for (const it of obj.inventory_slots) {
+      const found = GEAR_SLOTS.find(([s]) => s === (it && it.inventory_id));
+      if (!found) continue;
+      let txt = '';
+      if (it.unique_name) txt += `传奇: ${it.unique_name}\n`;
+      if (it.additional_text) txt += it.additional_text;
+      txt = txt.trim();
+      if (!txt) continue;
+      const iv = it.level_interval;
+      if (Array.isArray(iv)) { txt = `[Lv.${iv[0]}-${iv[1]}] ` + txt; ivs.add(`${+iv[0] || 0}-${+iv[1] || 0}`); }
+      else if (Number.isFinite(iv)) { txt = `[Lv.${iv}] ` + txt; ivs.add(`${iv}-${iv}`); }
+      slots[found[0]] = slots[found[0]] ? slots[found[0]] + '\n' + txt : txt;
+    }
+    if (Object.keys(slots).length) {
+      let gmin = 1, gmax = 100;
+      if (ivs.size === 1) { const [a, b] = [...ivs][0].split('-').map(Number); gmin = a || 1; gmax = b || 100; }
+      S.gearSchemes = [{ name: '导入装备', min: clamp(gmin, 1, 100), max: clamp(gmax, 1, 100), slots }];
+      S.gearActive = 0;
+    }
+  }
   sanitizeMc();
   $('fnToggle').checked = S.fnOn;
   if (unknown) toast(`导入完成，${unknown} 个未知条目已跳过${idMapped ? ` (识别 ${idMapped} 个官方ID)` : ''}`);
@@ -2080,8 +2668,7 @@ function doImport(obj) {
 /* ---------- 总刷新 ---------- */
 function refreshAll() {
   renderStages();
-  renderSkillPlans();
-  renderSkills();
+  renderPlanSidebar();
   placeClassArt();
   refreshTreeVisual();
   refreshAscOverlay();
@@ -2092,6 +2679,22 @@ function refreshAll() {
     if (!alloc.has(pid)) delete S.jewels[pid];
   }
   rebuildJewels();
+  renderPlanModal();   // 弹窗打开时同步 (输入中的 textarea 由其内部守卫跳过)
+}
+
+function sanitizeGear() {
+  if (!Array.isArray(S.gearSchemes) || !S.gearSchemes.length) S.gearSchemes = defaultGearSchemes();
+  S.gearSchemes.forEach(gs => {
+    if (!gs || typeof gs !== 'object') gs = S.gearSchemes[0];
+    if (!gs.name) gs.name = '装备方案';
+    gs.min = clamp(+gs.min || 1, 1, 100);
+    gs.max = clamp(+gs.max || 100, gs.min, 100);
+    if (!gs.slots || typeof gs.slots !== 'object') gs.slots = {};
+    for (const sid of Object.keys(gs.slots)) {
+      if (!ALL_SLOTS.some(([s]) => s === sid) || !gs.slots[sid]) delete gs.slots[sid];
+    }
+  });
+  if (!Number.isInteger(S.gearActive) || S.gearActive < 0 || S.gearActive >= S.gearSchemes.length) S.gearActive = 0;
 }
 
 /* ---------- 启动 ---------- */
@@ -2163,6 +2766,7 @@ async function boot() {
   if (S.allocMode === undefined) S.allocMode = 0;
   if (!S.jewels || typeof S.jewels !== 'object') S.jewels = {};
   if (S.fnOn === undefined) S.fnOn = false;
+  sanitizeGear();
   // 旧版存档迁移: 全局武器点并入当前阶段 (各阶段方案独立)
   if (S.wset && Object.keys(S.wset).length) {
     const t = S.stages[Math.min(S.activeStage || 0, S.stages.length - 1)];

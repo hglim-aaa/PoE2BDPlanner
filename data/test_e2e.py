@@ -56,24 +56,34 @@ ALLOC_JS = """(args) => {
 }"""
 
 ADD_GEM_JS = """(args) => {
-    document.getElementById('btnAddSkill').click();
-    const items = document.querySelectorAll('#gpList .gp-item');
-    if (!items.length) return null;
-    const name = items[0].querySelector('span').textContent;
-    items[0].click();
+    document.getElementById('btnOpenSkill').click();
+    document.getElementById('pmAddActive').click();
+    const cards = document.querySelectorAll('#pmTierGrid .gemc');
+    if (!cards.length) return null;
+    const name = cards[0].querySelector('.gemc-name').textContent;
+    cards[0].click();
     return name;
 }"""
 
-ADD_SUP_JS = """(args) => {
-    const rows = document.querySelectorAll('#skillList .gem-row');
-    if (!rows.length) return null;
-    const btn = rows[rows.length-1].querySelector('.gem-add-sup');
-    if (!btn) return null;
-    btn.click();
-    const items = document.querySelectorAll('#gpList .gp-item');
-    if (!items.length) return null;
-    const name = items[0].querySelector('span').textContent;
-    items[0].click();
+ADD_SUP_SEL_JS = """(args) => {
+    const eq = document.querySelectorAll('#pmEquipped .pm-eq');
+    if (!eq.length) return null;
+    eq[eq.length-1].click();
+    return 'sel';
+}"""
+
+ADD_SUP_TAB_JS = """(args) => {
+    const tab = document.querySelector('.pm-sup-tab[data-t="all"]');
+    if (!tab) return null;
+    tab.click();
+    return document.querySelectorAll('#pmSupGrid .pm-supc').length;
+}"""
+
+ADD_SUP_CLICK_JS = """(args) => {
+    const c = document.querySelector('#pmSupGrid .pm-supc');
+    if (!c) return null;
+    const name = c.querySelector('.pm-supc-name').textContent;
+    c.click();
     return name;
 }"""
 
@@ -151,13 +161,23 @@ def main():
         # --- 技能方案(独立): 方案1 加主动+辅助 ---
         gem1 = pg.evaluate(ADD_GEM_JS)
         assert gem1, 'add active gem failed'
-        sup1 = pg.evaluate(ADD_SUP_JS)
+        sel = pg.evaluate(ADD_SUP_SEL_JS)
+        assert sel, 'select skill row failed'
+        pg.wait_for_timeout(250)
+        n_sup = pg.evaluate(ADD_SUP_TAB_JS)
+        assert n_sup, 'support tab/grid missing'
+        pg.wait_for_timeout(200)
+        sup1 = pg.evaluate(ADD_SUP_CLICK_JS)
         assert sup1, 'add support gem failed'
+        pg.click('#pmClose')
+        pg.wait_for_timeout(150)
         # 技能方案2 加一个主动 (与天赋阶段无关)
-        pg.evaluate("() => document.querySelectorAll('#skillPlanList .stage-item')[1].click()")
+        pg.evaluate("() => { document.getElementById('btnOpenSkill').click(); document.querySelectorAll('#pmSchemeTabs .pm-sch')[1].click(); }")
         pg.wait_for_timeout(200)
         gem2 = pg.evaluate(ADD_GEM_JS)
         assert gem2, 'add gem skillPlan2 failed'
+        pg.click('#pmClose')
+        pg.wait_for_timeout(150)
 
         # --- 导出 (v0.7.8: 按钮弹对话框, 填名确认) ---
         union_n = len(set(s1) | set(s1b) | set(s2) | set(w1) | set(w2))
