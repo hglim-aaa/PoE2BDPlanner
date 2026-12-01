@@ -126,13 +126,13 @@ def main():
         s2d = pg.evaluate(STAGE_JS)
         assert s2d['nodes'] == s1d['nodes'], f'阶段2 nodes 不一致'
         assert s2d['wset'] == s1d['wset'] and s2d['asc'] == s1d['asc'] and s2d['mc'] == s1d['mc'], '阶段2 wset/asc/mc 不一致'
-        assert s2d['n'] == 6, f'阶段数应为6: {s2d["n"]}'
+        assert s2d['n'] == 7, f'阶段数应为7: {s2d["n"]}'
 
-        # --- 粘贴为新阶段 → 新增第7阶段, 数据一致, 自动选中 ---
+        # --- 粘贴为新阶段 → 新增第8阶段, 数据一致, 自动选中 ---
         pg.evaluate("() => document.getElementById('btnPasteStage').click()")
         pg.wait_for_timeout(200)
         s3d = pg.evaluate(STAGE_JS)
-        assert s3d['n'] == 7 and s3d['active'] == 6, f'新阶段: n={s3d["n"]} active={s3d["active"]}'
+        assert s3d['n'] == 8 and s3d['active'] == 7, f'新阶段: n={s3d["n"]} active={s3d["active"]}'
         assert s3d['nodes'] == s1d['nodes'], '新阶段 nodes 不一致'
 
         # --- 独立性: 新阶段加点不影响阶段1 ---
@@ -153,7 +153,7 @@ def main():
         pg.wait_for_timeout(200)
         p1d = pg.evaluate("() => { const s=window.__poeplan.state(); const g=s.skillPlans[0].gems; return g.map(x=>x.id).sort(); }")
         p3d = pg.evaluate(PLAN_JS)
-        assert p3d['n'] == 5 and p3d['active'] == 4, f'新方案: n={p3d["n"]} active={p3d["active"]}'
+        assert p3d['n'] == 8 and p3d['active'] == 7, f'新方案: n={p3d["n"]} active={p3d["active"]}'
         assert p3d['gems'] == p1d and len(p1d) == 2, f'新方案 gems 不一致: {p3d["gems"]} vs {p1d}'
         pg.click('#pmClose')
         pg.wait_for_timeout(150)
@@ -161,7 +161,7 @@ def main():
         # --- 刷新后剪贴板状态正常 (粘贴按钮按 CLIP 显隐, 数据持久) ---
         pg.reload(); pg.wait_for_timeout(2000)
         s4d = pg.evaluate(STAGE_JS)
-        assert s4d['n'] == 7, f'reload 后阶段数: {s4d["n"]}'
+        assert s4d['n'] == 8, f'reload 后阶段数: {s4d["n"]}'
 
         b.close()
     if errs:

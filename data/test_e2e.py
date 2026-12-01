@@ -190,8 +190,8 @@ def main():
             fh.write(open(path, 'rb').read())
         obj = json.load(open(OUT, encoding='utf-8'))
         # v0.7.8 区间合并语义: 跨阶段连续存在 → 合并区间; 各阶段集合互不相交 → 区间不变
-        iv1 = [x for x in obj.get('passives', []) if x.get('level_interval') == [1, 14]]
-        iv2 = [x for x in obj.get('passives', []) if x.get('level_interval') == [15, 29]]
+        iv1 = [x for x in obj.get('passives', []) if x.get('level_interval') == [1, 16]]
+        iv2 = [x for x in obj.get('passives', []) if x.get('level_interval') == [17, 33]]
         ws1 = [x for x in obj.get('passives', []) if x.get('weapon_set') == 1]
         ws2 = [x for x in obj.get('passives', []) if x.get('weapon_set') == 2]
         # 导出现在输出官方字符串ID, 反查回数字ID再断言
@@ -209,14 +209,14 @@ def main():
         for x in obj.get('passives', []):
             got.setdefault((x['id'], x.get('weapon_set')), set()).add(tuple(x['level_interval']))
         want = {}
-        for pid in set(s1) | set(s1b): want.setdefault((rev.get(str(pid), str(pid)), None), set()).add((1, 14))
-        for pid in set(s2): want.setdefault((rev.get(str(pid), str(pid)), None), set()).add((15, 29))
-        for pid in set(w1): want.setdefault((rev.get(str(pid), str(pid)), 1), set()).add((15, 29))
-        for pid in set(w2): want.setdefault((rev.get(str(pid), str(pid)), 2), set()).add((15, 29))
+        for pid in set(s1) | set(s1b): want.setdefault((rev.get(str(pid), str(pid)), None), set()).add((1, 16))
+        for pid in set(s2): want.setdefault((rev.get(str(pid), str(pid)), None), set()).add((17, 33))
+        for pid in set(w1): want.setdefault((rev.get(str(pid), str(pid)), 1), set()).add((17, 33))
+        for pid in set(w2): want.setdefault((rev.get(str(pid), str(pid)), 2), set()).add((17, 33))
         assert {k: merge_ivs(v) for k, v in got.items()} == {k: merge_ivs(v) for k, v in want.items()}, \
             f'export interval mismatch: got={ {k: sorted(v) for k, v in got.items()} }'
-        sk1 = [x for x in obj.get('skills', []) if x.get('level_interval') == [1, 14]]
-        sk2 = [x for x in obj.get('skills', []) if x.get('level_interval') == [15, 29]]
+        sk1 = [x for x in obj.get('skills', []) if x.get('level_interval') == [1, 16]]
+        sk2 = [x for x in obj.get('skills', []) if x.get('level_interval') == [17, 33]]
         assert len(sk1) == 1 and len(sk2) == 1, f'skills per stage: {[len(x) for x in (sk1, sk2)]}'
         assert sk1[0].get('support_skills') and len(sk1[0]['support_skills']) == 1, 'support gem not exported'
 
@@ -239,10 +239,10 @@ def main():
         by_min = {x['min']: x for x in st['stages']}
         sp_by_min = {x['min']: x for x in st['skillPlans']}
         assert by_min[1]['nodes'] == 5, f"import stage1 nodes {by_min[1]['nodes']}"
-        assert by_min[15]['nodes'] == 3, f"import stage2 nodes {by_min[15]['nodes']}"
+        assert by_min[17]['nodes'] == 3, f"import stage2 nodes {by_min[17]['nodes']}"
         assert sp_by_min[1]['gems'] and sp_by_min[1]['gems'][0]['sup'] == 1, f"import skillPlan1 gems {sp_by_min[1]['gems']}"
-        assert sp_by_min[15]['gems'], 'import skillPlan2 gem missing'
-        assert sorted(by_min[15]['wset']) == [1, 1, 2, 2], f"import stage2 wset {by_min[15]['wset']}"
+        assert sp_by_min[17]['gems'], 'import skillPlan2 gem missing'
+        assert sorted(by_min[17]['wset']) == [1, 1, 2, 2], f"import stage2 wset {by_min[17]['wset']}"
         assert not by_min[1]['wset'], f"stage1 should have no wset {by_min[1]['wset']}"
 
         # --- 导入后独立视图: 阶段1 halo=5, 阶段2 halo=7, 累计 halo=12 ---

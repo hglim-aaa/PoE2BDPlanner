@@ -30,7 +30,7 @@ with sync_playwright() as p:
     pg.goto(f"http://127.0.0.1:{PORT}/index.html")
     pg.wait_for_timeout(2200)
 
-    # ---- 1) 力抗黑暗: 菜单只有"固定中盘"一个选项, 点击后 s=1 ----
+    # ---- 1) 力抗黑暗: 传奇珠宝子级选中 → 固定小盘 s=0 + 词缀弹窗 ----
     JS_PID = pg.evaluate("""() => {
         const T = window.__poeplan.TREE;
         for (const [pid, n] of Object.entries(T.nodes)) if (n.j) return pid;
@@ -54,32 +54,29 @@ with sync_playwright() as p:
     pg.wait_for_timeout(250)
     pg.evaluate(f"""() => openJewelMenu('{JS_PID}', {{ clientX: 400, clientY: 300 }})""")
     pg.wait_for_timeout(200)
-    n_dark_opts = pg.evaluate("""() => {
-        const btns = [...document.querySelectorAll('#jewelMenu button')];
-        const i = btns.findIndex(b => b.textContent.includes('力抗黑暗'));
-        return btns.slice(i + 1).filter(b => !b.classList.contains('jm-head') && b.textContent.startsWith('　')).length;
-    }""")
-    # 力抗黑暗后面跟着"移除珠宝"? cur 为空时没有移除键; 选项应只有 1 个
-    assert n_dark_opts == 1, f"力抗黑暗选项数 {n_dark_opts} != 1"
-    pg.evaluate("""() => {
-        const btns = [...document.querySelectorAll('#jewelMenu button')];
-        btns.find(b => b.textContent.includes('固定中盘')).click();
-    }""")
-    pg.wait_for_timeout(200)
+    root_btns = pg.evaluate("() => [...document.querySelectorAll('#jewelMenu button')].map(b=>b.textContent)")
+    assert any('传奇珠宝' in t for t in root_btns) and any('失落珠宝' in t for t in root_btns), f"根菜单: {root_btns}"
+    pg.evaluate("""() => { [...document.querySelectorAll('#jewelMenu button')].find(b => b.textContent.includes('传奇珠宝')).click(); }""")
+    pg.wait_for_timeout(400)
+    pg.evaluate("""() => { [...document.querySelectorAll('#jewelMenu button')].find(b => b.textContent.includes('抗衡黑暗')).click(); }""")
+    pg.wait_for_timeout(400)
     st = pg.evaluate("() => window.__poeplan.state().jewels")
-    assert st.get(JS_PID) == {'t': 'dark', 's': 1}, f"力抗黑暗插入: {st}"
-    # 渲染半径应为 1150 (固定)
+    assert st.get(JS_PID, {}).get('t') == 'dark' and st.get(JS_PID, {}).get('s') == 0, f"力抗黑暗插入: {st}"
+    assert not pg.evaluate("() => document.getElementById('jewelNoteDlg').hidden"), "力抗词缀弹窗未打开"
+    pg.evaluate("() => document.getElementById('jwnClose').click()")
+    pg.wait_for_timeout(150)
+    # 渲染半径应为 1000 (官方 base radius)
     r = pg.evaluate(f"""() => {{
         const layers = [...document.querySelectorAll('#treeSvg > g > g')];
         const jl = layers.find(l => l.style.pointerEvents === 'none');
         for (const c of jl.querySelectorAll('circle'))
-            if (Math.abs(+c.getAttribute('r') - 1150) < 1 && Math.abs(+c.getAttribute('cx') - window.__poeplan.TREE.nodes['{JS_PID}'].x) < 1) return +c.getAttribute('r');
+            if (Math.abs(+c.getAttribute('r') - 1000) < 1 && Math.abs(+c.getAttribute('cx') - window.__poeplan.TREE.nodes['{JS_PID}'].x) < 1) return +c.getAttribute('r');
         return 0;
     }}""")
-    assert r == 1150, f"力抗黑暗圈半径 {r} != 1150"
+    assert r == 1000, f"力抗黑暗圈半径 {r} != 1000"
     # additional_text 人话核对
-    note = pg.evaluate("() => jewelNote({ t: 'dark', s: 1 })")
-    assert '力抗黑暗' in note and '中盘 (半径1150)' in note, f"jewelNote: {note}"
+    note = pg.evaluate("() => jewelNote({ t: 'dark', s: 0 })")
+    assert '力抗黑暗' in note and '小盘 (半径1000)' in note, f"jewelNote: {note}"
 
     # ---- 2) 更新自检: mock fetch ----
     pg.evaluate("""() => {
@@ -92,7 +89,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(300)
     assert not pg.evaluate("() => document.getElementById('updBanner').hidden"), "新版本横幅未显示"
     txt = pg.evaluate("() => document.getElementById('updText').textContent")
-    assert '9.9.9' in txt and 'v0.9.9' in txt, f"横幅文本: {txt}"
+    assert '9.9.9' in txt and 'v0.9.14' in txt, f"横幅文本: {txt}"
     # 2b) 已是最新
     pg.evaluate("() => { window.__mockVer = { version: '0.9.7', url: '' }; }")
     pg.evaluate("() => window.__poeplan.checkUpdate(true)")
@@ -109,7 +106,7 @@ with sync_playwright() as p:
     t = pg.evaluate("() => document.getElementById('toast').textContent")
     assert '无法连接' in t or '检查更新失败' in t, f"失败提示: {t}"
     ver = pg.evaluate("() => window.__poeplan.APP_VERSION")
-    assert ver == '0.9.9', f"APP_VERSION: {ver}"
+    assert ver == '0.9.14', f"APP_VERSION: {ver}"
 
     assert not errs, f"页面报错: {errs[:3]}"
     print("UPD E2E PASS")

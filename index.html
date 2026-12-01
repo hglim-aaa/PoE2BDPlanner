@@ -8,12 +8,13 @@
 </head>
 <body>
   <header id="topbar">
-    <div class="brand">⚔ PoE2 BD 规划器 <span class="ver">v0.9.9 · 以游戏内宝石切割16图重建全宝石武器分类/等阶/精魂归属</span></div>
+    <div class="brand">⚔ PoE2 BD 规划器 <span class="ver">v0.9.14 · 珠宝词缀池前/后缀过滤按钮, 失落珠宝新增「将范围升级为极大型」(半径500→超大盘1500)</span></div>
     <div class="top-actions">
       <label>职业 <select id="classSel"></select></label>
       <label>升华 <select id="ascSel"><option value="">未选择</option></select></label>
       <button id="btnExport" class="btn">导出 .build</button>
       <button id="btnImport" class="btn">导入 .build</button>
+      <button id="langBtn" class="btn mini" title="简体/繁体名称切换 (技能/天赋/物品名, poe2db /tw 权威)">繁</button>
       <button id="btnCheckUpd" class="btn mini" title="检查 GitHub 上的新版本">⟳ 检查更新</button>
       <input type="file" id="fileInput" accept=".build,.json" hidden>
     </div>
@@ -45,10 +46,11 @@
         <h3>珠宝与范围圈</h3>
         <label class="fn-toggle"><input type="checkbox" id="fnToggle"> 显示所有「无根之源」范围圈 <span class="sub">(核心天赋为圆心, 半径1000)</span></label>
         <div class="panel-note">
-          右键点击<b>已分配</b>的珠宝孔可插入珠宝：<br>
-          💛 失落珠宝（小/中/大/超大 圆盘）<br>
-          💜 可控变形（极小~巨大 8 档环带，内圈无效）<br>
-          💙 力抗黑暗（固定中盘 半径1150，游戏内同款不可调）<br>
+          右键点击<b>已分配</b>的珠宝孔 → 添加珠宝：<br>
+          💎 传奇珠宝（英雄悲歌/不朽恨意选分支；力抗黑暗/泉井之心/渎灵选词缀；可控变形选环带；无根之源绑核心天赋）<br>
+          🔑 失落珠宝（红玉/翡翠/蓝玉/宝钻 各自专属词缀池，范围随「范围升级」词缀自动变化）<br>
+          ⭐ 稀有珠宝（普通珠宝词缀，无范围圈）<br>
+          传奇自带半径（英雄悲歌/不朽恨意 1500 等）自动画圈。<br>
           取消珠宝孔的分配点数会自动移除其珠宝。
         </div>
       </section>
@@ -131,6 +133,7 @@
         </div>
         <div id="pmGearEditor" class="pm-ge" hidden>
           <div class="pm-ge-head"><span id="pmGeTitle"></span>
+            <button id="pmGeBaseBtn" class="pm-op" title="基底/传奇装备参考 (点击传奇自动添加其授予技能)">基底</button>
             <button id="pmGeModBtn" class="pm-op" title="打开/关闭词缀参考 (点击词缀插入笔记)">词缀</button>
             <button id="pmGeClose" class="pm-op">✕</button></div>
           <textarea id="pmGeTxt" placeholder="目标基底 / 词条优先级…&#10;导出后游戏内悬停该装备栏蓝色图标可见"></textarea>
@@ -154,6 +157,23 @@
         <label>文件名 <input id="exName" type="text" placeholder="我的流派"></label>
         <div class="export-note">扩展名 .build 自动添加；同名会更新左栏方案名。</div>
         <button id="exConfirm" class="btn">导出</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="jewelNoteDlg" class="modal" hidden>
+    <div class="modal-box jwn-box">
+      <div class="modal-head"><span id="jwnTitle">珠宝规划</span><button id="jwnClose" class="btn mini">✕</button></div>
+      <div class="jwn-body">
+        <input id="jwnSearch" type="text" placeholder="搜索传奇珠宝 (如 悲歌 / Spectrum)…">
+        <div id="jwnGens"></div>
+        <div id="jwnUqList"></div>
+        <textarea id="jwnNoteTxt" placeholder="自定义词缀备注，如：&#10;生命上限提高 8% / 火焰抗性 +35% / 攻击速度提高 6%"></textarea>
+        <div class="jwn-tip">选中的传奇珠宝和备注会写入 .build，游戏内导入后悬停对应珠宝孔可见</div>
+        <div class="jwn-actions">
+          <button id="jwnClearUq" class="btn mini">清除词缀</button>
+          <button id="jwnSave" class="btn">保存</button>
+        </div>
       </div>
     </div>
   </div>

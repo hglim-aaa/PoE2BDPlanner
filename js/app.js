@@ -18,22 +18,28 @@ const SAVE_KEY = 'poe2plan_v5';
 
 /* 阶段默认结构 (0.5.5 战役); asc = 本阶段升华加点快照 (随阶段独立) */
 function defaultStages() {
+  /* 1.0 六章战役: A2 进图17 / A3 34 / A4 45 / A5(奥瑞亚) 54 / A6(阿兹莫里) 60, A6 ≤ 65 = 异界 T1; 终局 66 起 */
   return [
-    { name: '第一章', min: 1, max: 14, pts: 15, nodes: [], asc: [], mc: {} },
-    { name: '第二章', min: 15, max: 29, pts: 17, nodes: [], asc: [], mc: {} },
-    { name: '第三章', min: 30, max: 42, pts: 15, nodes: [], asc: [], mc: {} },
-    { name: '第四章', min: 43, max: 52, pts: 12, nodes: [], asc: [], mc: {} },
-    { name: '间章·终局前夕', min: 53, max: 59, pts: 15, nodes: [], asc: [], mc: {} },
-    { name: '终局', min: 60, max: 100, pts: 41, nodes: [], asc: [], mc: {} },
+    { name: '第一章', min: 1, max: 16, pts: 17, nodes: [], asc: [], mc: {} },
+    { name: '第二章', min: 17, max: 33, pts: 17, nodes: [], asc: [], mc: {} },
+    { name: '第三章', min: 34, max: 44, pts: 12, nodes: [], asc: [], mc: {} },
+    { name: '第四章', min: 45, max: 53, pts: 12, nodes: [], asc: [], mc: {} },
+    { name: '第五章', min: 54, max: 59, pts: 8, nodes: [], asc: [], mc: {} },
+    { name: '第六章', min: 60, max: 65, pts: 8, nodes: [], asc: [], mc: {} },
+    { name: '终局', min: 66, max: 100, pts: 41, nodes: [], asc: [], mc: {} },
   ];
 }
 /* 技能方案与天赋阶段完全独立, 各自维护等级区间 */
 function defaultSkillPlans() {
+  /* 1.0 六章战役: A2 进图17 / A3 34 / A4 45 / A5(奥瑞亚) 54 / A6(阿兹莫里) 60, A6 ≤ 65 = 异界 T1; 终局 66 起 */
   return [
-    { name: '第一章', min: 1, max: 14, gems: [] },
-    { name: '第二章', min: 15, max: 29, gems: [] },
-    { name: '第三章', min: 30, max: 42, gems: [] },
-    { name: '终局', min: 60, max: 100, gems: [] },
+    { name: '第一章', min: 1, max: 16, gems: [] },
+    { name: '第二章', min: 17, max: 33, gems: [] },
+    { name: '第三章', min: 34, max: 44, gems: [] },
+    { name: '第四章', min: 45, max: 53, gems: [] },
+    { name: '第五章', min: 54, max: 59, gems: [] },
+    { name: '第六章', min: 60, max: 65, gems: [] },
+    { name: '终局', min: 66, max: 100, gems: [] },
   ];
 }
 /* 等级区间归一化 + 后续阶段自动衔接 (min = 上一阶段 max + 1) */
@@ -68,6 +74,7 @@ function freshState() {
     fnOn: false,         // 无根之源范围圈总开关
     gearSchemes: defaultGearSchemes(),   // 装备方案: [{name,min,max,slots:{Helm1:'词条笔记…'}}]
     gearActive: 0,
+    lang: 'sc',          // 'sc'=简体 | 'tc'=繁体 (技能/天赋/物品名, poe2db /tw 权威)
   };
 }
 
@@ -96,12 +103,13 @@ const MUTA_NAMES = ['极小', '小', '中小', '中', '中大', '大', '极大',
 const JEWEL_TYPES = {
   lost: { label: '💛 失落珠宝', col: '#f0c060', fill: 'rgba(240,192,96,.13)', disc: true },
   muta: { label: '💜 可控变形', col: '#c26df0', fill: 'rgba(194,109,240,.14)', disc: false },
-  dark: { label: '💙 力抗黑暗', col: '#6db9f0', fill: 'rgba(109,185,240,.13)', disc: true, fixed: '中盘 (半径1150)' },  // 游戏内固定中盘, 不可调
+  dark: { label: '💙 力抗黑暗', col: '#6db9f0', fill: 'rgba(109,185,240,.13)', disc: true, fixed: '小盘 (半径1000)' },  // 官方 base radius 1000, 不可调
+  fn:   { label: '💚 无根之源', col: '#7ee0a2', fill: 'rgba(126,224,162,.11)', disc: true, fixed: '小盘 (半径1000)', center: 'keystone' },  // 圆心=绑定核心天赋
 };
 const FN_R = 1000;   // 无根之源: 固定小盘, 圆心在绑定的核心天赋上
 
 /* ---------- 更新自检 ---------- */
-const APP_VERSION = '0.9.9';
+const APP_VERSION = '0.9.14';
 /* 更新源: jsdelivr CDN 国内可达优先, raw.githubusercontent 兜底 */
 const UPD_SOURCES = [
   'https://cdn.jsdelivr.net/gh/hglim-aaa/PoE2BDPlanner@main/version.json',
@@ -505,14 +513,71 @@ function jewelAllocated(pid) {
   return false;
 }
 
+/* ---------- 珠宝孔右键菜单: 分层 (添加珠宝 → 传奇/失落/稀有 → 子级选择) ---------- */
+let jmState = { pid: null, level: 'root', uq: null };   // root | uniques | lost | branches | muta
+function jwEnsure(pid) { return S.jewels[pid] || (S.jewels[pid] = { t: '', s: 0 }); }
+function uqInfo(slug) { return (JEWELS && JEWELS.uniques_info) ? JEWELS.uniques_info[slug] : null; }
+function uqRadius(slug) { const u = uqInfo(slug); return u && u.radius ? u.radius : null; }
+function uqName(slug, tc) {
+  if (!JEWELS) return slug;
+  if (slug === 'From_Nothing') { const fn = JEWELS.from_nothing || {}; return (tc && fn.ntw) ? fn.ntw : (fn.n || slug); }
+  const u = JEWELS.uniques.find(x => x.s === slug);
+  return u ? ((tc && u.ntw) ? u.ntw : u.n) : slug;
+}
+function uqPool(slug) {
+  const u = uqInfo(slug);
+  if (u && u.upools) { const k = Object.keys(u.upools)[0]; if (k) return u.upools[k]; }
+  return null;
+}
+function fmtMod(row, tc) {
+  const arr = (tc && row.d_tw) ? row.d_tw : (row.d || []);
+  return arr.join(' / ');
+}
+function affText(a, tc) {   // a={src, i} → 词缀全文
+  if (!JEWELS) return '';
+  let row = null;
+  if (a.src === 'mods') row = JEWELS.mods && JEWELS.mods[a.i];
+  else if (a.src === 'lost_mods') row = JEWELS.lost_mods && JEWELS.lost_mods[a.i];
+  else if (a.src && a.src.startsWith('lost_')) {   // 失落珠宝基底专属池
+    const lb = (JEWELS.lost_bases || []).find(x => x.key === a.src.slice(5));
+    row = lb && lb.rows[a.i];
+  }
+  else { const rows = uqPool(a.src); row = rows && rows[a.i]; }
+  return row ? fmtMod(row, tc) : '';
+}
+function lostSizeIdx(jw) {   // 失落珠宝: 范围由所选「范围升级」词缀推导 (1000 / +150中 / +300大 / +500超大)
+  let rad = 0;
+  const lb = (JEWELS.lost_bases || []).find(x => x.key === jw.base);
+  for (const a of (jw.affs || [])) {
+    if (!lb || a.src !== 'lost_' + jw.base) continue;
+    const row = lb.rows[a.i];
+    if (row && row.rad > rad) rad = row.rad;
+  }
+  return rad >= 500 ? 3 : rad >= 300 ? 2 : rad >= 150 ? 1 : 0;   // JEWEL_DISC 下标: 小/中/大/超大
+}
+function branchOf(slug, key, tc) {
+  const u = uqInfo(slug);
+  const b = u && u.branches && u.branches.find(x => x.key === key);
+  return b ? ((tc && b.ntw) ? b.ntw : b.n) : key;
+}
+
 function openJewelMenu(pid, ev) {
-  const menu = $('jewelMenu');
   if (!jewelAllocated(pid)) { toast('先给珠宝孔分配点数，才能插入珠宝', 'err'); return; }
+  jmState = { pid, level: 'root', uq: null };
+  renderJewelMenu();
+  const menu = $('jewelMenu');
+  menu.hidden = false;
+  const mw = menu.offsetWidth, mh = menu.offsetHeight;
+  const px = Math.min(ev.clientX, window.innerWidth - mw - 12);
+  const py = Math.min(ev.clientY, window.innerHeight - mh - 12);
+  menu.style.left = Math.max(8, px) + 'px';
+  menu.style.top = Math.max(8, py) + 'px';
+}
+function renderJewelMenu() {
+  const menu = $('jewelMenu');
   menu.innerHTML = '';
-  const title = document.createElement('div');
-  title.className = 'jm-title';
-  title.textContent = '珠宝孔 ' + pid + ' — 选择插入的珠宝';
-  menu.appendChild(title);
+  const pid = jmState.pid, level = jmState.level;
+  const tc = S.lang === 'tc';
   const cur = S.jewels[pid];
   const addBtn = (text, cls, fn) => {
     const b = document.createElement('button');
@@ -521,57 +586,288 @@ function openJewelMenu(pid, ev) {
     b.addEventListener('click', () => { fn(); });
     menu.appendChild(b);
   };
-  for (const [tk, def] of Object.entries(JEWEL_TYPES)) {
-    const head = document.createElement('button');
-    head.className = 'jm-head';
-    head.textContent = def.label;
-    menu.appendChild(head);
-    if (def.disc) {
-      if (def.fixed) {   // 固定范围珠宝 (力抗黑暗): 只有一个插入选项
-        const on = cur && cur.t === tk;
-        addBtn(`　固定${def.fixed}${on ? ' ✓' : ''}`, on ? 'jm-on' : '', () => {
-          S.jewels[pid] = { t: tk, s: 1 };
-          closeJewelMenu(); rebuildJewels(); save();
-          toast(`已插入${def.label.replace(/^\S+\s/, '')}：${def.fixed}`);
-        });
-      } else JEWEL_DISC.forEach((r, i) => {
-        const on = cur && cur.t === tk && cur.s === i;
-        addBtn(`　半径 ${r}（${JEWEL_DISC_NAMES[i]}盘）${on ? ' ✓' : ''}`, on ? 'jm-on' : '', () => {
-          S.jewels[pid] = { t: tk, s: i };
-          closeJewelMenu(); rebuildJewels(); save();
-          toast(`已插入${def.label.replace(/^\S+\s/, '')}：${JEWEL_DISC_NAMES[i]}盘 (半径${r})`);
-        });
-      });
-    } else {
-      MUTA_RINGS.forEach(([ri, ro], i) => {
-        const on = cur && cur.t === tk && cur.s === i;
-        addBtn(`　${MUTA_NAMES[i]}环带 ${ri}–${ro}${on ? ' ✓' : ''}`, on ? 'jm-on' : '', () => {
-          S.jewels[pid] = { t: tk, s: i };
-          closeJewelMenu(); rebuildJewels(); save();
-          toast(`已插入可控变形：${MUTA_NAMES[i]}环带 (${ri}–${ro})，内圈无效`);
-        });
+  const addHead = t => {
+    const h = document.createElement('button');
+    h.className = 'jm-head';
+    h.textContent = t;
+    menu.appendChild(h);
+  };
+  const back = lv => addBtn('‹ 返回', '', () => { jmState.level = lv; renderJewelMenu(); });
+  const pickAndClose = msg => { rebuildJewels(); save(); closeJewelMenu(); if (msg) toast(msg); };
+
+  if (level === 'root') {
+    addHead('珠宝孔 ' + pid + ' — 添加珠宝');
+    addBtn('💎 传奇珠宝' + (cur && cur.uq ? ' ✓' : ''), cur && cur.uq ? 'jm-on' : '', async () => {
+      if (!await ensureJewels()) { toast('珠宝数据加载失败 (data/jewels_cn.js 缺失)', 'err'); return; }
+      jmState.level = 'uniques'; renderJewelMenu();
+    });
+    addBtn('🔑 失落珠宝' + (cur && cur.t === 'lost' ? ' ✓' : ''), cur && cur.t === 'lost' ? 'jm-on' : '', async () => {
+      if (!await ensureJewels()) { toast('珠宝数据加载失败 (data/jewels_cn.js 缺失)', 'err'); return; }
+      jmState.level = 'lost'; renderJewelMenu();
+    });
+    addBtn('⭐ 稀有珠宝' + (cur && !cur.t && !cur.uq && cur.affs && cur.affs.length ? ' ✓' : ''), '', async () => {
+      if (!await ensureJewels()) { toast('珠宝数据加载失败 (data/jewels_cn.js 缺失)', 'err'); return; }
+      const jw = jwEnsure(pid);
+      delete jw.uq; delete jw.uqv; delete jw.fnk; jw.t = ''; jw.affs = [];   // 稀有珠宝: 无范围圈, 重选词缀
+      closeJewelMenu();
+      openJewelPool(pid, 'mods');
+    });
+    addBtn('✏️ 自由备注…' + (cur && cur.note ? ' ✓' : ''), cur && cur.note ? 'jm-on' : '', () => { closeJewelMenu(); openJewelNote(pid); });
+    if (cur) addBtn('✕ 移除珠宝', 'jm-remove', () => {
+      delete S.jewels[pid];
+      pickAndClose('已移除珠宝');
+    });
+  }
+  else if (level === 'uniques') {
+    addHead('传奇珠宝 — 选择');
+    back('root');
+    for (const u of JEWELS.uniques) {
+      const nm = (tc && u.ntw) ? u.ntw : u.n;
+      const on = cur && cur.uq === u.s;
+      addBtn(`${nm} · ${u.tl || ''}${on ? ' ✓' : ''}`, on ? 'jm-on' : '', () => pickUnique(pid, u));
+    }
+    const fn = JEWELS.from_nothing || {};
+    const fnm = (tc && fn.ntw) ? fn.ntw : (fn.n || '无根之源');
+    const onF = cur && cur.uq === 'From_Nothing';
+    addBtn(`💚 ${fnm} · 宝钻${onF ? ' ✓' : ''}`, onF ? 'jm-on' : '', async () => {
+      if (!await ensureJewels()) { toast('珠宝数据加载失败', 'err'); return; }
+      const jw = jwEnsure(pid);
+      jw.uq = 'From_Nothing'; jw.t = 'fn'; jw.s = 0;
+      delete jw.uqv; jw.affs = [];
+      closeJewelMenu();
+      openJewelKs(pid);
+    });
+  }
+  else if (level === 'branches') {
+    const slug = jmState.uq;
+    const info = uqInfo(slug);
+    addHead(`传奇珠宝: ${uqName(slug, tc)} — 选择分支`);
+    back('uniques');
+    let grp = '';
+    for (const b of (info && info.branches) || []) {
+      if (b.grp !== grp) { grp = b.grp; addHead(grp); }
+      const on = cur && cur.uq === slug && cur.uqv === b.key;
+      addBtn(`${b.key}: ${(tc && b.ntw) ? b.ntw : b.n}${on ? ' ✓' : ''}`, on ? 'jm-on' : '', () => {
+        const jw = jwEnsure(pid);
+        jw.uq = slug; jw.uqv = b.key;
+        delete jw.fnk; jw.affs = []; jw.t = ''; jw.s = 0;
+        pickAndClose(`已插入: ${uqName(slug, tc)} · ${branchOf(slug, b.key, tc)} (半径${uqRadius(slug)}圈)`);
       });
     }
   }
-  if (cur) {
-    addBtn('✕ 移除珠宝', 'jm-remove', () => {
-      delete S.jewels[pid];
-      closeJewelMenu(); rebuildJewels(); save();
-      toast('已移除珠宝');
+  else if (level === 'muta') {
+    addHead('可控变形 — 选择环带');
+    back('uniques');
+    MUTA_RINGS.forEach(([ri, ro], i) => {
+      const on = cur && cur.t === 'muta' && cur.s === i;
+      addBtn(`　${MUTA_NAMES[i]}环带 ${ri}–${ro}${on ? ' ✓' : ''}`, on ? 'jm-on' : '', () => {
+        const jw = jwEnsure(pid);
+        jw.t = 'muta'; jw.s = i; delete jw.uqv;
+        pickAndClose(`已插入可控变形：${MUTA_NAMES[i]}环带 (${ri}–${ro})，内圈无效`);
+      });
     });
   }
+  else if (level === 'lost') {
+    addHead('失落珠宝 — 选择基底');
+    back('root');
+    for (const lb of (JEWELS.lost_bases || [])) {
+      const nm = (tc && lb.ntw) ? lb.ntw : lb.n;
+      const on = cur && cur.t === 'lost' && cur.base === lb.key;
+      addBtn(`${nm} · ${lb.rows.length}条词缀${on ? ' ✓' : ''}`, on ? 'jm-on' : '', () => {
+        const jw = jwEnsure(pid);
+        jw.t = 'lost'; jw.s = 0; jw.base = lb.key; jw.affs = [];
+        delete jw.uq; delete jw.uqv; delete jw.fnk;
+        closeJewelMenu();
+        openJewelPool(pid, 'lost_' + lb.key);   // 该基底专属词缀池
+      });
+    }
+  }
   menu.hidden = false;
-  const mw = menu.offsetWidth, mh = menu.offsetHeight;
-  const px = Math.min(ev.clientX, window.innerWidth - mw - 12);
-  const py = Math.min(ev.clientY, window.innerHeight - mh - 12);
-  menu.style.left = Math.max(8, px) + 'px';
-  menu.style.top = Math.max(8, py) + 'px';
+}
+async function pickUnique(pid, u) {
+  if (!await ensureJewels()) { toast('珠宝数据加载失败 (data/jewels_cn.js 缺失)', 'err'); return; }
+  const jw = jwEnsure(pid);
+  if (jw.uq !== u.s) { jw.uq = u.s; delete jw.uqv; delete jw.fnk; jw.affs = []; jw.t = ''; jw.s = 0; }
+  if (u.s === 'Heroic_Tragedy' || u.s === 'Undying_Hate') { jmState.level = 'branches'; jmState.uq = u.s; renderJewelMenu(); return; }
+  if (u.s === 'Controlled_Metamorphosis') { jw.t = 'muta'; jmState.level = 'muta'; renderJewelMenu(); return; }
+  if (u.s === 'Against_the_Darkness') { jw.t = 'dark'; jw.s = 0; rebuildJewels(); save(); closeJewelMenu(); openJewelPool(pid, 'Against_the_Darkness'); return; }
+  if (u.s === 'Heart_of_the_Well') { rebuildJewels(); save(); closeJewelMenu(); openJewelPool(pid, 'Heart_of_the_Well'); return; }
+  if (u.s === 'Flesh_Crucible') { rebuildJewels(); save(); closeJewelMenu(); openJewelPool(pid, 'Flesh_Crucible'); return; }
+  rebuildJewels(); save(); closeJewelMenu();
+  toast(`已插入传奇珠宝: ${uqName(u.s, S.lang === 'tc')}${uqRadius(u.s) ? ` (半径${uqRadius(u.s)}圈)` : ''}`);
 }
 function closeJewelMenu() { $('jewelMenu').hidden = true; }
-document.addEventListener('click', ev => {
-  if (!ev.target.closest || !ev.target.closest('#jewelMenu')) closeJewelMenu();
+
+/* ---------- 珠宝规划弹窗: 词缀池多选 / 无根之源核心选择 / 自由备注 (导出 additional_text, 游戏内悬停可见) ---------- */
+let jwn = { pid: null, mode: null, src: null, gen: null };   // mode: 'note' | 'pool' | 'ks'; gen: null|'前缀'|'后缀'
+async function openJewelNote(pid) {
+  if (!await ensureJewels()) { toast('珠宝数据加载失败 (data/jewels_cn.js 缺失)', 'err'); return; }
+  jwn = { pid, mode: 'note', src: null, gen: null };
+  $('jwnTitle').textContent = `珠宝孔 ${pid} — 自由备注`;
+  $('jwnSearch').value = '';
+  $('jwnSearch').style.display = 'none';
+  $('jwnNoteTxt').value = (S.jewels[pid] && S.jewels[pid].note) || '';
+  renderJwnList('');
+  $('jewelNoteDlg').hidden = false;
+  $('jwnNoteTxt').focus();
+}
+async function openJewelPool(pid, src) {   // src: 'mods' | 'lost_<key>' | 传奇slug
+  if (!await ensureJewels()) { toast('珠宝数据加载失败 (data/jewels_cn.js 缺失)', 'err'); return; }
+  jwn = { pid, mode: 'pool', src, gen: null };
+  const tc = S.lang === 'tc';
+  let srcName;
+  if (src === 'mods') srcName = '珠宝词缀';
+  else if (src.startsWith('lost_')) {
+    const lb = (JEWELS.lost_bases || []).find(x => x.key === src.slice(5)) || { n: src };
+    srcName = (tc && lb.ntw) ? lb.ntw : lb.n;
+  }
+  else srcName = uqName(src, tc);
+  $('jwnTitle').textContent = `珠宝孔 ${pid} — ${srcName}词缀选择`;
+  $('jwnSearch').value = '';
+  $('jwnSearch').style.display = '';
+  $('jwnNoteTxt').value = (S.jewels[pid] && S.jewels[pid].note) || '';
+  renderJwnList('');
+  $('jewelNoteDlg').hidden = false;
+  $('jwnSearch').focus();
+}
+async function openJewelKs(pid) {   // 无根之源: 选绑定的核心天赋
+  jwn = { pid, mode: 'ks', src: null, gen: null };
+  $('jwnTitle').textContent = `珠宝孔 ${pid} — 无根之源: 选择核心天赋`;
+  $('jwnSearch').value = '';
+  $('jwnSearch').style.display = '';
+  $('jwnNoteTxt').value = (S.jewels[pid] && S.jewels[pid].note) || '';
+  renderJwnList('');
+  $('jewelNoteDlg').hidden = false;
+  $('jwnSearch').focus();
+}
+function renderJwnList(kw) {
+  const el = $('jwnUqList');
+  el.innerHTML = '';
+  $('jwnGens').style.display = 'none'; $('jwnGens').innerHTML = '';   // 词缀池分支再按需显示
+  if (!JEWELS) return;
+  const tc = S.lang === 'tc';
+  const k = (kw || '').trim().toLowerCase();
+  const cur = S.jewels[jwn.pid] || {};
+  if (jwn.mode === 'note') { el.style.display = 'none'; return; }
+  el.style.display = '';
+  if (jwn.mode === 'pool') {
+    let rows;
+    if (jwn.src === 'mods') rows = JEWELS.mods || [];
+    else if (jwn.src.startsWith('lost_')) {
+      const lb = (JEWELS.lost_bases || []).find(x => x.key === jwn.src.slice(5));
+      rows = (lb && lb.rows) || [];
+    }
+    else rows = uqPool(jwn.src) || [];
+    const affs = cur.affs || [];
+    const hit = (r) => {
+      if (!k) return true;
+      const texts = [(r.d || []).join(' '), (r.d_tw || []).join(' '), r.n || ''].join(' ').toLowerCase();
+      return texts.includes(k);
+    };
+    // 前/后缀过滤按钮 (与装备词缀面板一致): 池内同时存在前缀和后缀时才显示
+    const gensBar = $('jwnGens');
+    const gensPresent = new Set();
+    rows.forEach(r => { if (r.ps) gensPresent.add(r.ps); });
+    if (jwn.gen && !gensPresent.has(jwn.gen)) jwn.gen = null;
+    if (gensPresent.size >= 2) {
+      gensBar.style.display = '';
+      gensBar.innerHTML = ['全部', '前缀', '后缀']
+        .filter(g => g === '全部' || gensPresent.has(g))
+        .map(g => {
+          const label = (tc && g === '前缀') ? '前綴' : (tc && g === '后缀') ? '後綴' : g;
+          return `<span class="pm-mod-kind${(jwn.gen || null) === (g === '全部' ? null : g) ? ' on' : ''}" data-g="${g}">${label}</span>`;
+        }).join('');
+      gensBar.querySelectorAll('.pm-mod-kind').forEach(el => {
+        el.addEventListener('click', () => {
+          const g = el.dataset.g;
+          jwn.gen = (g === '全部' || jwn.gen === g) ? null : g;
+          renderJwnList($('jwnSearch').value);
+        });
+      });
+    } else gensBar.style.display = 'none', gensBar.innerHTML = '';
+    // 按前缀/后缀分组显示 (affs 存原数组下标 i, 分组只影响渲染)
+    const psLabel = ps => {
+      if (ps === '前缀') return tc ? '前綴 · Prefix' : '前缀 · Prefix';
+      if (ps === '后缀') return tc ? '後綴 · Suffix' : '后缀 · Suffix';
+      return ps || '';
+    };
+    let lastPs = null;
+    rows.forEach((r, i) => {
+      if (!hit(r)) return;
+      if (jwn.gen && (r.ps || '') !== jwn.gen) return;
+      if ((r.ps || '') !== lastPs) {
+        lastPs = r.ps || '';
+        if (lastPs) {
+          const gh = document.createElement('div');
+          gh.className = 'jwn-grp';
+          gh.textContent = psLabel(lastPs);
+          el.appendChild(gh);
+        }
+      }
+      const on = affs.some(a => a.src === jwn.src && a.i === i);
+      const row = document.createElement('div');
+      row.className = 'jwn-uq' + (on ? ' jwn-on' : '');
+      row.innerHTML = `<div class="jwn-uq-mods">${esc(fmtMod(r, tc))}</div>`;
+      row.addEventListener('click', () => {
+        const jw = jwEnsure(jwn.pid);
+        jw.affs = jw.affs || [];
+        const ai = jw.affs.findIndex(a => a.src === jwn.src && a.i === i);
+        if (ai >= 0) jw.affs.splice(ai, 1);
+        else jw.affs.push({ src: jwn.src, i });
+        renderJwnList($('jwnSearch').value);
+      });
+      el.appendChild(row);
+    });
+  } else if (jwn.mode === 'ks') {
+    for (const [kpid, n] of Object.entries(NODES())) {
+      if (!n.k) continue;
+      if (k && !(n.n || '').toLowerCase().includes(k)) continue;
+      const on = cur.fnk === kpid;
+      const row = document.createElement('div');
+      row.className = 'jwn-uq' + (on ? ' jwn-on' : '');
+      row.innerHTML = `<div><span class="jwn-uq-name">${esc(n.n)}</span></div>`;
+      row.addEventListener('click', () => {
+        const jw = jwEnsure(jwn.pid);
+        if (jw.fnk === kpid) delete jw.fnk;
+        else jw.fnk = kpid;
+        rebuildJewels(); save();
+        renderJwnList($('jwnSearch').value);
+      });
+      el.appendChild(row);
+    }
+  }
+  if (!el.children.length) el.innerHTML = '<div class="pm-mod-empty">无匹配项</div>';
+}
+$('jwnSearch').addEventListener('input', () => renderJwnList($('jwnSearch').value));
+$('jwnClose').addEventListener('click', () => { $('jewelNoteDlg').hidden = true; jwn = { pid: null, mode: null, src: null, gen: null }; });
+$('jewelNoteDlg').addEventListener('click', ev => { if (ev.target === $('jewelNoteDlg')) { $('jewelNoteDlg').hidden = true; jwn = { pid: null, mode: null, src: null, gen: null }; } });
+$('jwnClearUq').addEventListener('click', () => {
+  if (jwn.pid && S.jewels[jwn.pid] && jwn.mode === 'pool') {
+    S.jewels[jwn.pid].affs = [];
+    renderJwnList($('jwnSearch').value);
+  }
 });
-document.addEventListener('contextmenu', ev => { if (!ev.target.closest || !ev.target.closest('#jewelMenu')) closeJewelMenu(); });
+$('jwnSave').addEventListener('click', () => {
+  if (!jwn.pid) return;
+  const jw = S.jewels[jwn.pid] || (S.jewels[jwn.pid] = { t: '', s: 0 });
+  const note = $('jwnNoteTxt').value.trim();
+  if (note) jw.note = note; else delete jw.note;
+  if (jw.affs && !jw.affs.length) delete jw.affs;
+  const empty = !jw.t && !jw.uq && !jw.note && !(jw.affs && jw.affs.length);
+  if (empty) delete S.jewels[jwn.pid];   // 全空 → 不留占位
+  $('jewelNoteDlg').hidden = true; jwn = { pid: null, mode: null, src: null, gen: null };
+  rebuildJewels(); save();
+  toast(empty ? '已清空珠宝规划' : '珠宝规划已保存，导出后游戏内悬停可见');
+});
+
+/* 点外部关闭珠宝菜单: 用 mousedown 而非 click —— 子级按钮点击会同步重渲染 innerHTML,
+   导致按钮脱离 DOM, click 冒泡到 document 时 closest('#jewelMenu') 失效误关菜单 (v0.9.13 bug) */
+function outsideJewelMenu(ev) {
+  if (!ev.target || ev.target.isConnected === false) return;   // 重渲染后残留的旧事件目标, 不误关
+  if (!ev.target.closest || !ev.target.closest('#jewelMenu')) closeJewelMenu();
+}
+document.addEventListener('mousedown', outsideJewelMenu);
+document.addEventListener('contextmenu', outsideJewelMenu);
 
 function svgEl(tag, attrs) {
   const el = document.createElementNS(SVG_NS, tag);
@@ -597,23 +893,42 @@ function rebuildJewels() {
   for (const [pid, jw] of Object.entries(S.jewels || {})) {
     const n = NODES()[pid];
     if (!n || !alloc.has(pid)) continue;   // 孔位已退点 → 圈不显示
-    const def = JEWEL_TYPES[jw.t];
-    if (!def) continue;
-    if (def.disc) {
-      const r = def.fixed ? JEWEL_DISC[1] : JEWEL_DISC[clamp(jw.s, 0, JEWEL_DISC.length - 1)];
-      gJewels.appendChild(svgEl('circle', {
-        cx: n.x, cy: n.y, r, fill: def.fill, stroke: def.col, 'stroke-opacity': .6,
+    if (jw.t === 'fn') {   // 无根之源: 圆心在绑定的核心天赋上
+      const kn = jw.fnk && NODES()[jw.fnk];
+      if (kn) gJewels.appendChild(svgEl('circle', {
+        cx: kn.x, cy: kn.y, r: FN_R, fill: 'rgba(126,224,162,.11)',
+        stroke: '#7ee0a2', 'stroke-opacity': .6,
         'stroke-width': 2.5, 'vector-effect': 'non-scaling-stroke',
       }));
-    } else {
-      const [ri, ro] = MUTA_RINGS[clamp(jw.s, 0, MUTA_RINGS.length - 1)];
-      // 环带: 内外双圈 evenodd 填充 (内圈死区)
-      const d = `M ${n.x - ro} ${n.y} A ${ro} ${ro} 0 1 0 ${n.x + ro} ${n.y} A ${ro} ${ro} 0 1 0 ${n.x - ro} ${n.y} Z ` +
-        `M ${n.x - ri} ${n.y} A ${ri} ${ri} 0 1 1 ${n.x + ri} ${n.y} A ${ri} ${ri} 0 1 1 ${n.x - ri} ${n.y} Z`;
-      gJewels.appendChild(svgEl('path', { d, 'fill-rule': 'evenodd', fill: def.fill, stroke: 'none' }));
-      gJewels.appendChild(svgEl('circle', { cx: n.x, cy: n.y, r: ro, fill: 'none', stroke: def.col, 'stroke-opacity': .6, 'stroke-width': 2.5, 'vector-effect': 'non-scaling-stroke' }));
-      gJewels.appendChild(svgEl('circle', { cx: n.x, cy: n.y, r: ri, fill: 'none', stroke: def.col, 'stroke-opacity': .5, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'stroke-dasharray': '8 6' }));
+      continue;
     }
+    const def = JEWEL_TYPES[jw.t];
+    if (def) {
+      if (def.disc) {
+        const idx = (jw.t === 'lost' && JEWELS) ? lostSizeIdx(jw) : clamp(jw.s, 0, JEWEL_DISC.length - 1);
+        const r = def.fixed ? JEWEL_DISC[0] : JEWEL_DISC[idx];
+        gJewels.appendChild(svgEl('circle', {
+          cx: n.x, cy: n.y, r, fill: def.fill, stroke: def.col, 'stroke-opacity': .6,
+          'stroke-width': 2.5, 'vector-effect': 'non-scaling-stroke',
+        }));
+      } else {
+        const [ri, ro] = MUTA_RINGS[clamp(jw.s, 0, MUTA_RINGS.length - 1)];
+        // 环带: 内外双圈 evenodd 填充 (内圈死区)
+        const d = `M ${n.x - ro} ${n.y} A ${ro} ${ro} 0 1 0 ${n.x + ro} ${n.y} A ${ro} ${ro} 0 1 0 ${n.x - ro} ${n.y} Z ` +
+          `M ${n.x - ri} ${n.y} A ${ri} ${ri} 0 1 1 ${n.x + ri} ${n.y} A ${ri} ${ri} 0 1 1 ${n.x - ri} ${n.y} Z`;
+        gJewels.appendChild(svgEl('path', { d, 'fill-rule': 'evenodd', fill: def.fill, stroke: 'none' }));
+        gJewels.appendChild(svgEl('circle', { cx: n.x, cy: n.y, r: ro, fill: 'none', stroke: def.col, 'stroke-opacity': .6, 'stroke-width': 2.5, 'vector-effect': 'non-scaling-stroke' }));
+        gJewels.appendChild(svgEl('circle', { cx: n.x, cy: n.y, r: ri, fill: 'none', stroke: def.col, 'stroke-opacity': .5, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke', 'stroke-dasharray': '8 6' }));
+      }
+      continue;
+    }
+    // 传奇珠宝自带半径 (英雄悲歌/不朽之恨 1500 等): 金圈
+    const r = jw.uq ? uqRadius(jw.uq) : null;
+    if (r) gJewels.appendChild(svgEl('circle', {
+      cx: n.x, cy: n.y, r, fill: 'rgba(232,180,90,.12)',
+      stroke: '#e8b45a', 'stroke-opacity': .6,
+      'stroke-width': 2.5, 'vector-effect': 'non-scaling-stroke',
+    }));
   }
 }
 
@@ -2031,7 +2346,7 @@ function openGearEditor(sid, label, slotEl) {
   geSlot = { sid, label, slotEl };
   const gs = curGS();
   $('pmGearEditor').hidden = false;
-  $('pmModPanel').hidden = true;
+  hideRefPanel();
   $('pmGeTitle').textContent = `${label} · 「${gs.name}」 Lv.${gs.min}-${gs.max}`;
   $('pmGeTxt').value = gs.slots[sid] || '';
   $('pmGeTxt').focus();
@@ -2042,7 +2357,7 @@ $('pmGeTxt').addEventListener('input', () => {
   geSlot.slotEl.classList.toggle('filled', !!$('pmGeTxt').value.trim());
 });
 $('pmGeTxt').addEventListener('change', () => { save(); renderPmDoll(); });
-$('pmGeClose').addEventListener('click', () => { $('pmGearEditor').hidden = true; $('pmModPanel').hidden = true; geSlot = null; save(); });
+$('pmGeClose').addEventListener('click', () => { $('pmGearEditor').hidden = true; hideRefPanel(); geSlot = null; save(); });
 
 /* --- 词缀参考 (编年史数据 data/mods_cn.json / mods_cn.js, 点击词缀插入笔记) ---
    层级: 槽位类别 → 分类(武器类型等) → 前缀/后缀 → 具体词缀档位表 */
@@ -2064,7 +2379,9 @@ const MOD_GEN_META = [
   [1, '前缀', 'pfx'], [2, '后缀', 'sfx'], [0, '通用', 'hyb'],
 ];
 let MODS = null;   // null=未加载, false=加载失败, object=数据
-let pmMod = { kind: 'helm', cat: null, gen: null, fam: null, kw: '', tier: {} };   // tier: 词缀key → 当前选中阶索引
+let BASES = null;  // 基底/传奇装备数据 (poe2db Items 各分类页, fetch_bases.py 产出)
+let pmMod = { mode: 'mod', kind: 'helm', cat: null, gen: null, fam: null, kw: '', tier: {} };   // tier: 词缀key → 当前选中阶索引
+const pmBase = { kind: 'helm', cat: null, kw: '' };
 
 async function ensureMods() {
   if (MODS !== null) return !!MODS;
@@ -2078,9 +2395,74 @@ async function ensureMods() {
   }
   return !!MODS;
 }
+async function ensureBases() {
+  if (BASES !== null) return !!BASES;
+  try {
+    BASES = await fetch('data/bases_cn.json').then(r => r.json());
+  } catch (e) {
+    try {
+      await loadScript('data/bases_cn.js');
+      BASES = window.__POE2_BASES || false;
+    } catch (e2) { BASES = false; }
+  }
+  if (BASES && S && S.lang === 'tc') applyLang();   // 繁体模式下补换基底/传奇名
+  return !!BASES;
+}
+
+/* ---------- 珠宝数据 (poe2db /cn/Jewels: 传奇15 + 基底9 + 词缀193) ---------- */
+let JEWELS = null;   // null=未加载, false=加载失败, {uniques,bases,mods}
+async function ensureJewels() {
+  if (JEWELS !== null) return !!JEWELS;
+  try {
+    JEWELS = await fetch('data/jewels_cn.json').then(r => r.json());
+  } catch (e) {
+    try {
+      await loadScript('data/jewels_cn.js');
+      JEWELS = window.__POE2_JEWELS || false;
+    } catch (e2) { JEWELS = false; }
+  }
+  return !!JEWELS;
+}
 function modKindOf(sid) {
   const ks = SLOT_MOD_KINDS[sid] || ['helm'];
-  return ks.filter(k => MODS && MODS.slots[k]);
+  return ks.filter(k => (MODS && MODS.slots[k]) || (BASES && BASES.slots[k]));
+}
+function hideRefPanel() {
+  const panel = $('pmModPanel');
+  if (!panel.hidden) panel.hidden = true;
+  $('pmGeModBtn').classList.remove('on');
+  $('pmGeBaseBtn').classList.remove('on');
+}
+/* 在装备笔记光标处插入一行文本 (词缀 / 基底 / 传奇通用) */
+function pmInsertNote(txt) {
+  const ta = $('pmGeTxt');
+  const v = ta.value;
+  const pos = ta.selectionStart === undefined ? v.length : ta.selectionStart;
+  const ins = (v && !v.endsWith('\n') ? '\n' : '') + txt;
+  ta.value = v.slice(0, pos) + ins + v.slice(pos);
+  ta.dispatchEvent(new Event('input'));
+}
+/* 传奇/基底授予的技能 → 自动加入对应装备等级区间的技能方案 */
+function autoAddGearGrants(it) {
+  if (!it || !Array.isArray(it.grant) || !it.grant.length) return;
+  const gs = curGS();
+  let pi = -1;
+  for (let i = 0; i < S.skillPlans.length; i++) {
+    if (S.skillPlans[i].min <= gs.min && gs.min <= S.skillPlans[i].max) { pi = i; break; }
+  }
+  if (pi < 0) for (let i = 0; i < S.skillPlans.length; i++) if (S.skillPlans[i].min <= gs.min) pi = i;
+  if (pi < 0) pi = 0;
+  const sp = S.skillPlans[pi] || (S.skillPlans[pi] = { name: '技能方案', min: 1, max: 100, gems: [] });
+  if (!sp.gems) sp.gems = [];
+  const added = [];
+  for (const k of it.grant) {
+    if (!GEMS[k] || /\[DNT/i.test(GEMS[k].n)) continue;
+    if (!sp.gems.some(x => x.id === k)) { sp.gems.push({ id: k, sup: [] }); added.push(GEMS[k].n); }
+  }
+  if (added.length) {
+    toast(`「${it.n}」的授予技能 ${added.join('、')} 已加入技能方案「${sp.name}」`);
+    if (PM.open) renderPlanModal();
+  }
 }
 function renderPmMods() {
   const list = $('pmModList');
@@ -2176,12 +2558,7 @@ function renderPmMods() {
     famEl.querySelector('.pm-mod-row').addEventListener('click', e => {
       if (e.target.classList.contains('pm-mod-tchip')) return;
       const txt = famEl.querySelector('.pm-mod-row').dataset.txt;
-      const ta = $('pmGeTxt');
-      const v = ta.value;
-      const pos = ta.selectionStart === undefined ? v.length : ta.selectionStart;
-      const ins = (v && !v.endsWith('\n') ? '\n' : '') + txt;
-      ta.value = v.slice(0, pos) + ins + v.slice(pos);
-      ta.dispatchEvent(new Event('input'));
+      pmInsertNote(txt);
       toast(`已插入词缀: ${txt}`);
     });
     famEl.querySelectorAll('.pm-mod-tchip').forEach(chip => {
@@ -2199,23 +2576,134 @@ function renderPmMods() {
     });
   });
 }
-$('pmGeModBtn').addEventListener('click', async () => {
-  const panel = $('pmModPanel');
-  if (panel.hidden) {
-    if (!await ensureMods()) { toast('词缀数据加载失败 (data/mods_cn.js 缺失)', 'err'); return; }
-    if (geSlot) {
-      const ks = modKindOf(geSlot.sid);
-      if (ks.length && !ks.includes(pmMod.kind)) {
-        pmMod.kind = ks[0]; pmMod.cat = null; pmMod.fam = null; pmMod.gen = null;
+/* --- 基底/传奇参考 (poe2db Items 分类页数据 data/bases_cn.json / bases_cn.js) ---
+   层级与词缀一致: 槽位类别 → 分类(武器类型等) → 传奇(点击插入+自动加授予技能) / 基底(点击插入) */
+function renderPmBases() {
+  const list = $('pmModList');
+  const kindsBar = $('pmModKinds'), catsBar = $('pmModCats'), gensBar = $('pmModGens');
+  gensBar.innerHTML = '';
+  const avail = geSlot ? modKindOf(geSlot.sid) : [pmBase.kind];
+  if (avail.length > 1) {
+    kindsBar.innerHTML = avail.map(k => {
+      const label = (PM_MOD_KINDS.find(x => x[0] === k) || [k, k])[1];
+      return `<span class="pm-mod-kind${pmBase.kind === k ? ' on' : ''}" data-k="${k}">${label}</span>`;
+    }).join('');
+    kindsBar.querySelectorAll('.pm-mod-kind').forEach(el => {
+      el.addEventListener('click', () => {
+        pmBase.kind = el.dataset.k; pmBase.cat = null;
+        renderPmBases();
+      });
+    });
+  } else kindsBar.innerHTML = '';
+  if (!BASES) return;
+  const kw = pmBase.kw.trim().toLowerCase();
+  const catsData = BASES.slots[pmBase.kind] || {};
+  const catNames = Object.keys(catsData);
+  const multi = catNames.length > 1;
+  if (multi) {
+    catsBar.innerHTML = ['<span class="pm-mod-kind' + (pmBase.cat === null ? ' on' : '') + '" data-c="">全部</span>']
+      .concat(catNames.map(c =>
+        `<span class="pm-mod-kind${pmBase.cat === c ? ' on' : ''}" data-c="${esc(c)}">${esc(c)}</span>`)).join('');
+    catsBar.querySelectorAll('.pm-mod-kind').forEach(el => {
+      el.addEventListener('click', () => {
+        pmBase.cat = el.dataset.c || null;
+        renderPmBases();
+      });
+    });
+  } else catsBar.innerHTML = '';
+  const activeCats = multi ? (pmBase.cat ? [pmBase.cat] : catNames) : catNames.slice(0, 1);
+  const matchKw = it => !kw || it.n.toLowerCase().includes(kw)
+    || (it.tl || '').toLowerCase().includes(kw)
+    || (it.grant || []).some(k => GEMS[k] && (GEMS[k].n.toLowerCase().includes(kw) || (GEMS[k].en || '').toLowerCase().includes(kw)));
+  let html = '';
+  let shown = 0;
+  const uIndex = {};   // 传奇名 → 条目数据 (供监听器闭包查询)
+  for (const c of activeCats) {
+    const cd = catsData[c] || {};
+    const uniques = (cd.uniques || []).filter(matchKw);
+    const bases = (cd.bases || []).filter(matchKw);
+    if (uniques.length) {
+      html += `<div class="pm-mod-sec">${multi ? `<span class="pm-mod-sec-cat">${esc(c)}</span>` : ''}
+        <span class="pm-mod-badge pfx">传奇</span><span class="pm-mod-sec-line"></span></div>`;
+      for (const it of uniques) {
+        const gr = (it.grant || []).filter(k => GEMS[k] && !/\[DNT/i.test(GEMS[k].n)).map(k => GEMS[k].n);
+        uIndex[c + '|' + it.n] = it;
+        html += `<div class="pm-mod-fam" data-uk="${esc(c + '|' + it.n)}">
+          <div class="pm-mod-row" title="点击插入笔记, 授予技能自动加入对应等级的技能方案">
+            <span class="pm-mod-txt pm-uniq">${esc(it.n)}</span>
+            ${it.tl ? `<span class="pm-mod-tl">${esc(it.tl)}</span>` : ''}
+            ${gr.length ? `<span class="pm-mod-grant">⚡ ${esc(gr.join('/'))}</span>` : ''}
+            <span class="pm-mod-lv">${it.lv ? 'Lv.' + it.lv : ''}</span></div>
+        </div>`;
+        shown++;
       }
     }
-    panel.hidden = false;
-    renderPmMods();
-    $('pmModSearch').focus({ preventScroll: true });
-    panel.scrollIntoView({ block: 'end' });
-  } else panel.hidden = true;
+    if (bases.length) {
+      html += `<div class="pm-mod-sec">${multi ? `<span class="pm-mod-sec-cat">${esc(c)}</span>` : ''}
+        <span class="pm-mod-badge sfx">基底</span><span class="pm-mod-sec-line"></span></div>`;
+      for (const it of bases) {
+        html += `<div class="pm-mod-fam">
+          <div class="pm-mod-row" data-txt="${esc(it.n)}" title="点击插入到笔记">
+            <span class="pm-mod-txt">${esc(it.n)}</span>
+            <span class="pm-mod-lv">${it.lv ? 'Lv.' + it.lv : ''}</span></div>
+        </div>`;
+        shown++;
+      }
+    }
+  }
+  if (!shown) html = '<div class="pm-mod-empty">没有匹配的装备</div>';
+  list.innerHTML = html;
+  list.querySelectorAll('[data-uk]').forEach(el => {
+    el.querySelector('.pm-mod-row').addEventListener('click', () => {
+      const it = uIndex[el.dataset.uk];
+      if (!it) return;
+      const txt = `传奇: ${it.n}${it.tl ? ` (${it.tl})` : ''}`;
+      const ta = $('pmGeTxt');
+      if (!ta.value.includes(it.n)) pmInsertNote(txt);   // 笔记里已有则不重复插
+      autoAddGearGrants(it);
+      save();
+    });
+  });
+  list.querySelectorAll('.pm-mod-row[data-txt]').forEach(row => {
+    row.addEventListener('click', () => {
+      const txt = row.dataset.txt;
+      pmInsertNote(txt);
+      toast(`已插入基底: ${txt}`);
+    });
+  });
+}
+/* 词缀 / 基底 面板统一开关 */
+async function openRefPanel(mode) {
+  const panel = $('pmModPanel');
+  if (!panel.hidden && pmMod.mode === mode) { hideRefPanel(); return; }
+  pmMod.mode = mode;
+  const ok = mode === 'mod' ? await ensureMods() : await ensureBases();
+  if (!ok) {
+    toast(mode === 'mod' ? '词缀数据加载失败 (data/mods_cn.js 缺失)' : '基底数据加载失败 (data/bases_cn.js 缺失)', 'err');
+    return;
+  }
+  if (geSlot) {
+    const ks = modKindOf(geSlot.sid);
+    const st = mode === 'mod' ? pmMod : pmBase;
+    if (ks.length && !ks.includes(st.kind)) {
+      st.kind = ks[0]; st.cat = null;
+      if (mode === 'mod') st.fam = null;
+    }
+    if (mode === 'mod') st.gen = null;
+  }
+  panel.hidden = false;
+  if (mode === 'mod') { pmMod.fam = null; renderPmMods(); } else renderPmBases();
+  $('pmGeModBtn').classList.toggle('on', mode === 'mod');
+  $('pmGeBaseBtn').classList.toggle('on', mode === 'base');
+  $('pmModSearch').focus({ preventScroll: true });
+  panel.scrollIntoView({ block: 'end' });
+}
+$('pmGeModBtn').addEventListener('click', () => openRefPanel('mod'));
+$('pmGeBaseBtn').addEventListener('click', () => openRefPanel('base'));
+$('pmModSearch').addEventListener('input', () => {
+  if (pmMod.mode === 'base') { pmBase.kw = $('pmModSearch').value; renderPmBases(); }
+  else { pmMod.kw = $('pmModSearch').value; renderPmMods(); }
 });
-$('pmModSearch').addEventListener('input', () => { pmMod.kw = $('pmModSearch').value; renderPmMods(); });
 
 /* --- 弹窗开关 / 标签切换 / 快捷键 --- */
 $('btnOpenSkill').addEventListener('click', () => openPlanModal('skill'));
@@ -2268,6 +2756,53 @@ const GC_META_DEFAULT = {
   primal: { label: '原始', color: '#d3934a', order: 8 },
 };
 let GC_META = { ...GC_META_DEFAULT };
+/* ---------- 简繁切换 (v0.9.11) ----------
+   名称数据: 宝石 = poe2db /tw (权威) + GGG skills.po 原文; 天赋/升华 = passives.po 原文;
+   基底/传奇 = poe2db /tw 分类页; 分类页签 = 静态映射。词缀文本暂仅简体。 */
+const GC_CAT_TW = { mace: '錘', bow: '弓', crossbow: '戰弩', spear: '戰矛',
+                    quarterstaff: '節杖', elemental: '元素', occult: '祕術', primal: '原始' };
+function applyLang() {
+  const tc = S.lang === 'tc';
+  const swap = (o, f, tf) => {
+    const tw = o[tf];
+    if (!tw) return;
+    if (o[f + 'sc'] === undefined) o[f + 'sc'] = o[f];
+    if (o[f + 'sc'] !== tw) o[f] = tc ? tw : o[f + 'sc'];
+  };
+  for (const g of Object.values(GEMS)) swap(g, 'n', 'ntw');
+  for (const v of Object.values(TREE.nodes)) swap(v, 'n', 'ntw');
+  for (const c of TREE.classes) {
+    swap(c, 'cn', 'ntw');
+    for (const a of c.asc || []) swap(a, 'n', 'ntw');
+  }
+  if (BASES && BASES.slots) {
+    for (const kd of Object.values(BASES.slots)) for (const cd of Object.values(kd)) {
+      for (const it of [...(cd.bases || []), ...(cd.uniques || [])]) swap(it, 'n', 'ntw');
+    }
+  }
+  for (const [key, m] of Object.entries(GC_META)) {
+    const tw = GC_CAT_TW[key] || m.ntw;
+    if (!tw) continue;
+    if (m.lsc === undefined) m.lsc = m.label;
+    m.label = tc ? tw : m.lsc;
+  }
+  updateLangBtn();
+}
+function updateLangBtn() {
+  const b = $('langBtn');
+  if (b) b.textContent = S.lang === 'tc' ? '简' : '繁';
+}
+function setLang(lang) {
+  S.lang = lang;
+  document.documentElement.lang = lang === 'tc' ? 'zh-TW' : 'zh-CN';
+  applyLang();
+  renderClass();
+  refreshAll();
+  if (PM.open) renderPlanModal();
+  save();
+  toast(lang === 'tc' ? '已切换到繁体名称 (poe2db /tw 权威)' : '已切换到简体名称');
+}
+$('langBtn').addEventListener('click', () => setLang(S.lang === 'tc' ? 'sc' : 'tc'));
 function gpCatTabs() {
   return Object.entries(GC_META)
     .sort((a, b) => (a[1].order || 99) - (b[1].order || 99))
@@ -2380,24 +2915,46 @@ function collectPassiveRuns() {
   });
   return [...runs.values()];
 }
-/* 珠宝孔 → additional_text: 机器标记 [jw t s] 供导入解析 + 游戏内悬停可见的人话说明 */
+/* 珠宝孔 → additional_text: 机器标记 [jw t s]/[jwu slug]/[jwv 分支]/[jwf 核心]/[jxa 词缀] 供导入解析 + 游戏内悬停可见的人话说明 */
 function jewelNote(jw) {
-  const def = JEWEL_TYPES[jw.t];
-  if (!def) return null;
-  const nm = def.label.replace(/^\S+\s/, '');
-  let txt;
-  if (def.disc) {
-    if (def.fixed) txt = `${nm} · 固定${def.fixed}`;
-    else {
-      const i = clamp(jw.s, 0, JEWEL_DISC.length - 1);
-      txt = `${nm} · ${JEWEL_DISC_NAMES[i]}盘 (半径${JEWEL_DISC[i]})`;
-    }
-  } else {
-    const i = clamp(jw.s, 0, MUTA_RINGS.length - 1);
-    const [ri, ro] = MUTA_RINGS[i];
-    txt = `${nm} · ${MUTA_NAMES[i]}环带 (${ri}–${ro})，内圈无效`;
+  const tc = S.lang === 'tc';
+  const lines = [];
+  if (jw.uq) {   // 传奇珠宝: 名称 + 分支/核心绑定 + 标记
+    let l = `传奇珠宝: ${uqName(jw.uq, tc)}`;
+    if (jw.uqv) l += ` · 分支: ${branchOf(jw.uq, jw.uqv, tc)}`;
+    if (jw.fnk) { const kn = NODES()[jw.fnk]; l += ` · 绑定核心天赋: ${kn ? kn.n : jw.fnk}`; }
+    l += ` [jwu ${jw.uq}]`;
+    if (jw.uqv) l += `[jwv ${jw.uqv}]`;
+    if (jw.fnk) l += `[jwf ${exportId(jw.fnk)}]`;
+    lines.push(l);
   }
-  return `建议插入: ${txt} [jw ${jw.t} ${jw.s}]`;
+  const def = JEWEL_TYPES[jw.t];
+  if (def) {
+    let txt, sizeIdx;
+    if (def.disc) {
+      if (def.fixed) txt = `${def.label.replace(/^\S+\s/, '')} · 固定${def.fixed}`;
+      else {
+        sizeIdx = (jw.t === 'lost' && JEWELS) ? lostSizeIdx(jw) : clamp(jw.s, 0, JEWEL_DISC.length - 1);
+        let prefix = def.label.replace(/^\S+\s/, '');
+        if (jw.t === 'lost' && jw.base) {   // 失落珠宝带基底名
+          const lb = (JEWELS.lost_bases || []).find(x => x.key === jw.base);
+          if (lb) prefix += `·${(tc && lb.ntw) ? lb.ntw : lb.n}`;
+        }
+        txt = `${prefix} · ${JEWEL_DISC_NAMES[sizeIdx]}盘 (半径${JEWEL_DISC[sizeIdx]})`;
+      }
+    } else {
+      const i = clamp(jw.s, 0, MUTA_RINGS.length - 1);
+      const [ri, ro] = MUTA_RINGS[i];
+      txt = `${def.label.replace(/^\S+\s/, '')} · ${MUTA_NAMES[i]}环带 (${ri}–${ro})，内圈无效`;
+    }
+    lines.push(`建议插入: ${txt} [jw ${jw.t} ${sizeIdx !== undefined ? sizeIdx : jw.s}]`);
+  }
+  for (const a of (jw.affs || [])) {   // 选中词缀: 每条一行 + [jxa src i] 还原标记
+    const t = affText(a, tc);
+    if (t) lines.push(`词缀: ${t} [jxa ${a.src} ${a.i}]`);
+  }
+  if (jw.note) lines.push(`词缀备注: ${jw.note}`);
+  return lines.length ? lines.join('\n') : null;
 }
 function buildExportObj() {
   const passives = [];
@@ -2566,11 +3123,36 @@ function doImport(obj) {
     if (IDMAP && IDMAP[rawId]) idMapped++;
     const n = NODES()[pid];
     if (!n) { unknown++; continue; }
-    // additional_text 机器标记: 珠宝规划 [jw t s] / 二选一已选 [mc id] (官方字段携带)
+    // additional_text 机器标记: 珠宝规划 [jw t s]/[jwu slug]/[jwv]/[jwf]/[jxa] / 二选一已选 [mc id] (官方字段携带)
     if (p.additional_text) {
       const at = String(p.additional_text);
       const jm = at.match(/\[jw (\w+) (\d+)\]/);
-      if (jm && n.j && JEWEL_TYPES[jm[1]]) S.jewels[pid] = { t: jm[1], s: jm[1] === 'dark' ? 1 : clamp(+jm[2] || 0, 0, 8) };
+      if (jm && n.j && JEWEL_TYPES[jm[1]]) S.jewels[pid] = { t: jm[1], s: jm[1] === 'dark' || jm[1] === 'fn' ? 0 : clamp(+jm[2] || 0, 0, 8) };
+      const jum = at.match(/\[jwu ([\w-]+)\]/);
+      if (jum && n.j) {
+        if (!S.jewels[pid]) S.jewels[pid] = { t: '', s: 0 };   // 传奇珠宝: 半径从数据取
+        S.jewels[pid].uq = jum[1];
+      }
+      const jvm = at.match(/\[jwv (\w+)\]/);
+      if (jvm && n.j && S.jewels[pid]) S.jewels[pid].uqv = jvm[1];
+      const jfm = at.match(/\[jwf ([\w-]+)\]/);
+      if (jfm && n.j) {
+        if (!S.jewels[pid]) S.jewels[pid] = { t: 'fn', s: 0 };
+        const kpid = (IDMAP && IDMAP[jfm[1]]) || jfm[1];
+        if (NODES()[kpid] && NODES()[kpid].k) { S.jewels[pid].fnk = kpid; S.jewels[pid].t = 'fn'; }
+      }
+      const jxa = [...at.matchAll(/词缀: (.+?) \[jxa ([\w_]+) (\d+)\]/g)];
+      if (jxa.length && n.j) {
+        if (!S.jewels[pid]) S.jewels[pid] = { t: '', s: 0 };
+        S.jewels[pid].affs = jxa.map(m => ({ src: m[2], i: +m[3] }));
+        const lbm = jxa.map(m => m[2]).find(s2 => s2.startsWith('lost_'));
+        if (lbm && S.jewels[pid].t === 'lost') S.jewels[pid].base = lbm.slice(5);   // 失落珠宝基底归属
+      }
+      const nmm = at.match(/词缀备注: ?([\s\S]*)$/);
+      if (nmm && n.j) {
+        if (!S.jewels[pid]) S.jewels[pid] = { t: '', s: 0 };
+        S.jewels[pid].note = nmm[1].trim();
+      }
       const cm = at.match(/\[mc (\S+)\]/);
       if (cm && n.mc) {
         const cpid = (IDMAP && IDMAP[cm[1]]) || cm[1];
@@ -2774,6 +3356,8 @@ async function boot() {
   if (S.allocMode === undefined) S.allocMode = 0;
   if (!S.jewels || typeof S.jewels !== 'object') S.jewels = {};
   if (S.fnOn === undefined) S.fnOn = false;
+  if (S.lang === undefined) S.lang = 'sc';
+  applyLang();
   sanitizeGear();
   // 旧版存档迁移: 全局武器点并入当前阶段 (各阶段方案独立)
   if (S.wset && Object.keys(S.wset).length) {
@@ -2797,6 +3381,7 @@ async function boot() {
     TREE, GEMS,
     refreshTreeVisual, stageOfWset, stageOfNode, wsetOf, doImport, buildExportObj, IDMAP,
     APP_VERSION, checkUpdate,
+    JEWELS: () => JEWELS,
   };
 }
 boot();
