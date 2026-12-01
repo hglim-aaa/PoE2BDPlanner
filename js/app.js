@@ -101,7 +101,7 @@ const JEWEL_TYPES = {
 const FN_R = 1000;   // 无根之源: 固定小盘, 圆心在绑定的核心天赋上
 
 /* ---------- 更新自检 ---------- */
-const APP_VERSION = '0.9.8';
+const APP_VERSION = '0.9.9';
 /* 更新源: jsdelivr CDN 国内可达优先, raw.githubusercontent 兜底 */
 const UPD_SOURCES = [
   'https://cdn.jsdelivr.net/gh/hglim-aaa/PoE2BDPlanner@main/version.json',
@@ -1858,7 +1858,15 @@ function renderPmPicker() {
       continue;
     }
     if (PM.pickType === 'support') grp = 'L' + (g.sl || 'x');
-    else grp = (g.gc && g.gc[0]) || (/Ascendancy/.test(k) ? 'ascend' : 'equip');
+    else if (PM.pickType === 'active' && g.gc && g.gc.length) {
+      // 主动宝石按官方 Gemcutting 武器分组展开 (同一宝石可属多武器, 与游戏一致)
+      for (const c of g.gc) {
+        if (PM.cat !== 'all' && c !== PM.cat) continue;
+        (groups[c] = groups[c] || []).push([k, g]);
+      }
+      continue;
+    }
+    else grp = /Ascendancy/.test(k) ? 'ascend' : 'equip';
     if (PM.pickType === 'active') {
       // 第一层级过滤: 武器分类 / 其他(装备+升华) / 所有
       if (PM.cat === 'other') { if (grp !== 'equip' && grp !== 'ascend') continue; }
