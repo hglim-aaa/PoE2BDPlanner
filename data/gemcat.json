@@ -24,22 +24,37 @@
   "quarterstaff": {
    "label": "节杖",
    "color": "#5f97dd",
-   "order": 5
+   "order": 8
   },
   "elemental": {
    "label": "元素",
    "color": "#5fa8dd",
-   "order": 6
+   "order": 9
   },
   "occult": {
    "label": "秘术",
    "color": "#9a6fd0",
-   "order": 7
+   "order": 10
   },
   "primal": {
    "label": "原始",
    "color": "#d3934a",
-   "order": 8
+   "order": 11
+  },
+  "sword": {
+   "label": "剑",
+   "color": "#c2cad6",
+   "order": 5
+  },
+  "dagger": {
+   "label": "匕首",
+   "color": "#c86f9a",
+   "order": 6
+  },
+  "trap": {
+   "label": "陷阱",
+   "color": "#5ab8a8",
+   "order": 7
   }
  },
  "catCN": {
@@ -50,7 +65,10 @@
   "quarterstaff": "节杖",
   "elemental": "元素",
   "occult": "秘术",
-  "primal": "原始"
+  "primal": "原始",
+  "sword": "剑",
+  "dagger": "匕首",
+  "trap": "陷阱"
  },
  "tierLv": {
   "1": 1,

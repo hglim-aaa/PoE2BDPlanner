@@ -1,8 +1,16 @@
 # -*- coding: utf-8 -*-
-"""v0.9.11 简繁切换 + 六章预设方案 E2E:
-默认方案 7 段 / 切换按钮 / 宝石·天赋·职业·分类·基底传奇换名 / 词缀面板基底名 / 持久化 / 切回简体
+"""v0.9.16 三态语言切换 (简→繁→英→简) + 六章预设方案 E2E:
+默认方案 7 段 / 切换按钮 / 宝石·天赋·职业·分类·基底传奇换名 / 英文对照名 / 词缀面板基底名 / 持久化 / 切回简体
 """
-import json, os, sys
+import json
+
+def pick_lang(pg, lang, wait=400):
+    """v0.9.23 语言切换为三选菜单: 点按钮 → 点菜单项"""
+    pg.click('#langBtn')
+    pg.wait_for_timeout(120)
+    pg.evaluate(f"() => document.querySelector(\'#langMenu [data-l={lang}]\').click()")
+    pg.wait_for_timeout(wait)
+import os, sys
 from playwright.sync_api import sync_playwright
 
 BASE_URL = 'http://localhost:8642/index.html'
@@ -12,15 +20,15 @@ def main():
     gems = json.load(open(os.path.join(DATA, 'gems.json'), encoding='utf-8'))
     tree = json.load(open(os.path.join(DATA, 'tree.json'), encoding='utf-8'))
     gk = next(k for k, g in gems.items() if g.get('ntw') and g['n'] != g['ntw'] and g.get('t') == 'active' and g.get('gc'))
-    gem_sc, gem_tw = gems[gk]['n'], gems[gk]['ntw']
-    nk = next(k for k, v in tree['nodes'].items() if v.get('nt') and v.get('ntw') and v['n'] != v['ntw'])
-    node_sc, node_tw = tree['nodes'][nk]['n'], tree['nodes'][nk]['ntw']
-    cls_idx = next(i for i, c in enumerate(tree['classes']) if c.get('ntw') and c['cn'] != c['ntw'])
-    cls_sc, cls_tw = tree['classes'][cls_idx]['cn'], tree['classes'][cls_idx]['ntw']
+    gem_sc, gem_tw, gem_en = gems[gk]['n'], gems[gk]['ntw'], gems[gk]['en']
+    nk = next(k for k, v in tree['nodes'].items() if v.get('nt') and v.get('ntw') and v['n'] != v['ntw'] and v.get('en'))
+    node_sc, node_tw, node_en = tree['nodes'][nk]['n'], tree['nodes'][nk]['ntw'], tree['nodes'][nk]['en']
+    cls_idx = next(i for i, c in enumerate(tree['classes']) if c.get('ntw') and c['cn'] != c['ntw'] and c.get('name'))
+    cls_sc, cls_tw, cls_en = tree['classes'][cls_idx]['cn'], tree['classes'][cls_idx]['ntw'], tree['classes'][cls_idx]['name']
     bases = json.load(open(os.path.join(DATA, 'bases_cn.json'), encoding='utf-8'))
     u_item = next(it for it in bases['slots']['weapon2h']['弓类']['uniques']
                   if it.get('ntw') and it['n'] != it['ntw'])
-    print(f'sample gem: {gem_sc}→{gem_tw} | node: {node_sc}→{node_tw} | class: {cls_sc}→{cls_tw} | uniq: {u_item["n"]}→{u_item["ntw"]}')
+    print(f'sample gem: {gem_sc}→{gem_tw}/{gem_en} | node: {node_sc}→{node_tw}/{node_en} | class: {cls_sc}→{cls_tw}/{cls_en} | uniq: {u_item["n"]}→{u_item["ntw"]}')
 
     with sync_playwright() as p:
         b = p.chromium.launch()
@@ -42,9 +50,8 @@ def main():
         assert pg.evaluate(f"() => window.__poeplan.GEMS[{json.dumps(gk, ensure_ascii=False)}].n") == gem_sc, '简体宝石名异常'
         assert pg.evaluate(f"() => window.__poeplan.TREE.nodes[{json.dumps(nk, ensure_ascii=False)}].n") == node_sc, '简体节点名异常'
 
-        # --- 2) 切换繁体: 宝石/节点/职业/分类 ---
-        pg.click('#langBtn')
-        pg.wait_for_timeout(400)
+        # --- 2) 菜单切繁体: 宝石/节点/职业/分类 ---
+        pick_lang(pg, 'tc')
         assert pg.evaluate("() => window.__poeplan.state().lang") == 'tc', '切换后 lang 应为 tc'
         assert pg.evaluate(f"() => window.__poeplan.GEMS[{json.dumps(gk, ensure_ascii=False)}].n") == gem_tw, f'宝石未换繁体: {pg.evaluate(f"() => window.__poeplan.GEMS[{json.dumps(gk, ensure_ascii=False)}].n")}'
         assert pg.evaluate(f"() => window.__poeplan.TREE.nodes[{json.dumps(nk, ensure_ascii=False)}].n") == node_tw, '节点未换繁体'
@@ -85,20 +92,26 @@ def main():
         pg.evaluate("() => closePlanModal()")
         pg.wait_for_timeout(150)
 
+        # --- 3.5) 菜单切英文: 宝石/节点/职业换英文名, 按钮显示当前语言 EN ---
+        pick_lang(pg, 'en')
+        assert pg.evaluate("() => window.__poeplan.state().lang") == 'en', '菜单选 en 后应为 en'
+        assert pg.evaluate(f"() => window.__poeplan.GEMS[{json.dumps(gk, ensure_ascii=False)}].n") == gem_en, f'宝石未换英文: {pg.evaluate(f"() => window.__poeplan.GEMS[{json.dumps(gk, ensure_ascii=False)}].n")} != {gem_en}'
+        assert pg.evaluate(f"() => window.__poeplan.TREE.nodes[{json.dumps(nk, ensure_ascii=False)}].n") == node_en, '节点未换英文'
+        assert pg.evaluate(f"() => [...document.querySelectorAll('#classSel option')][{cls_idx}].textContent").startswith(cls_en), '职业下拉未换英文'
+        assert pg.evaluate("() => document.getElementById('langBtn').textContent") == 'EN', 'EN 模式按钮应显示当前语言 EN'
+
         # --- 4) 切回简体恢复 ---
-        pg.click('#langBtn')
-        pg.wait_for_timeout(400)
+        pick_lang(pg, 'sc')
         assert pg.evaluate(f"() => window.__poeplan.GEMS[{json.dumps(gk, ensure_ascii=False)}].n") == gem_sc, '切回简体失败'
 
         # --- 5) 持久化: 繁体 + 刷新 ---
-        pg.click('#langBtn')
-        pg.wait_for_timeout(300)
+        pick_lang(pg, 'tc', 300)
         pg.reload()
         pg.wait_for_timeout(2200)
         assert pg.evaluate("() => window.__poeplan.state().lang") == 'tc', '繁体未持久化'
         assert pg.evaluate(f"() => window.__poeplan.GEMS[{json.dumps(gk, ensure_ascii=False)}].n") == gem_tw, '刷新后繁体宝石名丢失'
         assert pg.evaluate(f"() => window.__poeplan.TREE.nodes[{json.dumps(nk, ensure_ascii=False)}].n") == node_tw, '刷新后繁体节点名丢失'
-        assert pg.evaluate("() => document.getElementById('langBtn').textContent") == '简', '按钮态未同步'
+        assert pg.evaluate("() => document.getElementById('langBtn').textContent") == '繁', '按钮态未同步 (繁体应显示 繁)'
         # 天赋树 DOM 标签应为繁体 (boot 时 applyLang 先于渲染)
         label_hit = pg.evaluate(f"""() => {{
             const t=window.__poeplan.TREE.nodes[{json.dumps(nk, ensure_ascii=False)}];
@@ -106,9 +119,8 @@ def main():
         }}""")
         assert label_hit, '刷新后页面未渲染繁体节点名'
 
-        # --- 6) 切回简体收尾 ---
-        pg.click('#langBtn')
-        pg.wait_for_timeout(300)
+        # --- 6) 切回简体收尾 (菜单选 sc) ---
+        pick_lang(pg, 'sc')
         assert pg.evaluate("() => window.__poeplan.state().lang") == 'sc'
 
         assert not _errs, f'页面 JS 错误: {_errs}'

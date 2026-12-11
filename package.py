@@ -15,8 +15,13 @@ VER = json.load(open(os.path.join(ROOT, 'version.json'), encoding='utf-8'))['ver
 
 RUNTIME_DATA = [
     'data.js', 'tree.json', 'gems.json', 'gemcats.json', 'gems_icons.js',
-    'maxroll_ids.json', 'mods_cn.json', 'mods_cn.js',
+    'maxroll_ids.json', 'maxroll_ids.js', 'mods_cn.json', 'mods_cn.js',
     'bases_cn.json', 'bases_cn.js', 'jewels_cn.json', 'jewels_cn.js',
+    'runes_cn.json', 'runes_cn.js',
+    'seasons.js',   # v0.9.24 赛季数据源清单; data/seasons/<id>/ 数据包整目录打包 (若有)
+]
+OPTIONAL_DATA = [
+    'gem_desc.json', 'gem_desc.js',   # v0.9.25 辅助宝石效果描述 (fetch_gem_desc.py 产物, 未生成则跳过)
 ]
 
 out_zip = os.path.join(os.path.dirname(ROOT), f'PoE2BDPlanner-win64-v{VER}.zip')
@@ -40,6 +45,16 @@ with zipfile.ZipFile(out_zip, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         p = os.path.join(ROOT, 'data', f)
         assert os.path.isfile(p), f'缺少 data/{f}'
         add(p, f'{base}/data/{f}')
+    for f in OPTIONAL_DATA:
+        p = os.path.join(ROOT, 'data', f)
+        if os.path.isfile(p):
+            add(p, f'{base}/data/{f}')
+    seasons_dir = os.path.join(ROOT, 'data', 'seasons')
+    if os.path.isdir(seasons_dir):   # 赛季数据包 (make_season.py 产物)
+        for dirpath, dirnames, filenames in os.walk(seasons_dir):
+            for fn in filenames:
+                p = os.path.join(dirpath, fn)
+                add(p, os.path.join(base, 'data', 'seasons', os.path.relpath(p, seasons_dir)))
     for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, 'assets')):
         for fn in filenames:
             p = os.path.join(dirpath, fn)

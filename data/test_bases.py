@@ -65,9 +65,9 @@ def main():
 
         # --- 3) 点击带授予技能的传奇 → 笔记插入 + 技能自动加入 plan0 (装备 Lv1-100 → 覆盖 min=1 的方案) ---
         pg.evaluate(f"""() => {{
-            const el=document.querySelector('#pmModList [data-uk]');
-            const want={json.dumps('弓类|' + u_with_grant['n'], ensure_ascii=False)};
-            const row=[...document.querySelectorAll('#pmModList [data-uk]')].find(e=>e.dataset.uk===want);
+            const want={json.dumps(u_with_grant['n'], ensure_ascii=False)};
+            const row=[...document.querySelectorAll('#pmModList [data-uk]')]
+                .find(e=>e.querySelector('.pm-mod-txt').textContent===want);
             row.querySelector('.pm-mod-row').click();
         }}""")
         pg.wait_for_timeout(300)
@@ -82,8 +82,8 @@ def main():
         # --- 4) 重复点击去重: 笔记不重复, 技能不重复 ---
         n_gem_before = len(target['gems'])
         pg.evaluate(f"""() => {{
-            const want={json.dumps('弓类|' + u_with_grant['n'], ensure_ascii=False)};
-            [...document.querySelectorAll('#pmModList [data-uk]')].find(e=>e.dataset.uk===want)
+            const want={json.dumps(u_with_grant['n'], ensure_ascii=False)};
+            [...document.querySelectorAll('#pmModList [data-uk]')].find(e=>e.querySelector('.pm-mod-txt').textContent===want)
                 .querySelector('.pm-mod-row').click();
         }}""")
         pg.wait_for_timeout(200)
@@ -103,8 +103,8 @@ def main():
             renderPlanModal();
         }}""")
         pg.evaluate(f"""() => {{
-            const want={json.dumps('弓类|' + u_with_grant['n'], ensure_ascii=False)};
-            [...document.querySelectorAll('#pmModList [data-uk]')].find(e=>e.dataset.uk===want)
+            const want={json.dumps(u_with_grant['n'], ensure_ascii=False)};
+            [...document.querySelectorAll('#pmModList [data-uk]')].find(e=>e.querySelector('.pm-mod-txt').textContent===want)
                 .querySelector('.pm-mod-row').click();
         }}""")
         pg.wait_for_timeout(300)
@@ -124,8 +124,8 @@ def main():
         }}""")
         pg.wait_for_timeout(200)
         pg.evaluate(f"""() => {{
-            const want={json.dumps('弓类|' + u_with_grant['n'], ensure_ascii=False)};
-            [...document.querySelectorAll('#pmModList [data-uk]')].find(e=>e.dataset.uk===want)
+            const want={json.dumps(u_with_grant['n'], ensure_ascii=False)};
+            [...document.querySelectorAll('#pmModList [data-uk]')].find(e=>e.querySelector('.pm-mod-txt').textContent===want)
                 .querySelector('.pm-mod-row').click();
         }}""")
         pg.wait_for_timeout(300)
@@ -166,7 +166,7 @@ def main():
         assert '传奇' in secs3, f'切回基底模式失败: {secs3}'
         pg.click('#pmGeBaseBtn')
         pg.wait_for_timeout(150)
-        # --- 8) 单分类槽位 (头盔): 无分类 chips, kind 页签无 → 直接出列表 ---
+        # --- 8) 头盔槽位: v0.9.20 起多一个「符文」kind 页签 (头盔可插槽符文), 无分类 chips, 列表默认基底 kind ---
         pg.evaluate("""() => {
             const els=[...document.querySelectorAll('#pmDoll .pm-slot')];
             els.find(e=>e.querySelector('.pm-slot-label').textContent==='头盔').click();
@@ -174,7 +174,7 @@ def main():
         pg.wait_for_timeout(200)
         pg.click('#pmGeBaseBtn')
         pg.wait_for_timeout(500)
-        assert pg.evaluate("() => document.getElementById('pmModKinds').textContent") == '', '头盔槽不应有 kind 页签'
+        assert '符文' in pg.evaluate("() => document.getElementById('pmModKinds').textContent"), '头盔槽应有符文 kind 页签'
         assert pg.evaluate("() => document.getElementById('pmModCats').textContent") == '', '头盔槽不应有分类 chips'
         n_rows = pg.evaluate("() => document.querySelectorAll('#pmModList .pm-mod-row').length")
         assert n_rows > 10, f'头盔基底/传奇条目过少: {n_rows}'

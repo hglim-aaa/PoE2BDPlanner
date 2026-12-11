@@ -138,7 +138,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(150)
     menu_click('传奇珠宝'); pg.wait_for_timeout(300)
     menu_click('可控变形'); pg.wait_for_timeout(250)
-    menu_click('中环带 1100–1400'); pg.wait_for_timeout(200)
+    menu_click('中环带 770–980'); pg.wait_for_timeout(200)
     jw4 = pg.evaluate(STATE_JS)['jewels'].get(JS_PID) or {}
     assert jw4.get('uq') == 'Controlled_Metamorphosis' and jw4.get('t') == 'muta' and jw4.get('s') == 3, f"step4 状态: {jw4}"
 
@@ -192,12 +192,12 @@ with sync_playwright() as p:
     pg.click('#jwnGens .pm-mod-kind[data-g="前缀"]'); pg.wait_for_timeout(120)
     n_pfx = pg.evaluate("() => document.querySelectorAll('#jwnUqList .jwn-uq').length")
     assert n_pfx == n_pfx_exp, f"step6a 红玉前缀数 {n_pfx} != {n_pfx_exp}"
-    # 6b) 极大型范围升级 → 超大盘 1500
+    # 6b) 极大型范围升级 → 超大盘 1050 (1.0, 绘制 1050×1.2=1260)
     pg.click('#jwnGens .pm-mod-kind[data-g="全部"]'); pg.wait_for_timeout(120)
     pg.fill('#jwnSearch', '极大型'); pg.wait_for_timeout(120)
     assert pg.evaluate("() => document.querySelectorAll('#jwnUqList .jwn-uq').length") == 1, "step6b 极大型搜索应命中1条"
     xl_txt = pg.evaluate("() => document.querySelector('#jwnUqList .jwn-uq .jwn-uq-mods').textContent")
-    assert '将范围升级为极大型' in xl_txt and '500' in xl_txt, f"step6b 极大型文本: {xl_txt}"
+    assert '将范围升级为极大型' in xl_txt and '350' in xl_txt, f"step6b 极大型文本: {xl_txt}"
     pg.click('#jwnUqList .jwn-uq'); pg.wait_for_timeout(100)
     pg.fill('#jwnSearch', ''); pg.wait_for_timeout(100)
     pg.click('#jwnSave'); pg.wait_for_timeout(200)
@@ -210,7 +210,7 @@ with sync_playwright() as p:
             if (Math.abs(+c.getAttribute('cx') - window.__poeplan.TREE.nodes['{JS_PID}'].x) < 1) return +c.getAttribute('r');
         return 0;
     }}""")
-    assert r_xl == 1500, f"step6b 极大型盘半径 {r_xl} != 1500"
+    assert r_xl == 1260, f"step6b 极大型盘半径 {r_xl} != 1260 (1.0: 1050×1.2)"
     # 重开红玉池, 清词缀还原, 走原有多选流程
     pg.evaluate(f"""() => openJewelMenu('{JS_PID}', {{ clientX: 400, clientY: 300 }})""")
     pg.wait_for_timeout(150)
@@ -269,9 +269,8 @@ with sync_playwright() as p:
     assert ats, "step8 导出缺珠宝孔条目"
     at = ats[0]
     assert '传奇珠宝: 不朽之恨' in at and '分支: 心智牺牲' in at, f"step8 传奇行: {at}"
-    assert '[jwu Undying_Hate][jwv Kurgal]' in at, f"step8 标记: {at}"
-    assert '[jxa Undying_Hate 0]' in at and '[jxa mods 5]' in at, f"step8 词缀行: {at}"
-    assert '词缀备注: 备注X' in at
+    # v0.9.22+: 纯净导出 (无 [jwu]/[jxa] 标记), 还原走文本匹配
+    assert '[jwu' not in at and '[jxa' not in at, f"step8 导出仍含机器标记: {at}" 
     flat = json.dumps(obj2, ensure_ascii=False)
     for bad in ['"choice"', '"jewels"', '"from_nothing"']:
         assert bad not in flat, f"step8 不合官方 schema 字段 {bad}"
@@ -293,7 +292,7 @@ with sync_playwright() as p:
     }}""")
     obj3 = pg.evaluate("() => window.__poeplan.buildExportObj()")
     at3 = next(p.get('additional_text', '') for p in obj3['passives'] if p['id'] == export_pid(JS_PID))
-    assert '[jwu From_Nothing]' in at3 and '[jwf ' in at3 and '绑定核心天赋' in at3, f"step9 FN导出: {at3}"
+    assert '传奇珠宝: 无根之源' in at3 and '绑定核心天赋' in at3 and '[jwu' not in at3, f"step9 FN导出: {at3}"
     pg.evaluate("() => { const s = window.__poeplan.state(); s.jewels = {}; document.querySelector('#allocMode .btn[data-m=\"0\"]').click(); }")
     pg.evaluate("o => window.__poeplan.doImport(o)", obj3)
     pg.wait_for_timeout(400)
@@ -301,7 +300,7 @@ with sync_playwright() as p:
     assert jw9b.get('t') == 'fn' and jw9b.get('fnk') == KS_PID and jw9b.get('uq') == 'From_Nothing', f"step9 FN roundtrip: {jw9b}"
     assert circles(pg) >= 1, "step9 FN 导入后圈未绘制"
 
-    # 9c) 失落珠宝 roundtrip: 基底 + 范围升级词缀 → 半径推导 1300
+    # 9c) 失落珠宝 roundtrip: 基底 + 范围升级词缀 → 半径推导 大盘910 (1.0)
     pg.evaluate(f"""() => {{
         const s = window.__poeplan.state();
         s.jewels = {{}};
@@ -311,8 +310,8 @@ with sync_playwright() as p:
     }}""")
     obj4 = pg.evaluate("() => window.__poeplan.buildExportObj()")
     at4 = next(p.get('additional_text', '') for p in obj4['passives'] if p['id'] == export_pid(JS_PID))
-    assert '失落的红玉' in at4 and '大盘 (半径1300)' in at4, f"step9c 失落导出: {at4}"
-    assert '[jw lost 2]' in at4 and '[jxa lost_Ruby 1]' in at4, f"step9c 标记: {at4}"
+    assert '失落的红玉' in at4 and '大盘 (半径910)' in at4, f"step9c 失落导出: {at4}"
+    assert '[jw' not in at4 and '[jxa' not in at4, f"step9c 纯净导出仍含标记: {at4}"
     pg.evaluate("() => { const s = window.__poeplan.state(); s.jewels = {}; document.querySelector('#allocMode .btn[data-m=\"0\"]').click(); }")
     pg.evaluate("o => window.__poeplan.doImport(o)", obj4)
     pg.wait_for_timeout(400)

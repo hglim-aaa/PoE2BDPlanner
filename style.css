@@ -572,11 +572,11 @@ body {
   background: #14110b; border: 1px solid #4a3d20; border-radius: 20px; padding: 7px 14px;
 }
 .pm-search-ico { color: #8a7440; font-size: 15px; }
-#pmSearch {
+.pm-searchbar input {   /* v0.9.25: 通用化, 辅助宝石面板内嵌搜索框同款样式 */
   flex: 1 1 auto; background: transparent; border: 0; outline: none; color: #e2d5ae; font-size: 14px;
   font-family: inherit; letter-spacing: 1px;
 }
-#pmSearch::placeholder { color: #7d7053; }
+.pm-searchbar input::placeholder { color: #7d7053; }
 .pm-search-x { background: none; border: none; color: #6b6048; cursor: pointer; font-size: 13px; }
 .pm-search-x:hover { color: #e2d5ae; }
 /* ================= 装备: 纸娃娃 ================= */
@@ -653,3 +653,113 @@ body {
 }
 #pmGeTxt:focus { outline: none; }
 .pm-gear-note { margin-top: 6px; font-size: 11px; color: #7d7053; }
+
+/* 装备编辑器标题栏内嵌武器组切换 (v0.9.20: 场景顶部按钮被滚动卷走时仍可切组) */
+.pm-ge-wset { display: inline-flex; gap: 4px; margin: 0 8px 0 10px; vertical-align: 1px; }
+.pm-ge-wset .pm-wset { min-width: 30px; height: 24px; padding: 0 8px; font-size: 13px; border-width: 1px; border-radius: 5px; }
+
+/* ---------- 语言/赛季切换菜单 (v0.9.23 语言, v0.9.24 赛季共用) ---------- */
+#langMenu, #seasonMenu {
+  position: fixed; z-index: 80; min-width: 170px;
+  background: rgba(22,28,44,.98); border: 1px solid #3c4560; border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.55); padding: 6px;
+}
+#langMenu .jm-title, #seasonMenu .jm-title { font-size: 11px; color: #8a94ab; padding: 4px 8px 6px; }
+#langMenu button, #seasonMenu button {
+  display: block; width: 100%; text-align: left; background: none; border: 0; color: #dfe4ee;
+  font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 6px; cursor: pointer;
+}
+#langMenu button:hover, #seasonMenu button:hover { background: #1d2537; }
+#langMenu button.jm-on, #seasonMenu button.jm-on { color: #ffd37a; }
+
+/* ---------- 借鉴 doryani 模拟器的 UI 组件 (v0.9.28) ---------- */
+/* 筛选高亮开关条 */
+.hl-filters { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; }
+.hl-filters .btn.hl { opacity: .5; }
+.hl-filters .btn.hl.on { opacity: 1; color: #e9be5f; outline: 1px solid #e9be5f; }
+
+/* 缩放控制条 (左下) */
+#zoomBar {
+  position: absolute; left: 12px; bottom: 12px; z-index: 7;
+  display: flex; align-items: center; gap: 2px;
+  background: rgba(15,18,25,.93); border: 1px solid #3a4152; border-radius: 9px;
+  padding: 3px 8px; user-select: none;
+}
+#zoomBar .zb-btn {
+  background: none; border: none; color: #dfe4ee; font-size: 15px; line-height: 1;
+  cursor: pointer; padding: 4px 8px; border-radius: 5px; font-family: inherit;
+}
+#zoomBar .zb-btn:hover { background: #2a3245; }
+#zoomBar .zb-wide { font-size: 12px; color: #b8c1d4; padding: 4px 8px; }
+#zoomBar #zoomPct {
+  min-width: 44px; text-align: center; font-size: 12px; color: #ffd76b;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 侧栏折叠 */
+#sideToggle {
+  position: absolute; left: 0; top: 14px; z-index: 8; width: 22px; height: 46px;
+  background: #131824; color: #8a94ab; border: 1px solid #232b3d; border-left: none;
+  border-radius: 0 8px 8px 0; cursor: pointer; font-size: 13px; padding: 0; line-height: 1;
+}
+#sideToggle:hover { color: #ffd76b; background: #1a2130; }
+#layout.side-hidden #sidePanel { display: none; }
+
+/* 属性小点字标 (远景 LOD, 借鉴 doryani: 力/敏/智 彩色标注) */
+.abadge { font: 700 42px "Microsoft YaHei", system-ui, sans-serif; }
+.abadge[data-a="str"] { fill: #e66a5c; }
+.abadge[data-a="dex"] { fill: #5cd68d; }
+.abadge[data-a="int"] { fill: #69a8ff; }
+.abadge[data-a="gen"] { fill: #e9be5f; }
+
+/* 属性汇总 (借鉴 doryani 右栏属性汇总) */
+#statSum { max-height: 240px; overflow-y: auto; font-size: 12px; color: #c7cfdd; line-height: 1.75; }
+#statSum .ss-row b { color: #ffd76b; font-weight: 600; }
+#statSum .ss-x { color: #8a94ab; font-size: 11px; }
+#statSum .ss-empty { color: #6b768f; }
+
+/* 珠宝与属性面板 (右侧, 借鉴 doryani 珠宝模拟/属性汇总双 tab) */
+#jpPanel {
+  position: absolute; right: 12px; top: 14px; z-index: 8; width: 300px;
+  background: rgba(12,16,24,.94); border: 1px solid #3a4152; border-radius: 10px;
+  box-shadow: 0 4px 18px rgba(0,0,0,.4); overflow: hidden;
+  max-height: calc(100% - 28px); display: flex; flex-direction: column;
+}
+#jpPanel.jp-closed { width: auto; }
+#jpPanel.jp-closed #jpTabs, #jpPanel.jp-closed .jp-body { display: none; }
+#jpHead {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 10px 6px; border-bottom: 1px solid #232b3d;
+}
+#jpHead .jp-title { font-size: 13px; font-weight: 700; color: #dfe4ee; letter-spacing: 1px; }
+#jpToggle {
+  width: 22px; height: 22px; background: none; border: 1px solid #232b3d; border-radius: 5px;
+  color: #8a94ab; cursor: pointer; font-size: 12px; line-height: 1; padding: 0;
+}
+#jpToggle:hover { color: #ffd76b; background: #1a2130; }
+#jpTabs { display: flex; border-bottom: 1px solid #232b3d; }
+.jp-tab {
+  flex: 1; background: none; border: none; border-bottom: 2px solid transparent;
+  color: #8a94ab; font-size: 12.5px; padding: 7px 0 6px; cursor: pointer;
+}
+.jp-tab:hover { color: #dfe4ee; }
+.jp-tab.on { color: #35d6c0; border-bottom-color: #35d6c0; font-weight: 600; }
+.jp-body { padding: 9px 11px; overflow-y: auto; }
+.jp-body .panel-note { margin-top: 7px; }
+#jpStat .ss-head { margin-bottom: 5px; }
+.jwn-uq .jwn-uq-sub { color: #8a94ab; font-size: 11px; }
+.jwn-uq.jwn-on .jwn-uq-sub { color: #6fd6c2; }
+
+/* 天赋搜索框 (工具栏): 名称/关键词高亮 + 回车跳转 */
+#treeSearchWrap { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; }
+#treeSearch {
+  width: 175px; background: #0f1420; border: 1px solid #2a3348; border-radius: 6px;
+  color: #dfe4ee; font-size: 12.5px; padding: 4px 9px; outline: none;
+}
+#treeSearch::placeholder { color: #5b6579; }
+#treeSearch:focus { border-color: #35d6c0; box-shadow: 0 0 0 1px rgba(53,214,192,.25); }
+#searchCount { font-size: 11.5px; color: #35d6c0; white-space: nowrap; }
+/* 武器组③ (千面大师) 与 tooltip 组色 */
+.alloc-mode .btn.ws3 { color: #6db9ff; }
+.alloc-mode .btn.on.ws3 { color: #8fc6ff; }
+#tooltip .tt-name.ws3 { color: #6db9ff; }

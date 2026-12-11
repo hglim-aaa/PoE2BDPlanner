@@ -1,0 +1,8 @@
+cn 列表解析: 530 个宝石
+gems.json 辅助宝石: 645 个
+en 匹配成功且有 cn hover hash: 2
+[tw] 冷却重试 1/8: Page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://poe2db.tw/tw/Support_gems
+Call l
+待抓 hover: 2
+[hover] 2/2 ok=2
+完成: 2 个宝石含描述 → gem_desc.json / gem_desc.js

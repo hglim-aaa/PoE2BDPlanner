@@ -39,10 +39,14 @@ class Api:
         win = webview.windows[0] if webview.windows else None
         if not win:
             return None
+        if ext == 'build':
+            ftypes = ('BUILD (*.build)', 'PoB XML (*.xml)', '所有文件 (*.*)')
+        else:
+            ftypes = (f'{ext.upper()} (*.{ext})', '所有文件 (*.*)')
         path = win.create_file_dialog(
             webview.OPEN_DIALOG,
             allow_multiple=False,
-            file_types=(f'{ext.upper()} (*.{ext})', '所有文件 (*.*)'),
+            file_types=ftypes,
         )
         if not path:
             return None

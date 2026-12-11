@@ -14,3 +14,9 @@ data/gems_raw.json
 data/tree_raw.json
 data/gems_icons_missing.json
 data/icon_dl_failed.json
+
+# 本地工作日志与开发备份
+.workbuddy/
+data/.workbuddy/
+*.bak
+*.bak_*

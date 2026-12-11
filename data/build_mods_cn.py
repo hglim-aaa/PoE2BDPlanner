@@ -3,6 +3,8 @@
 
 v2: slots[槽位组][分类名] -> {families: {词缀族: {g:1前缀/2后缀/0通用, tiers:[{l,n,t}]}}}
 武器按类型分 (匕首/单手剑/...), 副手分 法器/盾牌/箭袋/轻盾, 其余槽位单分类.
+v3: 若 raw_assets/mods_pages_us/ 存在同分类英文页, 按行序 zip 对齐补英文:
+    分类 ce(英文名), tier te(英文文本) ne(英文名)。对齐校验: 行数/生成类型/等级一致。
 """
 import re
 import json
@@ -11,6 +13,7 @@ import glob
 
 HERE = os.path.dirname(__file__)
 PAGES = os.path.join(HERE, 'raw_assets', 'mods_pages')
+PAGES_US = os.path.join(HERE, 'raw_assets', 'mods_pages_us')
 
 CAT_KIND = {
     'Claws': 'weapon1h', 'Daggers': 'weapon1h', 'Wands': 'weapon1h',
@@ -61,7 +64,8 @@ def clean_str(s):
 
 
 def build():
-    out = {'version': 2, 'source': 'poe2db.tw/cn Modifiers (ECH fetch 2026-12-01)', 'slots': {}}
+    out = {'version': 3, 'source': 'poe2db.tw/cn Modifiers (ECH fetch 2026-12-01)',
+           'slots': {}, 'cats_en': {}}
     for f in glob.glob(f'{PAGES}/*.mods.json'):
         cat_file = os.path.basename(f).replace('.mods.json', '')
         kind = CAT_KIND.get(cat_file)
@@ -75,9 +79,32 @@ def build():
         cat = m.group(1) if m else CAT_CN.get(cat_file, cat_file)
         if cat_file in CAT_CN and (not m or cat_file.startswith('Shields')):
             cat = CAT_CN[cat_file]
+        # 英文对照: /us/ 页面按行序 zip (行数/生成类型/等级一致才启用)
+        en_rows = None
+        ce = None
+        fu = os.path.join(PAGES_US, os.path.basename(f))
+        if os.path.exists(fu):
+            du = json.load(open(fu, encoding='utf-8'))
+            cn_rows = d.get('normal') or []
+            us_rows = du.get('normal') or []
+            if len(cn_rows) == len(us_rows) and all(
+                    str(a.get('ModGenerationTypeID')) == str(b2.get('ModGenerationTypeID'))
+                    and str(a.get('Level')) == str(b2.get('Level'))
+                    for a, b2 in zip(cn_rows, us_rows)):
+                en_rows = [(clean_str(r.get('str', '')), clean_str(r.get('Name', '')))
+                           for r in us_rows]
+                blu = du.get('baseitem') or {}
+                mu = re.search(r'>([^<]+)</a>', blu.get('link_name', ''))
+                ce = mu.group(1) if mu else None
+            else:
+                print('US misalign, skip en:', cat_file)
         slot = out['slots'].setdefault(kind, {})
         fams = slot.setdefault(cat, {})
+        if ce:
+            out['cats_en'][cat] = ce
+        idx = -1
         for e in d.get('normal', []):
+            idx += 1
             g = e.get('ModGenerationTypeID')
             try:
                 g = int(str(g))
@@ -98,7 +125,14 @@ def build():
             if famd['g'] != g and famd['g'] == 0:
                 famd['g'] = g
             if not any(t['t'] == txt for t in famd['tiers']):
-                famd['tiers'].append({'l': lv, 'n': nm, 't': txt})
+                tier = {'l': lv, 'n': nm, 't': txt}
+                if en_rows is not None and idx < len(en_rows):
+                    te, ne = en_rows[idx]
+                    if te:
+                        tier['te'] = te
+                    if ne:
+                        tier['ne'] = ne
+                famd['tiers'].append(tier)
     # 排序 + 分类排序
     for kind, cats in out['slots'].items():
         for cat, fams in cats.items():

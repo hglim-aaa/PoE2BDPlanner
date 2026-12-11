@@ -80,7 +80,7 @@ def main():
         labels2 = pg.evaluate("() => [...document.querySelectorAll('#pmDoll .pm-slot .pm-slot-label')].map(e=>e.textContent)")
         assert '武器 Ⅱ' in labels2 and '武器 Ⅰ' not in labels2, f'武器组Ⅱ未切换: {labels2}'
         assert pg.evaluate("() => document.querySelectorAll('#pmDoll .pm-slot.filled').length") == 1, '武器组Ⅱ应仅剩胸甲点亮(固定槽)'
-        assert pg.evaluate("() => document.querySelectorAll('#pmGearScene .pm-wset.has').length") == 1, '仅武器组Ⅰ应带 ✓ 角标'
+        assert pg.evaluate("() => document.querySelectorAll('#pmGearScene .pm-wset-btns .pm-wset.has').length") == 1, '仅武器组Ⅰ应带 ✓ 角标'
         assert slot_by_label('武器 Ⅱ'), '点击武器Ⅱ槽未打开编辑器'
         pg.fill('#pmGeTxt', '单手剑+盾')
         pg.evaluate("() => document.activeElement && document.activeElement.blur()")
@@ -204,7 +204,10 @@ def main():
         s5 = pg.evaluate('() => window.__poeplan.state()')
         g = s5['gearSchemes'][0]
         assert s5['gearSchemes'][0]['name'] == '导入装备' and '高ES' in g['slots']['Helm1'], '导入还原失败'
-        assert '传奇: Kalandra' in g['slots']['Ring1'], 'unique_name 未转文本'
+        # v0.9.18: 传奇名转结构化引用 → 按当前语言显示 (sc → 中文名), 切英文可跟随
+        assert '卡兰德之触' in g['slots']['Ring1'] or '传奇: Kalandra' in g['slots']['Ring1'], f"unique_name 未转文本: {g['slots']['Ring1']!r}"
+        ring_ref = (g.get('iref') or {}).get('Ring1') or []
+        assert any(r.get('k') == 'uq' for r in ring_ref), f'导入传奇未建引用: {ring_ref}'
         assert g['min'] == 30 and g['max'] == 100
         assert '[Lv.' not in g['slots']['Weapon1']
 

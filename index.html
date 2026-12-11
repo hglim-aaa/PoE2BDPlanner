@@ -8,15 +8,16 @@
 </head>
 <body>
   <header id="topbar">
-    <div class="brand">⚔ PoE2 BD 规划器 <span class="ver">v0.9.14 · 珠宝词缀池前/后缀过滤按钮, 失落珠宝新增「将范围升级为极大型」(半径500→超大盘1500)</span></div>
+    <div class="brand">⚔ PoE2 BD 规划器 <span class="ver">v0.9.39 · 武器组归属按官方职业页修正 (20 颗非技能组宝石撤组/骑士升华战旗撤组) + 剑精魂 9 颗·暗影精魂 7 颗官方名单锁定 · 复原剑/匕首/陷阱分类 (1.0 征服者新技能, 71 颗) · 原始/变形归并一组 · 宝石库 1.0 官方重建 (辅助官方分类过滤/536 官方译名同步/全量宝石说明) · 千面大师三升华盘 (专精手动激活/连线按组着色) · 战团解锁提示 · 升华多选一变体 · 从无到有全树预览圈 · 官方ID映射 (GGG 1.0.0)</span></div>
     <div class="top-actions">
       <label>职业 <select id="classSel"></select></label>
       <label>升华 <select id="ascSel"><option value="">未选择</option></select></label>
       <button id="btnExport" class="btn">导出 .build</button>
       <button id="btnImport" class="btn">导入 .build</button>
-      <button id="langBtn" class="btn mini" title="简体/繁体名称切换 (技能/天赋/物品名, poe2db /tw 权威)">繁</button>
+      <button id="seasonBtn" class="btn mini" title="选择赛季数据源 (新赛季只需新增数据包, 加点/装备/方案跨赛季保留)" style="display:none">赛季</button>
+      <button id="langBtn" class="btn mini" title="选择名称语言: 简体中文 / 繁體中文 / English (技能/天赋/物品名, poe2db 权威)">简</button>
       <button id="btnCheckUpd" class="btn mini" title="检查 GitHub 上的新版本">⟳ 检查更新</button>
-      <input type="file" id="fileInput" accept=".build,.json" hidden>
+      <input type="file" id="fileInput" accept=".build,.json,.xml" hidden>
     </div>
   </header>
 
@@ -42,18 +43,6 @@
         <button id="btnOpenGear" class="btn mini wide">🛡 装备方案…</button>
         <div class="panel-note">技能方案独立于天赋阶段：各方案设置等级区间，导出时按区间写入 level_interval；装备方案按槽位填写目标基底与词条，导出后游戏内悬停装备栏蓝色图标可见。</div>
       </section>
-      <section class="panel">
-        <h3>珠宝与范围圈</h3>
-        <label class="fn-toggle"><input type="checkbox" id="fnToggle"> 显示所有「无根之源」范围圈 <span class="sub">(核心天赋为圆心, 半径1000)</span></label>
-        <div class="panel-note">
-          右键点击<b>已分配</b>的珠宝孔 → 添加珠宝：<br>
-          💎 传奇珠宝（英雄悲歌/不朽恨意选分支；力抗黑暗/泉井之心/渎灵选词缀；可控变形选环带；无根之源绑核心天赋）<br>
-          🔑 失落珠宝（红玉/翡翠/蓝玉/宝钻 各自专属词缀池，范围随「范围升级」词缀自动变化）<br>
-          ⭐ 稀有珠宝（普通珠宝词缀，无范围圈）<br>
-          传奇自带半径（英雄悲歌/不朽恨意 1500 等）自动画圈。<br>
-          取消珠宝孔的分配点数会自动移除其珠宝。
-        </div>
-      </section>
     </aside>
 
     <section id="treeArea">
@@ -64,14 +53,66 @@
           <button data-m="0" class="btn mini on">普通</button>
           <button data-m="1" class="btn mini ws1">武器①</button>
           <button data-m="2" class="btn mini ws2">武器②</button>
+          <button data-m="3" class="btn mini ws3" hidden>武器③</button>
+        </span>
+        <span id="ascBoard" class="alloc-mode" hidden title="千面大师: 升华盘变为 组①②③ 三个可切换盘 (各6点独立分配), 每盘千面大师与专精自动激活">
+          <span class="am-label">升华盘:</span>
+          <button data-w="1" class="btn mini ws1">组①</button>
+          <button data-w="2" class="btn mini ws2">组②</button>
+          <button data-w="3" class="btn mini ws3">组③</button>
         </span>
         <button id="btnResetView" class="btn mini">主树视图</button>
         <button id="btnFitAll" class="btn mini">整树视图</button>
         <button id="btnToggleLabel" class="btn mini toggle">节点名: 开</button>
+        <span id="hlFilters" class="hl-filters" title="高亮树上的对应节点 (借鉴 doryani 模拟器筛选条)">
+          <button data-f="k" class="btn mini hl">基石</button>
+          <button data-f="nt" class="btn mini hl">传奇</button>
+          <button data-f="j" class="btn mini hl">珠宝孔</button>
+          <button data-f="a" class="btn mini hl">升华</button>
+        </span>
+        <span id="treeSearchWrap" title="搜索天赋点: 输入名称/关键词高亮匹配节点 (视口外也会显示金圈), 回车跳到匹配区域, Esc 清空">
+          <input id="treeSearch" type="text" placeholder="🔍 搜索天赋点…" autocomplete="off" spellcheck="false">
+          <span id="searchCount" hidden></span>
+        </span>
         <span id="treeStats"></span>
         <span id="warnBox"></span>
       </div>
       <svg id="treeSvg"></svg>
+      <div id="zoomBar" title="缩放控制 (借鉴 doryani 模拟器)">
+        <button id="zoomOut" class="zb-btn">−</button>
+        <span id="zoomPct">30%</span>
+        <button id="zoomIn" class="zb-btn">＋</button>
+        <button id="zoomFit" class="zb-btn zb-wide">适应全树</button>
+      </div>
+            <aside id="jpPanel">
+        <div id="jpHead">
+          <span class="jp-title">珠宝与属性</span>
+          <button id="jpToggle" title="收起 / 展开面板">»</button>
+        </div>
+        <div id="jpTabs">
+          <button class="jp-tab on" data-t="jewel">珠宝模拟</button>
+          <button class="jp-tab" data-t="stat">属性汇总</button>
+        </div>
+        <div class="jp-body" id="jpJewel">
+          <label class="fn-toggle"><input type="checkbox" id="fnToggle"> 显示全部核心天赋的「从无到有」预览圈 <span class="sub">(无需分配, 1.0 半径700)</span></label>
+          <label class="fn-toggle"><input type="checkbox" id="barToggle"> 巴雅地脉 +40% <span class="sub">(失落珠宝范围, 1.0: 980/1127/1274/1470)</span></label>
+          <div class="panel-note">
+            右键点击<b>已分配</b>的珠宝孔 → 添加珠宝：<br>
+            💚 无根之源 (从无到有): 绑定的<b>核心天赋</b>出现范围圈 (半径700), 圈内天赋可<b>隔空分配</b>, 无需连线路径 (1.0)<br>
+            💎 传奇珠宝（英雄悲歌/不朽恨意选分支；力抗黑暗/泉井之心/渎灵选词缀；可控变形选环带）<br>
+            🔑 失落珠宝（红玉/翡翠/蓝玉/宝钻 各自专属词缀池，范围随「范围升级」词缀自动变化）<br>
+            ⭐ 稀有珠宝（普通珠宝词缀，无范围圈）<br>
+            1.0 补丁: 所有范围珠宝半径统一 -30% — 小700 / 中805 / 大910 / 超大1050 (世界坐标×1.2)<br>
+            取消珠宝孔的分配点数会自动移除其珠宝。
+          </div>
+        </div>
+        <div class="jp-body" id="jpStat" hidden>
+          <div class="ss-head"><span class="sub" id="ssScope">累计已分配</span></div>
+          <div id="statSum" class="ss-body"></div>
+          <div class="panel-note">按当前视图聚合已分配节点的全部词条: 数值型词条求和排序, 其余按出现次数计数。</div>
+        </div>
+      </aside>
+      <button id="sideToggle" title="收起 / 展开侧栏">«</button>
       <div id="tooltip" hidden></div>
     </section>
   </main>
@@ -124,8 +165,9 @@
           <div class="pm-wset-btns">
             <button class="pm-wset on" data-ws="1" title="武器组 Ⅰ (主武器栏)">Ⅰ</button>
             <button class="pm-wset" data-ws="2" title="武器组 Ⅱ (副武器栏)">Ⅱ</button>
+            <button class="pm-wset" data-ws="3" title="武器组 Ⅲ (千面大师)" hidden>Ⅲ</button>
           </div>
-          <span class="pm-wset-hint">武器组切换 · 两组武器/副手笔记独立保存，带 ✓ 表示该组已填笔记</span>
+          <span class="pm-wset-hint">武器组切换 · 各组武器/副手笔记独立保存，带 ✓ 表示该组已填笔记 (千面大师后解锁第三组)</span>
         </div>
         <div class="pm-dollwrap">
           <div id="pmDoll" class="pm-doll"></div>
@@ -133,6 +175,11 @@
         </div>
         <div id="pmGearEditor" class="pm-ge" hidden>
           <div class="pm-ge-head"><span id="pmGeTitle"></span>
+            <span id="pmGeWset" class="pm-ge-wset" hidden>
+              <button class="pm-wset" data-ws="1" title="切换到武器组 Ⅰ">Ⅰ</button>
+              <button class="pm-wset" data-ws="2" title="切换到武器组 Ⅱ">Ⅱ</button>
+              <button class="pm-wset" data-ws="3" title="切换到武器组 Ⅲ (千面大师)" hidden>Ⅲ</button>
+            </span>
             <button id="pmGeBaseBtn" class="pm-op" title="基底/传奇装备参考 (点击传奇自动添加其授予技能)">基底</button>
             <button id="pmGeModBtn" class="pm-op" title="打开/关闭词缀参考 (点击词缀插入笔记)">词缀</button>
             <button id="pmGeClose" class="pm-op">✕</button></div>

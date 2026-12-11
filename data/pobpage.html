@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>// The per-visitor hints on <html>, set before first paint. HeadBase.astro inlines this file's text (`?raw`) as the
+// first script in <head>; it is not a module and imports nothing. The server renders every variant of the top bar
+// for everyone, so the HTML stays one cacheable document, and `index.css` (`.hint-*`) hides the variants these
+// attributes rule out. The browser therefore paints the right variant in the first frame and hydration changes
+// nothing. `headHints.dom.test.ts` runs this exact text.
+//
+// - `data-auth="in"`: a session hint, `useAuth`'s `isAuthed` rule: the first of the JS-readable `ninjafe` claims
+//   cookie and the legacy pre-split `ninja` JWT (`shared/auth/legacyNinjaCookie.ts`) whose claims have the expected
+//   shape, if its `expires` is still ahead. Nothing secret: the claims cookie is display data, and the server never
+//   trusts it.
+// - `data-ff-<flag>`: the feature flags, and the only place their rule lives (`hasFeatureFlag` reads these
+//   attributes): `?!flag` removes the flag's cookie, `?flag` or the cookie sets it for another 7 days.
+// - `data-preferred-game`: `?poe1` / `?poe2`, else the `preferredGame` the game pages remember, else poe1. Only a
+//   page without a game of its own (the global layout) shows a variant by it.
+(() => {
+    const root = document.documentElement;
+    const params = new URLSearchParams(location.search);
+
+    const getCookie = (name) => {
+        const prefix = `${encodeURIComponent(name)}=`;
+        for (const part of document.cookie.split("; ")) {
+            if (part.startsWith(prefix)) {
+                const raw = part.slice(prefix.length);
+                try {
+                    return decodeURIComponent(raw);
+                } catch {
+                    return raw;
+                }
+            }
+        }
+        return undefined;
+    };
+
+    // The claims if they have the shape `parseNinjaCookie` / `decodeLegacyNinjaCookie` accept, else undefined.
+    const claimsOf = (json) => {
+        try {
+            const claims = JSON.parse(json);
+            return typeof claims === "object" &&
+                claims !== null &&
+                typeof claims.name === "string" &&
+                typeof claims.account === "string" &&
+                typeof claims.expires === "string"
+                ? claims
+                : undefined;
+        } catch {
+            return undefined;
+        }
+    };
+
+    const legacyClaims = (jwt) => {
+        const payload = jwt?.split(".")[1];
+        if (!payload) {
+            return "";
+        }
+        try {
+            const base64 = payload.replace(/-/g, "+").replace(/_/g, "/");
+            const bytes = atob(base64 + "=".repeat((4 - (base64.length % 4)) % 4));
+            return new TextDecoder().decode(Uint8Array.from(bytes, (c) => c.charCodeAt(0)));
+        } catch {
+            return "";
+        }
+    };
+
+    // As `useAuth`: the first cookie with usable claims (`ninjafe`, else the legacy `ninja`), then its expiry.
+    const session = claimsOf(getCookie("ninjafe")) ?? claimsOf(legacyClaims(getCookie("ninja")));
+    if (session && (Number.parseInt(session.expires) || 0) * 1000 > Date.now()) {
+        root.dataset.auth = "in";
+    }
+
+    for (const flag of ["buildvalue", "buildsummary", "characterdiff"]) {
+        let on = false;
+        if (params.has(`!${flag}`)) {
+            document.cookie = `${flag}=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
+        } else if (params.has(flag) || getCookie(flag)) {
+            const expires = new Date(Date.now() + 7 * 86_400_000).toUTCString();
+            document.cookie = `${flag}=true; path=/; expires=${expires}`;
+            on = true;
+        }
+        root.toggleAttribute(`data-ff-${flag}`, on);
+    }
+
+    let game = params.has("poe1") ? "poe1" : params.has("poe2") ? "poe2" : undefined;
+    if (!game) {
+        try {
+            const stored = localStorage.getItem("preferredGame");
+            game = stored === "poe2" ? "poe2" : "poe1";
+        } catch {
+            game = "poe1";
+        }
+    }
+    root.dataset.preferredGame = game;
+})();
+</script><script>(() => {
+let d = document,
+r = d.documentElement,
+p = r.dataset.locale || "en",
+t = (d.cookie.match(/(?:^|; )ninja_lang=([a-z-]+)/) || [])[1];
+if (!t || t == p || !/^(en|de|fr|es|ja|ko|pt-br|ru|th|zh-tw)$/.test(t)) return;
+try {
+if (!sessionStorage.getItem("poeninja.langRedirect")) sessionStorage.setItem("poeninja.langRedirect", p);
+} catch {}
+let q = location.pathname.slice(p == "en" ? 0 : p.length + 1) || "/";
+location.replace((t == "en" ? q : "/" + t + (q == "/" ? "" : q)) + location.search + location.hash);
+})();</script><link rel="icon" type="image/png" sizes="192x192" href="/favicons/android-icon-192x192.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png"><link rel="icon" type="image/png" sizes="96x96" href="/favicons/favicon-96x96.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png"><title>Path of Building - Level 97 Shaman - Path of Exile 2 - poe.ninja</title><meta name="description" content="Level 97 Shaman build."/><link rel="canonical" href="https://poe.ninja/poe2/pob/28fda"/><link rel="alternate" hrefLang="en" href="https://poe.ninja/poe2/pob/28fda"/><link rel="alternate" hrefLang="de" href="https://poe.ninja/de/poe2/pob/28fda"/><link rel="alternate" hrefLang="fr" href="https://poe.ninja/fr/poe2/pob/28fda"/><link rel="alternate" hrefLang="es" href="https://poe.ninja/es/poe2/pob/28fda"/><link rel="alternate" hrefLang="ja" href="https://poe.ninja/ja/poe2/pob/28fda"/><link rel="alternate" hrefLang="ko" href="https://poe.ninja/ko/poe2/pob/28fda"/><link rel="alternate" hrefLang="pt-br" href="https://poe.ninja/pt-br/poe2/pob/28fda"/><link rel="alternate" hrefLang="ru" href="https://poe.ninja/ru/poe2/pob/28fda"/><link rel="alternate" hrefLang="th" href="https://poe.ninja/th/poe2/pob/28fda"/><link rel="alternate" hrefLang="zh-tw" href="https://poe.ninja/zh-tw/poe2/pob/28fda"/><link rel="alternate" hrefLang="x-default" href="https://poe.ninja/poe2/pob/28fda"/><meta property="og:title" content="Path of Building - Level 97 Shaman - Path of Exile 2 - poe.ninja"/><meta property="og:description" content="Level 97 Shaman build."/><meta property="og:url" content="https://poe.ninja/poe2/pob/28fda"/><meta property="og:image" content="https://poe.ninja/poe2/pob/28fda/card/current.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:type" content="website"/><meta property="og:site_name" content="poe.ninja"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="Path of Building - Level 97 Shaman - Path of Exile 2 - poe.ninja"/><meta name="twitter:description" content="Level 97 Shaman build."/><meta name="twitter:image" content="https://poe.ninja/poe2/pob/28fda/card/current.png"/><meta name="twitter:domain" content="poe.ninja"/><meta name="twitter:url" content="https://poe.ninja/poe2/pob/28fda"/><!-- META --><style>
+            :root {
+                --background: hsla(204, 25%, 3%);
+                --background-image: url(/poe2-assets/images/bg.webp);
+            }
+
+            body {
+                background: linear-gradient(transparent 100vh, var(--background) 150vh, hsl(204, 24%, 5%)),
+                    var(--background);
+            }
+
+            body::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 150%;
+                z-index: -1;
+                background-image: linear-gradient(177deg, transparent 30vh, var(--background) 150vh),
+                    var(--background-image);
+                background-repeat: no-repeat;
+                background-size: cover;
+                will-change: transform;
+            }
+    </style><script async src="https://www.googletagmanager.com/gtag/js?id=G-KP9BFRZBHE"></script><script>(function(){const contentGroup = "poe2/Path of Building";
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+        window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    window.gtag("config", "G-KP9BFRZBHE", {
+        content_group: contentGroup,
+    });
+})();</script><script data-cfasync="false">(function(){const fullScreenLayout = false;
+const mobileDisabledUnits = [];
+const loadScripts = true;
+
+            function loadScript(src) {
+                const script = document.createElement("script");
+                script.setAttribute("data-cfasync", "false");
+                script.src = src;
+                // Dynamically inserted scripts default to async; async=false keeps insertion
+                // order so the privacy scripts execute before the header script, as Ezoic requires.
+                script.async = false;
+                document.head.appendChild(script);
+            }
+
+            window.ezstandalone = window.ezstandalone || {};
+            window.ezstandalone.cmd = window.ezstandalone.cmd || [];
+
+            // config() and setEzoicAnchorAd() must run before showAds(); this head script pushes
+            // onto cmd before any EzoicAdSpot in the body does, so queue order guarantees it.
+            if (fullScreenLayout) {
+                window.ezstandalone.cmd.push(function () {
+                    window.ezstandalone.config({ disableLeftSideRail: true, disableRightSideRail: true });
+                });
+            }
+
+            if (mobileDisabledUnits.includes("bottom_rail") && window.innerWidth <= 768) {
+                window.ezstandalone.cmd.push(function () {
+                    window.ezstandalone.setEzoicAnchorAd(false);
+                });
+            }
+
+            // Queued after the config pushes above. No argument: there are no spots to fill. The
+            // id-less spot pairing in sa.min.js scans for an object argument, so this call takes no spot.
+            if (fullScreenLayout) {
+                window.ezstandalone.cmd.push(function () {
+                    window.ezstandalone.showAds();
+                });
+            }
+
+            if (loadScripts && !/^(.*;)?\s*ninja-patreon\s*=\s*[^;]/.test(document.cookie)) {
+                loadScript("https://cmp.gatekeeperconsent.com/min.js");
+                loadScript("https://the.gatekeeperconsent.com/cmp.min.js");
+                loadScript("https://www.ezojs.com/ezoic/sa.min.js");
+                loadScript("https://ezoicanalytics.com/analytics.js");
+            }
+        })();</script><link rel="stylesheet" href="https://assets.poe.ninja/_astro/TopBar.BSCnffA5.css"><style>.button{font-weight:var(--font-weight-medium);border-radius:var(--rounded-sm);cursor:pointer;user-select:none;white-space:nowrap;grid-auto-flow:column;justify-content:center;align-items:center;gap:.5em;text-decoration:none;transition:all 50ms;display:inline-grid}.button[data-full-width=true]{width:100%}.button[data-variant=plain]{font-weight:inherit;line-height:inherit;border-radius:.2rem}.button[data-variant=floating]{color:hsla(var(--emerald-950));background-color:hsla(var(--emerald-500), var(--opacity-100));border-radius:var(--rounded-full)}.button[data-variant=text]{font-weight:var(--font-weight-normal);text-transform:uppercase;color:hsla(var(--coolgrey-100), var(--opacity-95));background-color:hsla(var(--coolgrey-850), var(--opacity-95))}.button[data-variant=text]:hover{color:hsla(var(--coolgrey-100), var(--opacity-95));background-color:hsla(var(--coolgrey-800), var(--opacity-95))}.button[data-variant=outlined]{color:hsla(var(--emerald-500));border:1px solid hsla(var(--emerald-500))}.button[data-variant=outlined]:hover,.button[data-variant=outlined][aria-pressed=true]{color:hsla(var(--emerald-950));background-color:hsla(var(--emerald-500))}.button[data-variant=danger]{color:hsla(var(--red-500));border:1px solid hsla(var(--red-500))}.button[data-variant=danger]:hover{color:hsla(var(--red-900));background-color:hsla(var(--red-500))}.button[data-variant=solid]{color:hsla(var(--emerald-950));background-color:hsla(var(--emerald-500));transition:none;position:relative}.button[data-variant=round]{color:hsla(var(--emerald-500));background-color:var(--color-coolgrey-800);border-radius:var(--rounded-full);padding-left:1em!important;padding-right:1em!important}.button[data-variant=round]:hover{color:var(--color-coolgrey-800);background-color:hsla(var(--emerald-500))}.button[data-size=xsmall]{font-size:var(--text-xs);height:var(--s6);gap:.25em;padding:0 .5em}.button[data-size=small]{font-size:var(--text-sm);height:2.5rem;padding:0 .75em}.button[data-size=base]{font-size:var(--text-base);height:3rem;padding:0 .75em}.button[data-size=large]{font-size:var(--text-lg);height:4rem;padding:0 .75em}.button:disabled{color:hsla(var(--coolgrey-400));background-color:hsla(var(--coolgrey-800));cursor:not-allowed;pointer-events:none}.button[data-variant=gradient]{z-index:1;border-radius:var(--rounded-sm);background:0 0;text-decoration:none;position:relative}.button[data-variant=gradient]:hover{color:#000}.button[data-variant=gradient]:before,.button[data-variant=gradient]:after{content:" ";position:absolute}.button[data-variant=gradient]:before{z-index:-2;border-radius:var(--rounded-sm);background:linear-gradient(45deg,red 0%,#ff4000 11%,#ff5e00 22%,#ff7300 33%,#ff8c00 44%,#ff9d00 56%,#ffb300 67%,#ffc400 78%,#ffd900 89%,#ffea00 100%);inset:0}.button[data-variant=gradient]:after{background-color:var(--color-coolgrey-850);border-radius:calc(var(--rounded-sm) - 2px);z-index:-1;opacity:1;transition:all .2s ease-in-out;inset:2px}.button[data-variant=gradient]:hover:after{opacity:0}
+._text_1fauf_1[data-variant=important],._text_1fauf_1[data-variant=bold]{font-weight:var(--font-weight-bold)}._text_1fauf_1[data-variant=relevant]{background-color:hsla(var(--yellow-700), var(--opacity-100))}._text_1fauf_1[data-variant=small]{font-size:.8em;font-style:italic}._text_1fauf_1[data-variant=code]{font-family:var(--font-mono)}._text_1fauf_1[data-variant=subdued]{color:hsla(var(--coolgrey-300), var(--opacity-100))}._text_1fauf_1[data-scale="10_caption"]{font-size:var(--text-xs)}._text_1fauf_1[data-scale="20_body-small"]{font-size:var(--text-sm)}._text_1fauf_1[data-scale="30_body-base"]{font-size:var(--text-base)}._text_1fauf_1[data-scale="40_subheading"]{font-size:var(--text-sm);line-height:var(--leading-tight);font-weight:var(--font-weight-medium);letter-spacing:var(--tracking-wider);text-transform:uppercase}._text_1fauf_1[data-scale="50_heading-small"]{font-size:var(--text-base);font-weight:var(--font-weight-medium);line-height:var(--leading-tight)}._text_1fauf_1[data-scale="60_heading-base"]{font-size:var(--text-lg);font-weight:var(--font-weight-medium);line-height:var(--leading-tight);letter-spacing:var(--tracking-wide)}._text_1fauf_1[data-scale="70"]{font-size:var(--text-xl);font-weight:var(--font-weight-semibold);letter-spacing:var(--tracking-wide);line-height:var(--leading-tight)}._text_1fauf_1[data-scale="80"]{font-size:var(--text-2xl);font-weight:var(--font-weight-semibold);line-height:var(--leading-tight)}._text_1fauf_1[data-scale="90"]{font-size:var(--text-4xl);font-weight:var(--font-weight-bold);line-height:var(--leading-tight)}._text_1fauf_1[data-scale="100"]{font-size:var(--text-5xl);font-weight:var(--font-weight-bold);line-height:var(--leading-tight)}
+.layout-stack{flex-direction:column;justify-content:flex-start;display:flex}.layout-stack.split-after-2>:nth-child(2){margin-bottom:auto}.layout-stack.split-after-2:last-child{height:100%}
+._item-body_dvpoe_1{padding:var(--s2);border-radius:0 0 var(--rounded-xs) var(--rounded-xs);font-size:var(--text-base);border-top:none}._item-body_dvpoe_1:empty{display:none}._item-body_dvpoe_1 *+*{margin-top:var(--s1)}._item-body_dvpoe_1>:not(:first-child):not(:empty):before{content:"";width:50%;height:2px;margin:var(--s2) auto;background-image:linear-gradient(to right, transparent, hsla(var(--item-type-colour), var(--opacity-50)), transparent);display:block}._item-body_dvpoe_1>:empty+:not(:empty):before{display:none}._item-body_dvpoe_1>:not(:empty)~:empty+:not(:empty):before{content:"";width:50%;height:2px;margin:var(--s2) auto;background-image:linear-gradient(to right, transparent, hsla(var(--item-type-colour), var(--opacity-50)), transparent);display:block}._item-body_dvpoe_1>:empty{display:none}.uniqueitem{color:hsla(var(--item-unique))}.currencyitem{color:hsla(var(--item-currency))}.corrupted{color:hsla(var(--item-corrupted))}.divination{color:#0ebaff}.gemitem{color:hsla(var(--item-gem))}.default{color:#7f7f7f}.magicitem{color:hsla(var(--item-magic))}.whiteitem{color:#c8c8c8}.rareitem{color:hsla(var(--item-rare))}.normal{color:var(--color-coolgrey-50)}.requires:not(:last-child):after{content:", "}
+.link{color:inherit;font-size:inherit;line-height:inherit;font-weight:inherit;cursor:pointer;user-select:none;grid-auto-flow:column;align-items:center;gap:.25em;text-decoration:none;display:inline-grid}.link:hover{text-decoration:underline}
+._checkbox_11ka3_1{grid-area:checkbox}input:not(:checked)+._checkbox_11ka3_1{display:"none"}
+._layout-cluster_hedo7_1>*{flex:var(--flex-value)}.header{padding:var(--s3) var(--s6);justify-content:space-between;align-items:center;display:flex;box-shadow:0 3px 5px 1px #00000080}.header2{height:var(--s6);box-shadow:0 3px 5px 1px #00000080}
+._item-border_1rsc3_1:not(:last-child){padding-bottom:var(--s6);margin-bottom:var(--s6);border-bottom:1px solid var(--color-coolgrey-800)}._item-image_1rsc3_7{margin-right:var(--s2);flex:0 10%;justify-content:center;display:flex}._item-image_1rsc3_7:hover>img{filter:drop-shadow(0 0 .25rem var(--color-coolgrey-1000))}._item-skills_1rsc3_17{grid-template-columns:1fr;grid-template-rows:masonry;gap:var(--s2);align-items:start;width:100%;display:grid}@media (width>=768px){._item-skills_1rsc3_17{grid-template-columns:1fr 1fr}}@media (width>=1024px){._item-skills_1rsc3_17{grid-template-columns:1fr 1fr 1fr}}._equipment_q0jou_1{--cellSize:var(--s12);gap:var(--s2);grid-template-areas:"WTab WTab. . . .OTab OTab""Weapon Weapon.Helm Helm.Offhand Offhand""Weapon Weapon.Helm Helm.Offhand Offhand""Weapon Weapon Ring3 BodyArmour BodyArmour Amulet Offhand Offhand""Weapon Weapon Ring BodyArmour BodyArmour Ring2 Offhand Offhand"".Gloves Gloves BodyArmour BodyArmour Boots Boots."".Gloves Gloves Belt Belt Boots Boots.""Trinket LifeFlask Charms Charms Charms Charms ManaFlask."".LifeFlask Charms Charms Charms Charms ManaFlask.";justify-content:center;display:grid}@media (width>=640px){._equipment_q0jou_1{--cellSize:var(--s16)}}@media (width>=768px){._equipment_q0jou_1{--cellSize:var(--s14)}}@media (width>=1024px){._equipment_q0jou_1{--cellSize:var(--s16)}}._equipment_q0jou_1{grid-template-columns:repeat(8, var(--cellSize));grid-template-rows:var(--s12) repeat(8, var(--cellSize))}
+</style></head><body class="grid"><header role="banner" id="header"><style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).load=e,window.dispatchEvent(new Event(`astro:load`))})();</script><script>(function(){function e(t){"@babel/helpers - typeof";return e=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},e(t)}function t(t,n){if(e(t)!=`object`||!t)return t;var r;if(typeof Symbol<`u`&&(r=t[Symbol.toPrimitive])!==void 0){var i=r.call(t,n||`default`);if(e(i)!=`object`)return i;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(n===`string`?String:Number)(t)}function n(n){var r=t(n,`string`);return e(r)==`symbol`?r:r+``}function r(e,t,r){return(t=n(t))in e?Object.defineProperty(e,t,{value:r,enumerable:!0,configurable:!0,writable:!0}):e[t]=r,e}let i=/* @__PURE__ */ new Set([`__proto__`,`constructor`,`prototype`]);{let e={0:e=>a(e),1:e=>n(e),2:e=>new RegExp(e),3:e=>new Date(e),4:e=>new Map(n(e)),5:e=>new Set(n(e)),6:e=>BigInt(e),7:e=>new URL(e),8:e=>new Uint8Array(e),9:e=>new Uint16Array(e),10:e=>new Uint32Array(e),11:e=>1/0*e},t=t=>{let[n,r]=t;return n in e?e[n](r):void 0},n=e=>e.map(t),a=e=>typeof e!=`object`||!e?e:Object.fromEntries(Object.entries(e).map(([e,n])=>[e,t(n)]));class o extends HTMLElement{constructor(...e){super(...e),r(this,`Component`,void 0),r(this,`hydrator`,void 0),r(this,`hydrate`,async()=>{var e;if(!this.hydrator||!this.isConnected)return;let t=(e=this.parentElement)==null?void 0:e.closest(`astro-island[ssr]`);if(t){t.addEventListener(`astro:hydrate`,this.hydrate,{once:!0});return}let n=this.querySelectorAll(`astro-slot`),r={},i=this.querySelectorAll(`template[data-astro-template]`);for(let e of i){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`data-astro-template`)||`default`]=e.innerHTML,e.remove())}for(let e of n){let t=e.closest(this.tagName);t!=null&&t.isSameNode(this)&&(r[e.getAttribute(`name`)||`default`]=e.innerHTML)}let o;try{o=this.hasAttribute(`props`)?a(JSON.parse(this.getAttribute(`props`))):{}}catch(e){let t=this.getAttribute(`component-url`)||`<unknown>`,n=this.getAttribute(`component-export`);throw n&&(t+=` (export ${n})`),console.error(`[hydrate] Error parsing props for component ${t}`,this.getAttribute(`props`),e),e}await this.hydrator(this)(this.Component,o,r,{client:this.getAttribute(`client`)}),this.removeAttribute(`ssr`),this.dispatchEvent(new CustomEvent(`astro:hydrate`))}),r(this,`unmount`,()=>{this.isConnected||this.dispatchEvent(new CustomEvent(`astro:unmount`))})}disconnectedCallback(){document.removeEventListener(`astro:after-swap`,this.unmount),document.addEventListener(`astro:after-swap`,this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute(`await-children`)||document.readyState===`interactive`||document.readyState===`complete`)this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener(`DOMContentLoaded`,e),t.disconnect(),this.childrenConnectedCallback()},t=new MutationObserver(()=>{var t;((t=this.lastChild)==null?void 0:t.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue===`astro:end`&&(this.lastChild.remove(),e())});t.observe(this,{childList:!0}),document.addEventListener(`DOMContentLoaded`,e)}}async childrenConnectedCallback(){let e=this.getAttribute(`before-hydration-url`);e&&await import(e),this.start()}getRetryImportUrl(e){let t=new URL(e,document.baseURI);return t.searchParams.set(`astro-retry`,Date.now().toString()),t.toString()}async importWithRetry(e){try{return await import(e)}catch(t){return await new Promise(e=>setTimeout(e,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let t=this.getAttribute(`component-url`),n=new CustomEvent(`astro:hydration-error`,{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:t}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${t}`,e)}async start(){let e=JSON.parse(this.getAttribute(`opts`)),t=this.getAttribute(`client`);if(Astro[t]===void 0)window.addEventListener(`astro:${t}`,()=>this.start(),{once:!0});else try{await Astro[t](async()=>{let e=this.getAttribute(`renderer-url`);try{let[t,{default:n}]=await Promise.all([this.importWithRetry(this.getAttribute(`component-url`)),e?this.importWithRetry(e):Promise.resolve({default:()=>()=>{}})]),r=this.getAttribute(`component-export`)||`default`;if(r.includes(`.`)){this.Component=t;for(let e of r.split(`.`)){if(i.has(e)||!this.Component||typeof this.Component!=`object`&&typeof this.Component!=`function`||!Object.hasOwn(this.Component,e))throw Error(`Invalid component export path: ${r}`);this.Component=this.Component[e]}}else{if(i.has(r))throw Error(`Invalid component export path: ${r}`);this.Component=t[r]}return this.hydrator=n,this.hydrate}catch(e){return this.handleHydrationError(e),()=>{}}},e,this)}catch(e){this.handleHydrationError(e)}}attributeChangedCallback(){this.hydrate()}}r(o,`observedAttributes`,[`props`]),customElements.get(`astro-island`)||customElements.define(`astro-island`,o)}})();</script><astro-island uid="1hfUy0" prefix="r7" component-url="https://assets.poe.ninja/_astro/a.MI7zA92E.mjs" component-export="TopBar" renderer-url="https://assets.poe.ninja/_astro/a.qlMiQ4s7.mjs" props="{&quot;mode&quot;:[0,&quot;pob&quot;],&quot;gameContext&quot;:[0,&quot;poe2&quot;],&quot;switchGameLink&quot;:[0,&quot;/poe1/pob&quot;],&quot;locale&quot;:[0,&quot;en&quot;],&quot;poe1EconomyLeagueUrl&quot;:[0,&quot;covens&quot;],&quot;poe2EconomyLeagueUrl&quot;:[0,&quot;forbiddenrites&quot;]}" ssr client="load" before-hydration-url="https://assets.poe.ninja/_astro/a.DSlMs6AA.mjs" opts="{&quot;name&quot;:&quot;TopBar&quot;,&quot;value&quot;:true}" await-children><div lang="en" class="border-coolgrey-800 border-opacity-90 bg-coolgrey-950 bg-opacity-90 relative z-[var(--z-overlay)] border-b-2 px-3 [will-change:transform]"><div class="mx-auto my-0 flex max-w-[86rem] flex-wrap justify-between"><nav aria-label="primary" class="contents"><div class="grid w-full [grid-template-areas:&#x27;logo_utils&#x27;&#x27;buttons_buttons&#x27;] md:grid-cols-[auto_1fr_auto] md:gap-x-4 md:[grid-template-areas:&#x27;logo_buttons_utils&#x27;]"><div class="[grid-area:logo]"><a href="/" class="text-coolgrey-50 flex h-full items-center gap-4 p-2 font-logo text-2xl font-bold whitespace-nowrap hover:text-emerald-500"><img src="/shared-assets/ninja-logo.png" class="h-10 w-10 md:h-12 md:w-12" alt="logo"/><span class="hidden w-[5.4em] lg:inline-block">poe.ninja</span></a></div><div class="flex justify-start overflow-x-auto [grid-area:buttons] md:justify-center md:overflow-x-visible"><a class="hover:bg-coolgrey-900 flex h-full items-center justify-center text-center text-lg font-semibold text-nowrap px-4 py-4 md:grow lg:py-6" data-rac="" href="/poe2/economy/forbiddenrites/currency" tabindex="0" data-react-aria-pressable="true">Economy</a><a class="hover:bg-coolgrey-900 flex h-full items-center justify-center text-center text-lg font-semibold text-nowrap px-4 py-4 md:grow lg:py-6" data-rac="" href="/poe2/builds" tabindex="0" data-react-aria-pressable="true">Builds</a><a class="hover:bg-coolgrey-900 flex h-full items-center justify-center text-center text-lg font-semibold text-nowrap px-4 py-4 md:grow lg:py-6" data-rac="" href="/poe2/passive-skill-tree" tabindex="0" data-react-aria-pressable="true">Passive Skill Tree</a><div class="hover:bg-coolgrey-900 flex h-full cursor-pointer items-center justify-center px-4 py-4 text-center text-lg font-semibold text-nowrap md:grow lg:py-6" aria-expanded="false" aria-haspopup="dialog">More<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down ml-1 h-4 w-4" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></div></div><div class="flex justify-end [grid-area:utils]"><div class="flex items-center mr-4"><div class="flex"><a href="/poe1/pob" class="px-3 py-1.5 text-sm font-bold cursor-pointer select-none whitespace-nowrap no-underline flex items-center outline-none transition-all duration-100 border-2 border-r-0 rounded-l bg-coolgrey-800 text-coolgrey-300 border-coolgrey-700 hover:bg-coolgrey-700 hover:text-coolgrey-200 hover:border-coolgrey-600" aria-expanded="false" aria-haspopup="dialog">POE 1</a><div class="w-0.5 transition-all duration-100 bg-emerald-500 shadow-[0_0_4px_rgba(34,197,94,0.6)]"></div><a class="px-3 py-1.5 text-sm font-bold cursor-pointer select-none whitespace-nowrap no-underline flex items-center outline-none transition-all duration-100 border-2 border-l-0 rounded-r bg-coolgrey-900 text-white border-emerald-500 shadow-[0_0_10px_rgba(34,197,94,0.4)]" aria-expanded="false" aria-haspopup="dialog">POE 2</a></div></div><a class="hover:bg-coolgrey-900 flex h-full items-center justify-center text-center text-lg font-semibold text-nowrap px-4 py-4 lg:px-6 lg:py-6" data-rac="" href="https://discord.gg/7qSRyKdyre" tabindex="0" data-react-aria-pressable="true"><svg id="logo-discord_svg__Layer_1" viewBox="0 0 245 240" width="1em" height="1em" class="h-6 w-6"><style>.logo-discord_svg__st0{fill:#fff}</style><path class="logo-discord_svg__st0" d="M104.4 103.9c-5.7 0-10.2 5-10.2 11.1s4.6 11.1 10.2 11.1c5.7 0 10.2-5 10.2-11.1.1-6.1-4.5-11.1-10.2-11.1zm36.5 0c-5.7 0-10.2 5-10.2 11.1s4.6 11.1 10.2 11.1c5.7 0 10.2-5 10.2-11.1s-4.5-11.1-10.2-11.1z"></path><path class="logo-discord_svg__st0" d="M189.5 20h-134C44.2 20 35 29.2 35 40.6v135.2c0 11.4 9.2 20.6 20.5 20.6h113.4l-5.3-18.5 12.8 11.9 12.1 11.2 21.5 19V40.6c0-11.4-9.2-20.6-20.5-20.6zm-38.6 130.6s-3.6-4.3-6.6-8.1c13.1-3.7 18.1-11.9 18.1-11.9-4.1 2.7-8 4.6-11.5 5.9-5 2.1-9.8 3.5-14.5 4.3-9.6 1.8-18.4 1.3-25.9-.1-5.7-1.1-10.6-2.7-14.7-4.3-2.3-.9-4.8-2-7.3-3.4-.3-.2-.6-.3-.9-.5-.2-.1-.3-.2-.4-.3-1.8-1-2.8-1.7-2.8-1.7s4.8 8 17.5 11.8c-3 3.8-6.7 8.3-6.7 8.3-22.1-.7-30.5-15.2-30.5-15.2 0-32.2 14.4-58.3 14.4-58.3 14.4-10.8 28.1-10.5 28.1-10.5l1 1.2c-18 5.2-26.3 13.1-26.3 13.1s2.2-1.2 5.9-2.9c10.7-4.7 19.2-6 22.7-6.3.6-.1 1.1-.2 1.7-.2 6.1-.8 13-1 20.2-.2 9.5 1.1 19.7 3.9 30.1 9.6 0 0-7.9-7.5-24.9-12.7l1.4-1.6s13.7-.3 28.1 10.5c0 0 14.4 26.1 14.4 58.3 0 0-8.5 14.5-30.6 15.2z"></path></svg></a><a class="hover:bg-coolgrey-900 flex h-full items-center justify-center text-center text-lg font-semibold text-nowrap px-4 py-4 lg:px-6 lg:py-6" data-rac="" href="/support" tabindex="0" data-react-aria-pressable="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart h-6 w-6" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg></a><button class="hover:bg-coolgrey-900 flex h-full items-center justify-center text-center text-lg font-semibold text-nowrap px-4 py-4 md:px-6 md:py-6 outline-none" data-rac="" type="button" tabindex="0" aria-haspopup="true" aria-expanded="false" id="react-aria-_r7R_j_" data-react-aria-pressable="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe h-6 w-6" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg><span class="sr-only">Language<!-- -->: <span lang="en">English</span></span></button><a class="hover:bg-coolgrey-900 flex h-full items-center justify-center text-center text-lg font-semibold text-nowrap px-4 py-4 lg:px-6 lg:py-6 hint-auth-in" data-rac="" href="/poe2/favorites" tabindex="0" data-react-aria-pressable="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star h-6 w-6" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></a><a class="hover:bg-coolgrey-900 h-full justify-center text-center text-lg font-semibold text-nowrap px-4 py-4 lg:px-6 lg:py-6 hint-auth-out flex items-center gap-2" data-rac="" href="/account" tabindex="0" data-react-aria-pressable="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user h-6" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>Log in</a><button class="hover:bg-coolgrey-900 h-full justify-center text-center text-lg font-semibold text-nowrap px-4 py-4 md:px-6 md:py-6 hint-auth-in flex items-center gap-2 outline-none" data-rac="" type="button" tabindex="0" aria-haspopup="true" aria-expanded="false" id="react-aria-_r7R_2r_" data-react-aria-pressable="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user h-6" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-6" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div></div></nav></div></div><!--astro:end--></astro-island><script>(() => {
+let d = document,
+r = d.documentElement,
+p = r.dataset.locale || "en",
+U = "https://assets.poe.ninja/lang-offer/9ea64a238b02/",
+s,
+b;
+try {
+s = localStorage.getItem("poeninja.langOffer");
+} catch {
+return;
+}
+if (s == "never" || /(^|; )ninja_lang=/.test(d.cookie)) return;
+let [l, a] = (navigator.languages?.[0] || navigator.language || "").toLowerCase().split(/[-_]/),
+t = /^(de|fr|es|ja|ko|ru|th)$/.test(l)
+? l
+: l == "pt" && /^(br|pt|)$/.test(a || "")
+? "pt-br"
+: l == "zh" && /^(tw|hk|mo|hant)$/.test(a)
+? "zh-tw"
+: "en";
+if (t == p) return;
+b = d.createElement("div");
+b.className = "lang-offer";
+b.dataset.langOffer = t;
+b.setAttribute("data-nosnippet", "");
+d.currentScript.before(b);
+b.c = fetch(U + t + ".json").then((x) => (x.ok ? x.json() : Promise.reject()));
+b.c.catch(() => b.remove());
+d.head.append(Object.assign(d.createElement("script"), { src: U + "fill.js", onerror: () => b.remove() }));
+})();</script></header><div class="leaderboard-top"><div id="leaderboard-top" class="ads"><script data-cfasync="false">(function(){const minWidth = undefined;
+const mobileSizes = ["320x50","320x100"];
+
+    if (!minWidth || window.innerWidth >= minWidth) {
+        window.ezstandalone = window.ezstandalone || {};
+        window.ezstandalone.cmd = window.ezstandalone.cmd || [];
+        window.ezstandalone.cmd.push(function () {
+            window.ezstandalone.showAds({ mobile_sizes: mobileSizes });
+        });
+    }
+})();</script></div></div><div class="fill-left"><div id="skyscraper-left" class="ads"><script data-cfasync="false">(function(){const minWidth = 1536;
+const mobileSizes = ["320x50"];
+
+    if (!minWidth || window.innerWidth >= minWidth) {
+        window.ezstandalone = window.ezstandalone || {};
+        window.ezstandalone.cmd = window.ezstandalone.cmd || [];
+        window.ezstandalone.cmd.push(function () {
+            window.ezstandalone.showAds({ mobile_sizes: mobileSizes });
+        });
+    }
+})();</script></div></div><div class="main p-0 md:px-2" id="main"><script>(function(){let e=async e=>{await(await e())()};(self.Astro||(self.Astro={})).only=e,window.dispatchEvent(new Event(`astro:only`))})();</script><astro-island uid="9d4ti" component-url="https://assets.poe.ninja/_astro/a.B6_6rvlo.mjs" component-export="PobCharPage" renderer-url="https://assets.poe.ninja/_astro/a.qlMiQ4s7.mjs" props="{&quot;codeId&quot;:[0,&quot;28fda&quot;]}" ssr client="only" before-hydration-url="https://assets.poe.ninja/_astro/a.DSlMs6AA.mjs" opts="{&quot;name&quot;:&quot;PobCharPage&quot;,&quot;value&quot;:true}"></astro-island></div><div class="fill-right"><div id="skyscraper-right" class="ads"><script data-cfasync="false">(function(){const minWidth = 1536;
+const mobileSizes = ["320x50"];
+
+    if (!minWidth || window.innerWidth >= minWidth) {
+        window.ezstandalone = window.ezstandalone || {};
+        window.ezstandalone.cmd = window.ezstandalone.cmd || [];
+        window.ezstandalone.cmd.push(function () {
+            window.ezstandalone.showAds({ mobile_sizes: mobileSizes });
+        });
+    }
+})();</script></div></div><div class="leaderboard-bottom"><div id="leaderboard-bottom" class="ads"><script data-cfasync="false">(function(){const minWidth = undefined;
+const mobileSizes = ["320x50"];
+
+    if (!minWidth || window.innerWidth >= minWidth) {
+        window.ezstandalone = window.ezstandalone || {};
+        window.ezstandalone.cmd = window.ezstandalone.cmd || [];
+        window.ezstandalone.cmd.push(function () {
+            window.ezstandalone.showAds({ mobile_sizes: mobileSizes });
+        });
+    }
+})();</script></div></div><footer role="contentinfo" id="site-footer"><div class="flex flex-wrap gap-6 p-6" style="justify-content:space-evenly"><div><a class="button" href="/account" data-variant="outlined" data-size="base"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings h-4 w-4" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg> <!-- -->Account</a></div><div class="flex flex-col gap-2"><div class="flex items-center gap-2 font-bold">Contribute<!-- --> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="red" stroke="red" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart h-4 w-4" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg></div><a href="/support">Support the site</a></div><div class="flex flex-col gap-2"><div class="font-bold">About</div><a href="/docs">Docs &amp; FAQ</a><a href="https://discord.gg/7qSRyKdyre" class="flex items-center gap-2">Discord<!-- --> <svg id="logo-discord_svg__Layer_1" viewBox="0 0 245 240" width="1em" height="1em"><style>.logo-discord_svg__st0{fill:#fff}</style><path class="logo-discord_svg__st0" d="M104.4 103.9c-5.7 0-10.2 5-10.2 11.1s4.6 11.1 10.2 11.1c5.7 0 10.2-5 10.2-11.1.1-6.1-4.5-11.1-10.2-11.1zm36.5 0c-5.7 0-10.2 5-10.2 11.1s4.6 11.1 10.2 11.1c5.7 0 10.2-5 10.2-11.1s-4.5-11.1-10.2-11.1z"></path><path class="logo-discord_svg__st0" d="M189.5 20h-134C44.2 20 35 29.2 35 40.6v135.2c0 11.4 9.2 20.6 20.5 20.6h113.4l-5.3-18.5 12.8 11.9 12.1 11.2 21.5 19V40.6c0-11.4-9.2-20.6-20.5-20.6zm-38.6 130.6s-3.6-4.3-6.6-8.1c13.1-3.7 18.1-11.9 18.1-11.9-4.1 2.7-8 4.6-11.5 5.9-5 2.1-9.8 3.5-14.5 4.3-9.6 1.8-18.4 1.3-25.9-.1-5.7-1.1-10.6-2.7-14.7-4.3-2.3-.9-4.8-2-7.3-3.4-.3-.2-.6-.3-.9-.5-.2-.1-.3-.2-.4-.3-1.8-1-2.8-1.7-2.8-1.7s4.8 8 17.5 11.8c-3 3.8-6.7 8.3-6.7 8.3-22.1-.7-30.5-15.2-30.5-15.2 0-32.2 14.4-58.3 14.4-58.3 14.4-10.8 28.1-10.5 28.1-10.5l1 1.2c-18 5.2-26.3 13.1-26.3 13.1s2.2-1.2 5.9-2.9c10.7-4.7 19.2-6 22.7-6.3.6-.1 1.1-.2 1.7-.2 6.1-.8 13-1 20.2-.2 9.5 1.1 19.7 3.9 30.1 9.6 0 0-7.9-7.5-24.9-12.7l1.4-1.6s13.7-.3 28.1 10.5c0 0 14.4 26.1 14.4 58.3 0 0-8.5 14.5-30.6 15.2z"></path></svg></a><a href="/stats">Statistics</a><a href="/poe1/data">Data dumps</a></div><div class="flex flex-col gap-2"><div class="font-bold">Resources</div><a href="/privacy">Privacy Policy</a><a href="#ez-do-not-sell" class="ez-do-not-sell" style="display:none">Do Not Sell or Share My Personal Information</a><a href="#privacy-settings" id="privacy-settings-link" style="display:none">Privacy Settings</a></div></div><div class="flex justify-center p-6"><span data-variant="subdued" class="_text_1fauf_1 ">poe.ninja is not affiliated with or endorsed by Grinding Gear Games.</span></div><script>
+    // Replaces Ezoic's floating Privacy Center cog (hidden in index.css), as Ezoic support suggested
+    // (2026-09-25). Shown only once the Gatekeeper CMP has loaded; patrons and dev load none.
+    // Not shown when HeadEzoic marked the page ads-blocked, as the dialog it opens is hidden.
+    window.addEventListener("load", function () {
+        const link = document.getElementById("privacy-settings-link");
+        if (!link || !window.ezCMP || document.documentElement.classList.contains("ads-blocked")) {
+            return;
+        }
+        link.style.display = "";
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+            window.ezCMP.generateCMPFromPrivacyCenter();
+        });
+    });
+</script></footer><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6376f737abce3a4',t:'MTc5NjE4NDEzOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6376f737abce3a4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"6d700c008e884b37a94aa2cb0e4a4e1d","spa":2}' crossorigin="anonymous"></script>
+</body></html>
