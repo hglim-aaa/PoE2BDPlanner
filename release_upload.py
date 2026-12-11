@@ -5,7 +5,7 @@
 import json, subprocess, sys, urllib.request, os
 
 REPO = 'hglim-aaa/PoE2BDPlanner'
-TAG = 'v0.9.14'
+TAG = 'v' + json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'version.json'), encoding='utf-8'))['version']
 ZIP = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), f'PoE2BDPlanner-win64-{TAG}.zip')
 PROXY = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
 
@@ -36,12 +36,12 @@ with req(f'https://api.github.com/repos/{REPO}/releases?per_page=20', tok) as f:
             break
 
 if rel is None:
-    body = ('## v0.9.14 珠宝规划体系\n\n'
-            '- 珠宝规划完整通道: 传奇/失落/稀有珠宝 + 词缀写入 .build additional_text, 游戏内悬停珠宝孔可见\n'
-            '- 珠宝右键菜单分层: 传奇(悲歌/不朽之恨分支/可控变形/无根之源核心绑定/力抗/泉井词缀池) / 失落(红玉·翡翠·蓝玉·宝钻四基底) / 稀有\n'
-            '- 词缀池前缀/后缀过滤按钮 (与装备词缀面板同款)\n'
-            '- 失落珠宝新增「将范围升级为极大型」前缀 (半径500 → 超大盘1500)\n'
-            '- 装备方案选带技能装备 → 自动加入对应等级技能方案; 基底/传奇装备参考面板\n\n'
+    body = ('## v0.9.39 决斗者/暗影职业落地 · 1.0 数据全面校准\n\n'
+            '- 宝石库 1.0 官方重建: 536 处官方译名同步 / 辅助宝石官方分类过滤 / 全量宝石效果说明\n'
+            '- 1.0 新职业: 决斗者(剑) / 暗影(匕首·陷阱) 技能全部入库, 剑精魂 9 颗·暗影精魂 7 颗按官方职业页锁定\n'
+            '- 武器组归属校准: 骑士升华技能与战旗撤出技能组, 原始/变形归并一组\n'
+            '- 千面大师三升华盘: 每武器组独立升华盘 / 专精手动激活 / 连线按组着色 / 退盘全清\n'
+            '- 官方全量校验: GGG 1.0.0 树 5592 节点 / PoB2 971 宝石 / 1.0 补丁口径, 0 失败\n\n'
             '更新方式: 覆盖解压后运行 PoE2BDPlanner.exe\n')
     payload = json.dumps({'tag_name': TAG, 'target_commitish': 'main', 'name': TAG,
                           'body': body, 'draft': False, 'prerelease': False}).encode()
